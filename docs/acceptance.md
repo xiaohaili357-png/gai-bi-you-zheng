@@ -1,8 +1,8 @@
-# v0.1 验收表（部分已执行，Gate 0 尚未签核）
+# v0.1 验收表（Gate 0 已签核；AC-02～AC-06 仍为合成测试）
 
 > 更新：2026-12-24。**AC-01 已在真实 Gate 0 官方快照上通过；AC-02～AC-06 只在合成/隔离测试中通过。** 这些合成负例不等于真实 EDA 端到端验收。
 >
-> 证据：[`gbyz-ac01-result.json`](../gate0/evidence/gbyz-ac01-result.json)、[`gbyz-ac01-report.txt`](../gate0/evidence/gbyz-ac01-report.txt)、[`test_verifier.py`](../tests/test_verifier.py)、[Gate 0 手工取证结果](gate0-result-2026-12-24.md)。客户端 `format validate` 仍报 1 error / 1 warning / 1 info，Gate 0 未签核。
+> 证据：[`gbyz-ac01-result.json`](../gate0/evidence/gbyz-ac01-result.json)、[`gbyz-ac01-report.txt`](../gate0/evidence/gbyz-ac01-report.txt)、[`test_verifier.py`](../tests/test_verifier.py)、[Gate 0 手工取证结果](gate0-result-2026-12-24.md)、[Gate 0 格式修补记录](gate0-format-remediation-2026-12-24.md)。v1 的官方 `format validate` 原报 1 error / 1 warning / 1 info，已通过只修两处格式的候选 v2 解除（严格模式退出 0，0 error / 0 warning，余 1 条 info）。
 
 ## 硬性前提
 
@@ -14,7 +14,7 @@
 
 | 编号 | 场景 / 操作 | 预期判定 | 关键检查点 | 执行状态（2026-12-24） |
 |---|---|---|---|---:|
-| AC-01 | 用官方 CLI 把分压上臂 R1 由 10 kΩ 改为 20 kΩ；其余元件、连接不动；等待并重读 | `PASS` / 退出 0 | 唯一预期差异是 R1.value；目标变化存在；分压复算在契约范围内；其余网络/BOM相关属性不变 | **自动验收通过：真实 v1 改前/改后官方快照；重开快照也 PASS** |
+| AC-01 | 用官方 CLI 把分压上臂 R1 由 10 kΩ 改为 20 kΩ；其余元件、连接不动；等待并重读 | `PASS` / 退出 0 | 唯一预期差异是 R1.value；目标变化存在；分压复算在契约范围内；其余网络/BOM相关属性不变 | **自动验收通过：真实 v1 改前/改后官方快照；重开快照也 PASS；修补候选 v2 重开后 PASS** |
 | AC-02 | 模拟误改：拉长导线或修改连接，使两个原本独立的网络合并 | `FAIL` / 退出 1 | 准确列出被合并网络与受影响引脚；出现受保护项变化时不能判 PASS | 自动测试通过：**合成**把 R2.2 从 GND 改到 DIV_MID；报出网络成员变化；尚未在 EDA 真改线 |
 | AC-03 | invoke 返回 ok:true，但按官方要求等待后重读，R1 还是旧值 | `FAIL` / 退出 1 | 不能用回执当成功证据；报告写明重读仍缺目标变化；若根本读不到结果则归 AC-04 | 自动测试通过：**合成** after=before；判 `target_not_met` → FAIL；未真实制造回执/重读不一致 |
 | AC-04 | 读取超时、快照缺失或所需字段/单位无法确定 | `UNVERIFIED` / 退出 2 | 报告指出缺的证据；不得因「没发现错误」就判 PASS | 自动测试通过（**合成**）：缺字段、未知单位、`ok:false` 超时响应均 UNVERIFIED，violations 为空 |
@@ -34,6 +34,6 @@
 
 ## 当前未解决
 
-1. 客户端 `format validate` 对参考生成器生成的 `P1.esch2` 仍报 `REF_DANGLING`、`COMPANION_MISSING`、`REF_UNVERIFIABLE`；见 [Gate 0 取证结果第 4 节](gate0-result-2026-12-24.md)。
+1. 客户端 `format validate` 对 v1 的原始输出曾报 `REF_DANGLING`、`COMPANION_MISSING`、`REF_UNVERIFIABLE`；已由候选 v2 解除（1 info `REF_UNVERIFIABLE` 仍为跨文件提示），上游生成器缺陷未修，v1 保留作失败基线；见 [格式修补记录](gate0-format-remediation-2026-12-24.md)。
 2. AC-02 的真实错误连接、AC-03 的真实回执成功但重读不一致、AC-04 的真实读取超时，均未真实复现。
 3. 干净目录重新克隆→安装→运行、演示视频、MCP/Agent Skill 封装、可选模型接入均未完成。

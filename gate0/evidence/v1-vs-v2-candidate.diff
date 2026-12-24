@@ -1,0 +1,15 @@
+--- v1
+
++++ v2-candidate
+
+@@ -33,4 +33,2 @@
+
+ {"type":"ATTR","ticket":71,"id":"e543"}||{"x":1051,"y":100,"rotation":0,"color":null,"fontFamily":null,"fontSize":15,"fontWeight":null,"italic":null,"underline":null,"strikeout":null,"align":"LEFT_MIDDLE","value":"","keyVisible":false,"valueVisible":true,"key":"Part Number","fillColor":null,"parentId":"pid8a0e77bacb214e","zIndex":5,"locked":false,"partId":"pid8a0e77bacb214e","yAxisDirection":"up"}|
+-{"type":"ELE_PLACEHOLDER","ticket":25,"id":"placeholder5"}||{"dataType":"OBJ","max":726}|
+-{"type":"OBJ","ticket":61,"id":"e727"}||{"startX":484,"startY":57,"width":165,"height":47,"rotation":0,"isMirror":false,"fileName":"","content":"blob:56eab000776c877d1322f55b5cf782d47e0f458623dfd2bbcc2fb4c34ddd8233","zIndex":72,"locked":false,"partId":"pid8a0e77bacb214e","yAxisDirection":"up"}|
+ {"type":"ELE_PLACEHOLDER","ticket":56,"id":"placeholder6"}||{"dataType":"ATTR","max":63}|
+@@ -329,2 +327,3 @@
+
+ {"type":"DOCHEAD","ticket":1}||{"docType":"SCH_PAGE","client":"161b8255148d1ad4","uuid":"fc92117542867b7a","updateTime":1798120709967,"version":"1798120709967","editVersion":"2.3.0","user":{}}|
++{"type":"CANVAS","ticket":1,"id":"CANVAS"}||{"originX":0,"originY":0,"yAxisDirection":"up"}|
+ {"type":"META","ticket":1,"id":"META"}||{"title":"P1","schematic":"db5a756f756e9d6e","source":"","zIndex":1}|
