@@ -13,55 +13,100 @@
 ## 当前状态（2026-12-24）
 
 - 报名立项已提交，活动页显示「审核中」。
-- Gate 0 环境检查见 [环境检查记录](docs/gate0-environment-2026-12-24.md)；后续已完成的手工链路取证见 [Gate 0 技术取证结果](docs/gate0-result-2026-12-24.md)：用官方 CLI 在新建立的 3 元件分压工程上，把 R1 的 `Name` 从 10k 改为 20k，等持久化屏障后关闭、重开、重读，源对象和官方 JLCEDA 网表只有这一处变化，连线不变。
-- **Gate 0 尚未签核**：客户端 `format validate` 对该参考生成器生成的文件仍报 1 error / 1 warning / 1 info（详见取证结果），不称「所有校验通过」。
-- **v0.1 尚未实现，也不存在产品验收结果。** 公开 GitHub 仓库已建立并推送至 `main`；当前有工程骨架、环境与 Gate 0 证据、验收表草稿与规划报告。`gate0/` 下的新工程与证据是 2026-12-24 新建的实测底稿，不是旧作品。
-- 首版范围、判定语义和验收用例都是拟定稿，见 [v0.1 验收表（草稿）](docs/acceptance.md) 与 `docs/report/` 内的实施报告。
+- **v0.1 alpha 垂直切片已实现**：Python 3.11+、仅标准库，包含官方 JLCEDA 网表响应规范化、契约护栏、确定性差异、约束复算、三态判定与 CLI/SDK。不是完整产品，也不替代 EDA 官方 DRC/ERC、仿真或实测。
+- 真实 Gate 0 工程上，`gbyz verify` 对改前/改后官方网表给出 **PASS（退出码 0）**：唯一变化是 R1 的 `Name` 由 `10k` → `20k`，未改值与拓扑，`vout_nominal=4 V` 落在夹具范围 `[3.6, 4.4] V` 内。重开工程后的快照同样 PASS。报告见 [`gate0/evidence/gbyz-ac01-result.json`](gate0/evidence/gbyz-ac01-result.json)。
+- 自动测试 16 个通过：AC-01 使用真实官方快照；AC-02～AC-06 为**合成/隔离负例**，尚未在真实 EDA 上执行误接线、回执成功但未生效等场景。详见 [`tests/test_verifier.py`](tests/test_verifier.py) 与 [`docs/acceptance.md`](docs/acceptance.md)。
+- **Gate 0 尚未签核**：参考生成器自检（validate/ERC/audit/lint）通过，但已安装客户端的 `lceda-pro format validate` 对 `P1.esch2` 仍报 1 error、1 warning、1 info。不称「所有校验通过」。见 [`docs/gate0-result-2026-12-24.md`](docs/gate0-result-2026-12-24.md)。
+- 环境/取证记录：[Gate 0 环境检查](docs/gate0-environment-2026-12-24.md)、[Gate 0 技术取证结果](docs/gate0-result-2026-12-24.md)。实施思路与验证计划见 `docs/report/` 的 v0.1 报告（规划稿，部分状态已被本页更新）。
 
 ## 要解决的问题
 
-AI Agent 或脚本改完原理图后，`invoke` 返回 `ok:true` 只说明代码执行了，不等于修改已经保存成期望的工程证据。常规 DRC/ERC 检查的是当前设计是否违反规则，也不直接回答「这次只改一个电阻，是否只动了预定对象，分压输出是否仍满足约束」。
+AI Agent 或脚本改完原理图后，`invoke` 返回 `ok:true` 只说明代码执行了，不等于修改已经保存成期望的工程证据。常规 DRC/ERC 检查当前设计是否违反规则，不直接回答「这次只改一个电阻，是否只动了预定对象，分压输出是否仍满足约束」。
 
-改必有证在改版前读取变更契约，在改版后从官方稳定快照独立取证，按器件/引脚/网络对账，并复算确定性约束，输出：
+改必有证在改版前读取变更契约，改版后从官方网表独立取证，按元件/引脚/网络对账并复算确定性约束，给出三态结论：
 
-| 判定 | 含义 | 建议退出码 |
+| 判定 | 含义 | 退出码 |
 |---|---|---:|
 | `PASS` | 证据完整、目标变化均发生、保护项未变、约束满足 | 0 |
 | `FAIL` | 有已确认的契约违反 | 1 |
-| `UNVERIFIED` | 未确认违反，但证据不足以通过 | 2 |
-| `ERROR` | 输入、工具或环境错误，与设计判定分开报告 | 非 0（另报） |
+| `UNVERIFIED` | 未确认违反，但证据不足，不能通过 | 2 |
+| `ERROR` | 输入、契约或工具错误，与设计判定分开报告 | 3 |
 
-证据不足绝不判通过。模型不是核心判定的依赖；首版不自动改板、不替代官方 DRC/ERC 或电路实测。
+证据不足绝不判通过。核心判定不依赖大模型。
 
-## 首版规划（Gate 0 通过后按验收表推进）
+## 快速开始（Windows / PowerShell）
 
-- 输入：小的直流输入—电阻分压—测试点原理图工程；在赛事期间新建并保留改前/改后快照。
-- 核心：变更契约 → 稳定快照 → 差异审计 → 约束复核 → 证据报告。
-- 输出：机器可读 JSON、人可读 Markdown、三态判定与退出码。
-- 交付形态：Python CLI + SDK；依赖与接口以 Gate 0 实测结果为准，之后才决定 MCP/Agent Skill 等封装。
+仓库根目录执行：
+
+```powershell
+python -m pip install wheel
+python -m pip install -e . --no-build-isolation
+
+# 16 个测试：真实 AC-01 + 合成 AC-02～AC-06 + 护栏
+python -m unittest discover -s tests -v
+
+# 真实 Gate 0 AC-01：改前 / 改后官方网表响应 + 契约
+gbyz verify --before gate0/probes/netlist-v1-before.json `
+  --after gate0/probes/netlist-v1-after.json `
+  --contract examples/contracts/gate0-ac01.json --format text
+```
+
+预期要点（已在本机实际运行，退出码 0）：
+
+```text
+判定: PASS (exit 0)
+[PASS] target R1.value: '10k' -> '20k'
+[PASS] constraint vout_nominal: vout_nominal = 4 V 在 [3.6, 4.4] V 内
+汇总: targets=1, constraints=1, unexpected_changes=0, missing_evidence=0, violations=0
+```
+
+- `--format json` 输出机器可读结果；`--out <file>` 另写 UTF-8 文件。
+- 改前/改后输入可以是官方 CLI `SCH_Netlist.getNetlist("JLCEDA")` 的保存结果，也可以是 `gbyz normalize` 产生的规范化快照；两者不得混用不同 schema。
+- `gbyz --help`、`gbyz verify --help`、`gbyz normalize --help` 可查看参数。
+- SDK 可用：`from gbyz import load_snapshot, normalize_netlist_response, load_contract, verify_snapshots`。
+
+## v0.1 alpha 实际实现了什么
+
+| 能力 | 实现 |
+|---|---|
+| 官方快照规范化 | 读 JLCEDA 网表响应 `value.jlceda`，按位号排序，提取 value/Name、器件、封装属性与 pin→net；不把页面 title block 时间等易变字段纳入判定 |
+| 契约护栏 | 限 `gbyz.contract.v0` 字段；表达式经 AST 白名单，只允许数值、变量和算术运算，拒绝函数调用、属性访问与任意代码 |
+| 差异审计 | 规范化对象逐叶比较；目标映射到业务路径 `components.<位号>.props.Name`；列出预期变更、意外变更、网络成员变化 |
+| 约束复核 | 解析 `k`/`M`/`Ω`/`V` 等基本单位，用改后快照字段与契约输入复算；报告给变量、表达式、代入过程、结果与范围 |
+| 三态判定 | 已确认违约优先 `FAIL`；否则证据缺失 `UNVERIFIED`；全部条件满足才 `PASS`；契约/格式/工具错误 `ERROR` |
+| CLI | `gbyz normalize`；`gbyz verify --before --after --contract [--format json] [--out]`，退出码 0/1/2/3 |
+
+实现是单页 JLCEDA 网表的最小垂直切片，源码在 [`src/gbyz/`](src/gbyz/)，契约样例 [`examples/contracts/gate0-ac01.json`](examples/contracts/gate0-ac01.json)。
+
+## 已知限制（不把这些说成已完成）
+
+- 只验原理图 JLCEDA 网表；尚无 PCB 几何/DRC 差异，也不解析 PCB 文件。
+- 不自己执行改值；写入/等待/重开取证仍由官方 CLI 操作和人工编排完成。没有 MCP 封装或 Agent Skill，没有多模型接入。
+- 只解析 `JLCEDA` 网表；其它 export 类型不支持；BOM 只通过已保存属性间接核对，不生成制造 BOM。
+- 约束表达式仅适用于简单确定性算术；不做量纲推导、不确定度分析、器件应力签核或电路性能证明。
+- AC-02～AC-06 目前是合成测试，不是实际 EDA 端到端证据；客户端 `format validate` 的未清告警使 Gate 0 仍未签核。
+- 报名的模型厂商字段留空；核心工具不依赖大模型，若要宣称多厂商兼容须另行提供实测记录。
 
 ## 目录
 
 ```text
 .
 ├─ README.md
-├─ .gitignore
+├─ pyproject.toml
 ├─ docs/
-│  ├─ acceptance.md                    # 验收表草稿，状态为「未执行」
-│  ├─ gate0-environment-2026-12-24.md  # 本轮实测环境与缺口
-│  ├─ gate0-result-2026-12-24.md        # 改值/重开/差异的手工取证结果
-│  └─ report/                          # 实施思路与验证计划 v0.1（DOCX/PDF）
-├─ gate0/                               # 赛事期间新建的试验工程、原始快照与证据
-├─ src/
-├─ tests/
-├─ fixtures/
-└─ examples/
+│  ├─ acceptance.md                    # 验收表（部分项已更新）
+│  ├─ gate0-environment-2026-12-24.md  # 实测环境与缺口
+│  ├─ gate0-result-2026-12-24.md        # 改值/重开/差异的手工取证
+│  └─ report/                          # 实施思路与验证计划 v0.1（规划稿）
+├─ gate0/                              # 赛事期间新建的试验工程、原始快照、证据
+├─ examples/contracts/                # 实际可运行契约样例
+├─ src/gbyz/                          # v0.1 alpha 实现
+└─ tests/                             # 16 个 unittest
 ```
-
-`src/`、`tests/`、`fixtures/`、`examples/` 只为目录占位，尚无实现或测试数据。
 
 ## 权威依据与边界
 
 - 活动规则以 2026-12-24 查询的活动页、FAQ 与参赛须知为准。
 - CLI、API 与 `.eprj3` 细节只认本机安装版本的 `--help` / `doc` 输出；规划报告里的接口名不当作现行规格。
-- 当前没有任何实测性能数字或已完成功能；已确认、待验证与未执行分别在文档中标注。
+- 12 V 与 `[3.6, 4.4] V` 是测试夹具的契约输入与验收带，不是电源实测值或器件/系统规格签核。
+- 原始证据、哈希与已确认/未确认项见 [Gate 0 技术取证结果](docs/gate0-result-2026-12-24.md)。

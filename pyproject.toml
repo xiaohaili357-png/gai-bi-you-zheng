@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gai-bi-you-zheng"
+version = "0.1.0a0"
+description = "改必有证：嘉立创 EDA 原理图变更契约验收 CLI/SDK（v0.1 垂直切片）"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+gbyz = "gbyz.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+

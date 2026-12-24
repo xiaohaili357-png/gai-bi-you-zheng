@@ -1,6 +1,6 @@
 # Gate 0 技术取证结果 — 2026-12-24
 
-状态：**官方 CLI 新建 → 读取 → 改值 → 等屏障 → 重开 → 复核的手工链路已跑通；Gate 0 尚未签核，v0.1 产品代码尚未实现。**
+状态：**官方 CLI 新建 → 读取 → 改值 → 等屏障 → 重开 → 复核的手工链路已跑通；Gate 0 尚未签核。v0.1 alpha 垂直切片已在此真实快照上通过 AC-01，AC-02～AC-06 为合成测试。**
 
 本轮用官方 `easyeda-eprj3-skill` 参考生成器在赛事期间新建了独立小工程，然后用官方 CLI 的公开 API 走查改值链路。它是后续验收的实测基线，不是 `改必有证` 工具的验收结果。原始证据在 [`gate0/`](../gate0/)，归一化汇总见 [`gate0/evidence/gate0-comparison.json`](../gate0/evidence/gate0-comparison.json)。
 
@@ -46,9 +46,9 @@
 
 1. **官方格式校验器告警（未解决）**：`format validate` 对 v1 的 `P1.esch2` 返回 `value.ok:false`：`REF_DANGLING`（OBJ.content 引用缺失图片 BLOB `56eab000776c877d1322f55b5cf782d47e0f458623dfd2bbcc2fb4c34ddd8233`，SYMBOL docUuid `40fd548a2991f090`）、`COMPANION_MISSING`（SCH_PAGE `fc92117542867b7a` 缺少 CANVAS）、`REF_UNVERIFIABLE`（META.schematic 指同工程其他文档）。这些在 v0 的同类文件中已出现，不与 R1 改值相关，也不能据此声称“格式全绿”。下一步要么定位生成器/兼容性问题，要么在 v0.1 明确列限制和替代验证；不得把自生报告当作官方通过。
 2. `build-report-v1.json` 的 `validate.errors/warnings` 为空、`erc.errors/warnings` 为空、`audit.ok:true`、`lint.score:100` 是该参考生成器和内置检查的结果，不等于上面独立官方校验器的结果。
-3. 未实现 v0.1 的 CLI/SDK、契约校验器或任何 AC-01～AC-06 自动化测试；[`acceptance.md`](acceptance.md) 仍是拟定稿。本轮仅是手工 Gate 0 取证。
+3. 本文初稿时 v0.1 尚未实现；2026-12-24 晚已补上 CLI/SDK 与自动测试，实际验收状态见 [`acceptance.md`](acceptance.md) 与 [README](../README.md)。本轮手工 Gate 0 取证本身仍是后续自动验收的原始证据。
 4. 改值写入会话 `028c16f3-…` 已在改后快照保存后关闭销毁；最终重开会话 `fa1d86d3-…`（renderId 5）在写本文时仍为 `alive`，保留只读窗口供人工查看。没有修改任何旧工程或旧记录来充数。
 
 ## 5. 下一步
 
-先锁定 v0.1 的输入契约与最小实现范围，再写 `snapshot normalizer → diff → 保留约束/AST 约束复核 → JSON 报告与退出码`。第一个垂直切片用本轮真实 `netlist-v1-before/after` 做 AC-01；随后补 AC-02～AC-06 的合成/隔离负例。正式产品若重新打开工程执行写操作，复用 `waitForPersistReady → waitForAllDocsConsistent → 重开读回` 的取证顺序，不靠 `ok:true`。
+已完成：`snapshot normalizer → diff → 保留约束/AST 约束复核 → JSON 报告与退出码` 的 v0.1 alpha。真实 AC-01 由 `gbyz verify` 对 `netlist-v1-before/after` 得到 PASS（退出码 0，`vout_nominal=4 V`），重开后的快照同样 PASS；报告存在 `gate0/evidence/gbyz-ac01-*`。AC-02～AC-06 目前为合成测试，真实端到端仍待补；客户端 `format validate` 的告警也待定位。正式产品若重新打开工程执行写操作，复用 `waitForPersistReady → waitForAllDocsConsistent → 重开读回` 的取证顺序，不靠 `ok:true`。
