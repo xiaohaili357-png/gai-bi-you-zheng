@@ -8,11 +8,13 @@
 
 `#嘉立创EDA AI生态热身赛`
 
+公开 GitHub 仓库：<https://github.com/xiaohaili357-png/gai-bi-you-zheng>
+
 ## 当前状态（2026-12-24）
 
 - 报名立项已提交，活动页显示「审核中」。
 - Gate 0 第一轮环境检查已完成，见 [环境检查记录](docs/gate0-environment-2026-12-24.md)。
-- **v0.1 尚未实现，也不存在已经跑通的验收结果。** 本仓库当前是本地骨架（已 `git init -b main` 并暂存）；尚未配置提交身份、首次 Commit、公开 GitHub 远端。
+- **v0.1 尚未实现，也不存在已经跑通的验收结果。** 公开 GitHub 仓库已建立，`main` 首次提交 `542c1cc` 已推送并经 `git ls-remote` 独立复核；目前只有工程骨架、环境记录、验收表草稿与规划报告。
 - 首版范围、判定语义和验收用例都是拟定稿，见 [v0.1 验收表（草稿）](docs/acceptance.md) 与 `docs/report/` 内的实施报告。
 
 ## 要解决的问题

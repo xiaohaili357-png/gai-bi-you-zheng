@@ -5,7 +5,7 @@
 检查时间：2026-12-24 21:33（Asia/Shanghai）
 工作区：`C:\Users\31858\Desktop\jialichuangdasai`
 
-本轮只读探测 EDA/CLI/会话；未新建或打开工程、未写 EDA 数据、未执行改值、未实现产品代码。唯一的环境变更是发现 Git 缺失后用 winget 安装了 Git。
+本轮只读探测 EDA/CLI/会话；未新建或打开工程、未写 EDA 数据、未执行改值、未实现产品代码。环境变更只有两类：发现 Git 缺失后用 winget 安装了 Git；在用户授权后通过 GitHub 网页创建公开仓库并推送仓库骨架（不涉及 EDA 数据）。
 
 | 项目 | 实测结果 | 状态 |
 |---|---|---|
@@ -20,7 +20,9 @@
 | Node.js | 不在 PATH；DSH 随附 `D:\deepseek\resources\runtime\primary-runtime\dependencies\node\bin\node.exe`，版本 v24.22.3 | 已确认（本项目首版不依赖） |
 | Git | 初始不在 PATH，注册表卸载项也未发现。已通过 `winget install --id Git.Git -e --source winget ... --silent` 安装 Git.Git 2.56.1.2，返回 0 | **已补齐** |
 | Git 可执行文件 | `C:\Program Files\Git\cmd\git.exe`，`git version 2.56.1.windows.2`；机器 PATH 已包含 `C:\Program Files\Git\cmd` | 已确认 |
-| Git 身份 / GitHub | 全局 `.gitconfig` 不存在；`gh` 不在 PATH。尚未配置 author 身份，未登录 GitHub，无远端 | **待用户确认/登录** |
+| GitHub 账户 | 用户在已登录的 Edge 中授权使用其 GitHub 会话；网页确认账户 `xiaohaili357-png` | 已确认 |
+| 公开仓库 | <https://github.com/xiaohaili357-png/gai-bi-you-zheng>，Public / SHA-1；网页创建后外部 `git ls-remote origin` 已回读 `HEAD` 与 `refs/heads/main` 均为 `542c1cc8ccf9c3b18786a4cdeedfa6e821bd7f0c` | 已确认 |
+| Git 身份 | 只设置本仓库局部配置，不改全局：`user.name=xiaohaili357-png`，`user.email=373161306+xiaohaili357-png@users.noreply.github.com`（GitHub 邮箱页显示的 noreply 地址，避免公开个人邮箱） | 已配置 |
 | 磁盘 | C: 约 198.3 GB 可用；D: 约 823.7 GB 可用 | 已确认 |
 
 ## 关键命令与原始回显要点
@@ -63,9 +65,9 @@ winget install --id Git.Git -e --source winget --accept-package-agreements --acc
 ## 当前结论与未完成项
 
 - **已确认**：Python、嘉立创 EDA 客户端、CLI bridge 与 skill 均可用；Git 已补齐。
-- **本地仓库**：已在 `gai-bi-you-zheng` 执行 `git init -b main` 并 `git add --all`，6 个骨架文档/忽略规则已暂存。`user.name`、`user.email` 均未配置，**未创建首次 Commit**；没有公开远端，未推送。
+- **本地仓库与远端**：`gai-bi-you-zheng` 已初始化 `main`，首次提交 `542c1cc8ccf9c3b18786a4cdeedfa6e821bd7f0c` 已推送到 `origin/main`；`git status` 跟踪正常。`git ls-remote origin` 独立回读的 `HEAD`、`main` 与本地 HEAD 一致。推送时 Git Credential Manager 通过浏览器完成认证，未把任何口令或令牌写入文件。
 - **尚未做**：安装 `pytest` 或建虚拟环境；用 CLI 新建试验工程；读取 Gate 0 所需的导出/API 实测；生成改前改后快照；跑 AC-01～AC-06。
-- **待用户确认**：GitHub 登录、待公开仓库的 owner/名称，以及首次提交使用的 author 邮箱。未配置前只做本地骨架，不冒充平台回执或提交证据。
+- **不再是阻断项**：GitHub 登录与公开仓库已打通。
 - 本轮没有新增、关闭任何 EDA 会话，没有写工程文件，也没有调用 `invoke`。
 
 下一小步：按已读 `--help`，先用官方能力创建「赛事期间新建」的小分压原理图工程并保存，确认 `.eprj3` 路径，再读官方 API/格式后采集稳定快照。
