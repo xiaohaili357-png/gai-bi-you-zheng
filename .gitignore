@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Local only
+.idea/
+.vscode/
+.DS_Store
+*.tmp
+
+# Never commit local credentials or secrets
+.env
+.env.*
+*.token
+*.key
+
