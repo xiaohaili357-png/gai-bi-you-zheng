@@ -1,0 +1,169 @@
+{
+  "schema": "gbyz.gate0.comparison.v0",
+  "recordedAt": "2026-12-24T14:04:00.731Z",
+  "project": {
+    "slug": "gai-bi-you-zheng-gate0",
+    "projectId": "055e4042127e2a8a7c430441386c94de8805c2b2e72b5bc92683c1d83ebbe572",
+    "sheet": "Schematic1/P1",
+    "pageUuid": "fc92117542867b7a"
+  },
+  "snapshots": {
+    "before": {
+      "R1": {
+        "primitiveId": "94e89dd6ddbe3bd1",
+        "value": "10k",
+        "pins": {}
+      },
+      "R2": {
+        "primitiveId": "f3ff2aa30334dd99",
+        "value": "10k",
+        "pins": {}
+      },
+      "TP1": {
+        "primitiveId": "4e26be79781ba62f",
+        "value": "V_HALF",
+        "pins": {}
+      }
+    },
+    "after": {
+      "R1": {
+        "primitiveId": "94e89dd6ddbe3bd1",
+        "value": "20k",
+        "pins": {}
+      },
+      "R2": {
+        "primitiveId": "f3ff2aa30334dd99",
+        "value": "10k",
+        "pins": {}
+      },
+      "TP1": {
+        "primitiveId": "4e26be79781ba62f",
+        "value": "V_HALF",
+        "pins": {}
+      }
+    }
+  },
+  "netlistBefore": {
+    "R1": {
+      "value": "10k",
+      "deviceName": "10k",
+      "footprintName": "R0603",
+      "pins": {
+        "1": "VIN",
+        "2": "DIV_MID"
+      }
+    },
+    "R2": {
+      "value": "10k",
+      "deviceName": "10k",
+      "footprintName": "R0603",
+      "pins": {
+        "1": "DIV_MID",
+        "2": "GND"
+      }
+    },
+    "TP1": {
+      "value": "V_HALF",
+      "deviceName": "V_HALF",
+      "footprintName": "TP0.5",
+      "pins": {
+        "1": "DIV_MID"
+      }
+    }
+  },
+  "netlistAfter": {
+    "R1": {
+      "value": "20k",
+      "deviceName": "10k",
+      "footprintName": "R0603",
+      "pins": {
+        "1": "VIN",
+        "2": "DIV_MID"
+      }
+    },
+    "R2": {
+      "value": "10k",
+      "deviceName": "10k",
+      "footprintName": "R0603",
+      "pins": {
+        "1": "DIV_MID",
+        "2": "GND"
+      }
+    },
+    "TP1": {
+      "value": "V_HALF",
+      "deviceName": "V_HALF",
+      "footprintName": "TP0.5",
+      "pins": {
+        "1": "DIV_MID"
+      }
+    }
+  },
+  "sourceComponentLeafDiffs": [
+    [
+      "R1.value.properties.Name",
+      "10k",
+      "20k"
+    ]
+  ],
+  "netlistLeafDiffs": [
+    [
+      ".components.gge1.props.Name",
+      "10k",
+      "20k"
+    ]
+  ],
+  "reopenSourceValueDiff": [],
+  "reopenNetlistDiff": [],
+  "netlistConnectivityUnchanged": true,
+  "diskHashes": {
+    "before": {
+      "gai-bi-you-zheng-gate0.eprj3": {
+        "sha256": "441e9d777bc22e947f76ef484c1e75a0ae8a9c1dec70907c7d241375a47623f9",
+        "bytes": 1455
+      },
+      "sch/Schematic1/P1.esch2": {
+        "sha256": "f358fa0082624547a73edb307012bc5e30c5419e1982b9bfd2608c8441e93ecc",
+        "bytes": 113365
+      },
+      "sch/Schematic1/Schematic1.ecfg": {
+        "sha256": "c5b4c6d181f5074fed2d7be80adc98429ca4a5be9486a1da58d24b61c26d1241",
+        "bytes": 304
+      },
+      "sch/Schematic1/Schematic1.evar": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    "after": {
+      "gai-bi-you-zheng-gate0.eprj3": {
+        "sha256": "d2852ec76802e5314b8d7fd5428c17db7f064ab6182cafe0fcd5e07caaf16e0c",
+        "bytes": 1455
+      },
+      "sch/Schematic1/P1.esch2": {
+        "sha256": "12ff9a389047734410a26987d79829e7b2286fc3ceec98527a6a15b9b0f1457f",
+        "bytes": 115456
+      },
+      "sch/Schematic1/Schematic1.ecfg": {
+        "sha256": "c5b4c6d181f5074fed2d7be80adc98429ca4a5be9486a1da58d24b61c26d1241",
+        "bytes": 304
+      },
+      "sch/Schematic1/Schematic1.evar": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    }
+  },
+  "evidenceFiles": [
+    "gate0/probes/source-components-v1-before.json",
+    "gate0/probes/source-components-v1-after.json",
+    "gate0/probes/reopen-source-v1-after.json",
+    "gate0/probes/netlist-v1-before.json",
+    "gate0/probes/netlist-v1-after.json",
+    "gate0/probes/reopen-netlist-v1-after.json",
+    "gate0/probes/r1-name-update-response.json",
+    "gate0/snapshots/v1-before.sha256",
+    "gate0/snapshots/v1-after.sha256",
+    "gate0/evidence/ui-after-reopen-zoom.png"
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "dir": "C:\\Users\\31858\\Desktop\\jialichuangdasai\\gai-bi-you-zheng\\gate0\\trial-divider",
+  "design": "C:\\Users\\31858\\Desktop\\jialichuangdasai\\gai-bi-you-zheng\\gate0\\draft-design-v0.json",
+  "name": "gai-bi-you-zheng-gate0",
+  "schematic": {
+    "parts": 3,
+    "blocks": [],
+    "wiring": "ai-authored",
+    "segments": 8,
+    "flags": 2,
+    "ports": 0,
+    "layout": {
+      "strategy": "ai-authored"
+    }
+  },
+  "pcb": {
+    "parts": 0,
+    "mode": null,
+    "source": null,
+    "layout": null,
+    "tracks": 0,
+    "vias": 0,
+    "board": null,
+    "rats": 0
+  },
+  "bom": null,
+  "elapsed_ms": 63,
+  "generatedAt": "2026-12-24T13:52:41.377Z",
+  "issues": [],
+  "validate": {
+    "errors": [],
+    "warnings": []
+  },
+  "erc": {
+    "errors": [],
+    "warnings": [],
+    "stats": {
+      "sheets": [
+        {
+          "sheet": "Schematic1/P1",
+          "components": 6,
+          "pins": 7,
+          "nets": 3,
+          "unconnected": 0
+        }
+      ],
+      "pcbs": []
+    }
+  },
+  "audit": {
+    "ok": true,
+    "specAvailable": true,
+    "netcheck": {
+      "match": true,
+      "summary": {
+        "schematic": {
+          "pins": 5,
+          "nets": 3,
+          "parts": 3
+        },
+        "pcb": [],
+        "unconnected": 0
+      },
+      "issues": []
+    },
+    "diff": {
+      "ok": true,
+      "nets": []
+    },
+    "missingPins": [],
+    "pinTwice": {
+      "spec": [],
+      "built": []
+    },
+    "ncViolations": [],
+    "suspicions": []
+  },
+  "lint": {
+    "sheets": [
+      {
+        "sheet": "Schematic1/P1",
+        "file": "C:\\Users\\31858\\Desktop\\jialichuangdasai\\gai-bi-you-zheng\\gate0\\trial-divider\\sch\\Schematic1\\P1.esch2",
+        "findings": [],
+        "score": 100,
+        "counts": {
+          "parts": 3,
+          "wires": 8
+        }
+      }
+    ],
+    "findings": [],
+    "errors": 0,
+    "warnings": 0,
+    "score": 100
+  }
+}

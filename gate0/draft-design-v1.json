@@ -1,0 +1,65 @@
+{
+  "name": "gai-bi-you-zheng-gate0",
+  "board": {
+    "width": 900,
+    "height": 600
+  },
+  "sheet": {
+    "schematic": "Schematic1",
+    "name": "P1"
+  },
+  "powers": {
+    "VIN": "up",
+    "GND": "down"
+  },
+  "blocks": [
+    {
+      "title": "GATE0 RESISTOR DIVIDER + PROBE",
+      "parts": ["R1", "R2", "TP1"]
+    }
+  ],
+  "parts": [
+    {
+      "id": "R1",
+      "symbol": "RES",
+      "footprint": "R0603",
+      "name": "10k",
+      "value": "10k",
+      "pins": {"1": "VIN", "2": "DIV_MID"}
+    },
+    {
+      "id": "R2",
+      "symbol": "RES",
+      "footprint": "R0603",
+      "name": "10k",
+      "value": "10k",
+      "pins": {"1": "DIV_MID", "2": "GND"}
+    },
+    {
+      "id": "TP1",
+      "symbol": "TEST_POINT",
+      "footprint": "TP0.5",
+      "name": "V_HALF",
+      "value": "V_HALF",
+      "pins": {"1": "DIV_MID"}
+    }
+  ],
+  "sch": {
+    "place": {
+      "R1": [300, 360, 0],
+      "R2": [300, 180, 0],
+      "TP1": [560, 270, 0]
+    },
+    "wires": [
+      { "net": "VIN", "points": [[280, 360], [280, 440]] },
+      { "net": "DIV_MID", "points": [[320, 360], [320, 270], [400, 270]] },
+      { "net": "DIV_MID", "points": [[400, 270], [560, 270]] },
+      { "net": "DIV_MID", "points": [[280, 180], [280, 220], [400, 220], [400, 270]] },
+      { "net": "GND", "points": [[320, 180], [320, 120]] }
+    ],
+    "flags": [
+      { "net": "VIN", "at": [280, 440], "kind": "up" },
+      { "net": "GND", "at": [320, 120], "kind": "down" }
+    ]
+  }
+}

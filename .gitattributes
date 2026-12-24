@@ -1,0 +1,2 @@
+# Evidence snapshots are exact binary bytes; never normalize line endings.
+gate0/** -text -whitespace

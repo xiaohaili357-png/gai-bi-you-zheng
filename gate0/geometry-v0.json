@@ -1,0 +1,135 @@
+﻿{
+  "units": {
+    "pcb": "mil",
+    "schematic": "sheet units"
+  },
+  "parts": [
+    {
+      "ref": "R1",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10,
+        "y1": -4,
+        "x2": 10,
+        "y2": 4
+      },
+      "place": [
+        300,
+        360,
+        0
+      ],
+      "pins": [
+        {
+          "num": "2",
+          "name": "2",
+          "net": "DIV_MID",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            320,
+            360
+          ]
+        },
+        {
+          "num": "1",
+          "name": "1",
+          "net": "VIN",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            280,
+            360
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R2",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10,
+        "y1": -4,
+        "x2": 10,
+        "y2": 4
+      },
+      "place": [
+        300,
+        180,
+        0
+      ],
+      "pins": [
+        {
+          "num": "2",
+          "name": "2",
+          "net": "GND",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            320,
+            180
+          ]
+        },
+        {
+          "num": "1",
+          "name": "1",
+          "net": "DIV_MID",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            280,
+            180
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "TP1",
+      "sheet": 1,
+      "bbox": {
+        "x1": 0,
+        "y1": 0,
+        "x2": 22.000000000000004,
+        "y2": 19
+      },
+      "place": [
+        560,
+        270,
+        0
+      ],
+      "pins": [
+        {
+          "num": "1",
+          "name": "1",
+          "net": "DIV_MID",
+          "at": [
+            0,
+            0
+          ],
+          "rotation": 90,
+          "length": 0,
+          "sheetAt": [
+            560,
+            270
+          ]
+        }
+      ]
+    }
+  ],
+  "footprints": []
+}
