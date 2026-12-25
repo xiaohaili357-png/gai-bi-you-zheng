@@ -10,6 +10,8 @@
 
 公开 GitHub 仓库：<https://github.com/xiaohaili357-png/gai-bi-you-zheng>
 
+许可证：[Apache License 2.0](LICENSE)（版权归项目作者所有；见 [`LICENSE`](LICENSE)）。
+
 ## 当前状态（2026-12-25 W5，v0.1.0a3）
 
 - **W5 真实异常响应已补证（0.1.0a3，判定不变）**：在一次性副本上用官方 `sch_SourcePrimitiveComponent.update` 把 R1 的 `Name` 写成 `20 kF`，重读确认错单位使目标 `target_not_met`（约束同时缺证 UNVERIFIED）→ 整体 **FAIL / 1**；用官方 `remove` 删掉 R1 后重读目标字段缺失 → **UNVERIFIED / 2**（violations=0、missing_evidence=2）。两例都关闭重开一致，仍由原判定代码给出；没有放宽算法。W5 新增 3 个真实异常回归测试，当前测试 **39 个通过**。见 [`W5 异常响应记录`](docs/w5-abnormal-evidence-2026-12-25.md)。
@@ -157,6 +159,7 @@ AC-05 约束失败（预期 FAIL，退出码 1；真实改后快照 + 测试夹�
 ```text
 .
 ├─ README.md
+├─ LICENSE                              # Apache License 2.0
 ├─ pyproject.toml
 ├─ docs/
 │  ├─ acceptance.md                    # 验收表（部分项已更新）
