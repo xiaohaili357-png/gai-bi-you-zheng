@@ -14,6 +14,7 @@
 
 - **W3 可提交版收尾已完成（0.1.0a2）**：新增一键只读演示入口 `python examples/run_demo.py`（AC-01 PASS/0、AC-02 FAIL/1、AC-04 UNVERIFIED/2、契约缺失 ERROR/3 → `DEMO OK`）；新增 Python 标准库 stdio MCP 服务 `gbyz-mcp`（协议 `2024-11-05`，唯一工具 `gbyz_verify`，`readOnlyHint:true`，不写 EDA、不修改证据）和真实子进程 smoke `examples/run_mcp_smoke.py`。自动测试 **30 个通过**（W2 的 22 + 8 个 MCP 协议测试）。演示视频 [`demo/gbyz-w3-demo.mp4`](demo/gbyz-w3-demo.mp4) 与本页/smoke 的真实文字输出对应，是**脚本回放、非实时录屏**。见 [`W3 交付记录`](docs/w3-delivery-2026-12-25.md)。
 - 版本边界：W3 只做交付与调用封装，**不新增 EDA 写入、不新增电气结论**；仍是没有模型的确定性验收器，未接入任何大模型 provider，也未宣称多厂商兼容。
+- 干净克隆复验：从公开仓库提交 `393f659` 克隆到临时目录后，按 README 的 editable 安装、30 个单测、`run_demo.py` 和 `run_mcp_smoke.py` 均成功；见 [`w3-cleanclone-check.txt`](gate0/evidence/w3-cleanclone-check.txt)。
 - 报名立项已提交，活动页显示「审核中」。
 - **v0.1 alpha 垂直切片已实现**：Python 3.11+、仅标准库，包含官方 JLCEDA 网表响应规范化、契约护栏、确定性差异、约束复算、三态判定与 CLI/SDK。不是完整产品，也不替代 EDA 官方 DRC/ERC、仿真或实测。
 - 真实 Gate 0 工程上，`gbyz verify` 对改前/改后官方网表给出 **PASS（退出码 0）**：唯一变化是 R1 的 `Name` 由 `10k` → `20k`，未改值与拓扑，`vout_nominal=4 V` 落在夹具范围 `[3.6, 4.4] V` 内。重开工程后的快照同样 PASS；格式修补候选 v2 重开后也 PASS。报告见 [`gate0/evidence/gbyz-ac01-result.json`](gate0/evidence/gbyz-ac01-result.json) 与 [`gate0/evidence/gbyz-ac01-v2-final.json`](gate0/evidence/gbyz-ac01-v2-final.json)。

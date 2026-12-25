@@ -1,5 +1,9 @@
 {
   "checks": {
+    "clean_clone_commit": "393f659a7b1dfc6a2ffd15d3ebce4c9999c55f96",
+    "clean_clone_demo_exit": 0,
+    "clean_clone_mcp_smoke_exit": 0,
+    "clean_clone_unittest_exit": 0,
     "mcp_protocol": "2024-11-05",
     "mcp_readOnlyHint": true,
     "mcp_tool": "gbyz_verify",
@@ -9,6 +13,10 @@
   },
   "date": "2026-12-25",
   "files": {
+    "README.md": {
+      "bytes": 14557,
+      "sha256": "9a71e48c484f61742cc5d5b19ad9df1d58300de7cc22c94ff2169dfd6be2ee9c"
+    },
     "demo/build_demo_video.py": {
       "bytes": 14682,
       "sha256": "41b573266941ca9bdb1d7af2fe82905124c70e40c7d7e9ecbdb855c1da2a7005"
@@ -21,9 +29,13 @@
       "bytes": 543040,
       "sha256": "ee29b7895f158b79db9e44cc42a832c4eca727e808aa5faeb38e622d6472a50c"
     },
+    "docs/acceptance.md": {
+      "bytes": 10807,
+      "sha256": "e5594a35acdfa566b5cf903e2390bdc68b680008196e492e0567d67a90040804"
+    },
     "docs/w3-delivery-2026-12-25.md": {
-      "bytes": 5321,
-      "sha256": "e584acd5ffcb0ab9c4dd0053d2d95dbebb9b095db0295cbcdaee399e5f72d3cf"
+      "bytes": 5659,
+      "sha256": "d1bc143a675685cccdb1a8b80ee76ddabdba9996ece01e425604e492f0f9c58a"
     },
     "examples/run_demo.py": {
       "bytes": 3555,
@@ -32,6 +44,10 @@
     "examples/run_mcp_smoke.py": {
       "bytes": 2945,
       "sha256": "d8a7e2982e90a82acd130d5714b1898e4493e4aef889fa793266f6e29aead5e6"
+    },
+    "gate0/evidence/w3-cleanclone-check.txt": {
+      "bytes": 1441,
+      "sha256": "992782257b9abdcfc53c82951d07a59386f70d8205fe015a5aa8afc4510d5f58"
     },
     "gate0/evidence/w3-demo-stderr.txt": {
       "bytes": 0,

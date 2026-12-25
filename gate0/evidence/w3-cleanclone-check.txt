@@ -1,0 +1,30 @@
+W3 clean-clone check (2026-12-25)
+source=https://github.com/xiaohaili357-png/gai-bi-you-zheng.git
+clone=C:\Users\31858\AppData\Local\Temp\gbyz-w3-cleanclone-393f659
+HEAD=393f659a7b1dfc6a2ffd15d3ebce4c9999c55f96
+
+[python -m unittest discover -s tests] exit=0
+unittest stderr tail: Ran 30 tests in 1.611s | OK
+
+[python examples/run_demo.py] exit=0
+改必有证 · 可重复演示（真实 W1 快照，只读）
+仓库根：C:\Users\31858\AppData\Local\Temp\gbyz-w3-cleanclone-393f659
+判定边界：exit 0=PASS, 1=FAIL, 2=UNVERIFIED, 3=ERROR
+...
+==============================================================================
+DEMO OK: 3 个真实工程判定 + 1 个契约错误路径均符合预期。
+下一步：gbyz verify --help；正式输出可用 --format md 或 json 并保存。
+
+[python examples/run_mcp_smoke.py] exit=0
+[MCP] server: {'name': 'gbyz-verify', 'version': '0.1.0a2'}
+[MCP] protocol: 2024-11-05
+[MCP] tool: gbyz_verify readOnlyHint= True
+[MCP] isError: False
+[MCP] verdict: FAIL exit_code: 1
+[MCP] violations: 5 missing: 0
+[MCP] primary: components.R1.pins.2.net | code: unexpected_change
+[MCP OK] FAIL is a valid tool result (isError=false); read-only handshake and call succeeded.
+
+[python -c import gbyz] exit=0
+0.1.0a2 C:\Users\31858\AppData\Local\Temp\gbyz-w3-cleanclone-393f659\src\gbyz\__init__.py
+pip install -e . --no-build-isolation from clone: exit 0, version 0.1.0a2; working copy editable install restored.

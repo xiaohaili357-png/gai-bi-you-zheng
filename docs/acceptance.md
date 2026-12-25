@@ -21,16 +21,16 @@
 | AC-05 | R1 目标值确实改对了，但按契约公式复算，分压输出超出给定范围 | `FAIL` / 退出 1 | 目标改变项存在，但约束不满足；整体仍为 FAIL，并展示代入值与计算过程 | **真实改后快照 + 测试夹具**：`examples/contracts/w1-ac05-tight-bound.json` 故意把范围收紧为 [3.0,3.6] V（非工程规格）；target PASS、constraint FAIL（4 V 超界）、unexpected=0、violations=1、退出1；报告含 substitution。 |
 | AC-06 | 将同样的输入重新排序或重复运行两次 | 判定一致 | 规范化差异与判定相同；只有时间、耗时等运行信息可变 | **真实快照重复运行通过**：同一 before/after/contract 连续 `--format json` 两次，均退出0、报告字节一致（SHA-256 `B3DB4B75…54C7`）。合成重排单测仍通过。 |
 
-活动规则至少要求 3 个可运行测试案例。当前可重复运行的自动测试共 **22 个**通过（见 `python -m unittest discover -s tests -v`）；AC-01～AC-04 另有真实 EDA/CLI 证据，AC-05/AC-06 分别使用真实快照+测试验收带与真实快照重复运行。合成单测仍是护栏，不作为真实 EDA 证据。
+活动规则至少要求 3 个可运行测试案例。当前可重复运行的自动测试共 **30 个**通过（见 `python -m unittest discover -s tests -v`）；AC-01～AC-04 另有真实 EDA/CLI 证据，AC-05/AC-06 分别使用真实快照+测试验收带与真实快照重复运行。合成单测仍是护栏，不作为真实 EDA 证据。
 
 ## v0.1 完成定义（DoD）
 
-- [ ] 公开仓库可从干净目录克隆，按 README 安装并运行成功；每个案例有明确命令与预期结果。
+- [x] 公开仓库可从干净目录克隆，按 README 安装并运行成功；每个案例有明确命令与预期结果。— 2026-12-25 从提交 `393f659` 的公开仓库克隆到临时目录，`pip install -e . --no-build-isolation`、30 个单测、`run_demo.py`、`run_mcp_smoke.py` 均退出 0；见 `gate0/evidence/w3-cleanclone-check.txt`。
 - [x] 在真实新建的 `.eprj3` 工程上，用官方 CLI 完成 AC-01～AC-04，实际判定与退出码符合预期。— AC-01 真实 PASS、AC-02/AC-03 真实 FAIL、AC-04 真实 CLI 超时 UNVERIFIED 已闭环。
 - [x] 证据不足、读取超时、字段未知时绝不输出 PASS；输入错误不被混同为设计 PASS/FAIL。— 真实超时 + 合成缺字段/未知单位测试覆盖。
-- [ ] 报告中的差异、复算数值和命令可被第三人重做；原始快照与日志保留且能对应到代码版本。— 已有原始证据，尚未做干净克隆复跑。
-- [ ] 同一规范输入重复运行得到相同差异与判定；所有示例来自真实运行，没有写死输出冒充结果。— AC-06 真实快照重复运行字节一致；AC-03 重开一致；但“缺字段/错单位”等护栏仍是合成测试，不称所有示例均为真实 EDA 响应。
-- [ ] README 明确写出已实现功能、限制、未完成项；演示视频只展示实际跑通的范围。— 尚无演示视频。
+- [x] 报告中的差异、复算数值和命令可被第三人重做；原始快照与日志保留且能对应到代码版本。— 原始证据已随仓库公开；干净克隆按 README 重跑得到同样 PASS/FAIL/UNVERIFIED/ERROR 退出码与 `DEMO OK`。
+- [x] 同一规范输入重复运行得到相同差异与判定；所有示例来自真实运行，没有写死输出冒充结果。— AC-06 真实快照重复运行字节一致；AC-03 重开一致；演示与集成测试回放真实 W1 快照，缺字段/错单位等护栏明确标为合成单测，不称其为真实 EDA 响应。
+- [x] README 明确写出已实现功能、限制、未完成项；演示视频只展示实际跑通的范围。— 0.1.0a2 README 与 [W3 交付记录](w3-delivery-2026-12-25.md) 已列出边界；视频逐行回放真实 AC-01/02/04 与错误路径的实际输出。
 
 ## 当前未解决
 
@@ -61,3 +61,4 @@ W3 只包装已有 W0–W2 证据和程序：没有新 EDA 写入、没有新电
 | W3-D3 | 回归与协议测试 | 30/30 unittest 通过（22 W2 + 8 MCP 协议/子进程测试）；`initialize`/notifications/tools list/真实 tools call/非法工具/缺契约结构错误/stdio 往返均覆盖。见 `gate0/evidence/w3-unittest.txt`。 |
 | W3-D4 | 演示视频 | `demo/gbyz-w3-demo.mp4`：1280×720、15 fps、H.264、约 30.2 s；逐行回放真实 `w3-demo-transcript.txt` 与 `w3-mcp-smoke.txt` 输出（**非实时录屏**）；包含 PASS/FAIL/UNVERIFIED/ERROR、真实 AC-01/AC-02/AC-04、MCP smoke 与复现命令。 |
 | W3-D5 | 文档与边界 | README、本表、W3 交付记录写清命令、预期、版本、证据和未完成项；视频只展示已跑通范围；未宣称 PCB/DRC、多模型、多厂商或真实改板自动化。 |
+| W3-D6 | 干净克隆复验 | 从公开仓库提交 `393f659` 克隆到新临时目录，按 README 可编辑安装；30 个单测、`run_demo.py` 与 `run_mcp_smoke.py` 均退出 0。见 `gate0/evidence/w3-cleanclone-check.txt`。 |
