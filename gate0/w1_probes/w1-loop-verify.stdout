@@ -1,0 +1,9 @@
+判定: FAIL (exit 1)
+契约: gate0-ac01-r1-10k-to-20k
+[PASS] target R1.value: '10k' -> '20k' (期望 '10k' -> '20k')
+    目标变化符合契约
+[PASS] constraint vout_nominal: vout_nominal = 4 V 在 [3.6, 4.4] V 内（12 * 10000 / (20000 + 10000) = 4 V）
+    网络 DIV_MID: 新增 []; 移除 ['R1.2']
+违反 [unexpected_change]: 契约未允许的字段变化: components.R1.pins.2.net: "DIV_MID" -> ""
+违反 [net_membership_changed]: 网络 DIV_MID 成员变化: 新增 无; 移除 ['R1.2']
+汇总: targets=1, targets_failed=0, constraints=1, constraints_failed=0, unexpected_changes=1, missing_evidence=0, violations=2

@@ -1,0 +1,118 @@
+{
+  "schema": "gbyz.w1.real-negative.v0",
+  "date": "2026-12-25",
+  "case": "AC-02",
+  "title": "真实 EDA 误改：DIV_MID 并入 VIN 后 gbyz 判 FAIL",
+  "startingPoint": "Gate 0 的 v2 最终候选副本（R1=20k），不是修改主工程。",
+  "method": "调用编辑器级 eda.sch_PrimitiveWire.create([560,270,620,270,620,500,280,500,280,440])，把 TP1 引脚(560,270)沿外侧布到 VIN 导线端点(280,440)，未指定 net。工具返回 primitiveId 265fdc6d1f17b3dd、net 为空；等待 2 秒重读后网表显示 DIV_MID 全部并入 VIN。",
+  "beforePins": {
+    "R1": {
+      "1": "VIN",
+      "2": "DIV_MID"
+    },
+    "R2": {
+      "1": "DIV_MID",
+      "2": "GND"
+    },
+    "TP1": {
+      "1": "DIV_MID"
+    }
+  },
+  "afterPins": {
+    "R1": {
+      "1": "VIN",
+      "2": "VIN"
+    },
+    "R2": {
+      "1": "VIN",
+      "2": "GND"
+    },
+    "TP1": {
+      "1": "VIN"
+    }
+  },
+  "beforeImmediatePinNets": {
+    "R1": {
+      "1": "VIN",
+      "2": "DIV_MID"
+    },
+    "R2": {
+      "1": "DIV_MID",
+      "2": "GND"
+    },
+    "TP1": {
+      "1": "DIV_MID"
+    }
+  },
+  "netsBefore": [
+    "VIN",
+    "DIV_MID",
+    "GND"
+  ],
+  "netsAfter": [
+    "VIN",
+    "GND"
+  ],
+  "merger": "DIV_MID -> VIN（DIV_MID 网名消失）",
+  "verifierCommand": "gbyz verify --before gate0/w1_probes/v1-before.snapshot.json --after gate0/w1_probes/w1-merge2-reopen.snapshot.json --contract examples/contracts/gate0-ac01.json --format text",
+  "verdict": "FAIL",
+  "exitCode": 1,
+  "targetStatus": "PASS",
+  "constraintStatus": "PASS",
+  "violationCount": 5,
+  "violationCodes": [
+    "net_membership_changed",
+    "unexpected_change"
+  ],
+  "violations": [
+    {
+      "code": "unexpected_change",
+      "message": "契约未允许的字段变化: components.R1.pins.2.net: \"DIV_MID\" -> \"VIN\"",
+      "path": "components.R1.pins.2.net"
+    },
+    {
+      "code": "unexpected_change",
+      "message": "契约未允许的字段变化: components.R2.pins.1.net: \"DIV_MID\" -> \"VIN\"",
+      "path": "components.R2.pins.1.net"
+    },
+    {
+      "code": "unexpected_change",
+      "message": "契约未允许的字段变化: components.TP1.pins.1.net: \"DIV_MID\" -> \"VIN\"",
+      "path": "components.TP1.pins.1.net"
+    },
+    {
+      "code": "net_membership_changed",
+      "message": "网络 DIV_MID 成员变化: 新增 无; 移除 ['R1.2', 'R2.1', 'TP1.1']",
+      "path": "net.DIV_MID"
+    },
+    {
+      "code": "net_membership_changed",
+      "message": "网络 VIN 成员变化: 新增 ['R1.2', 'R2.1', 'TP1.1']; 移除 无",
+      "path": "net.VIN"
+    }
+  ],
+  "constraintSubstitution": "12 * 10000 / (20000 + 10000) = 4 V",
+  "reopenEqualsAfter": true,
+  "finalProject": "gate0/w1-negative-merge2",
+  "finalProjectHashes": {
+    "gai-bi-you-zheng-gate0.eprj3": "d62f8af8ef84b57027c528bbba2f979e26a0757062275ad3f470e4fb5f074dda",
+    "sch/Schematic1/P1.esch2": "751b95babbbb28f0333689aed80c75cdf497e814c3c1a6a1ef0e48a04fa14c41",
+    "sch/Schematic1/Schematic1.ecfg": "c5b4c6d181f5074fed2d7be80adc98429ca4a5be9486a1da58d24b61c26d1241",
+    "sch/Schematic1/Schematic1.evar": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "evidence": {
+    "verifyJson": "gate0/evidence/w1-ac02-merge-verify.json",
+    "verifyText": "gate0/evidence/w1-ac02-merge-verify.txt",
+    "beforeSnapshot": "gate0/w1_probes/v1-before.snapshot.json",
+    "afterSnapshot": "gate0/w1_probes/w1-merge2-reopen.snapshot.json",
+    "afterWriteSnapshot": "gate0/w1_probes/w1-primitive-merge-after.snapshot.json",
+    "openP1Response": "gate0/w1_probes/w1-merge2-reopen-p1.json",
+    "reopenNetlistResponse": "gate0/w1_probes/w1-merge2-reopen-netlist.json",
+    "probe": "gate0/w1_probes/try-primitive-merge.js"
+  },
+  "notCountedAsAcceptedEvidence": [
+    "w1-negative-short（SourcePrimitiveWire.add 误入后 R1.2 脱网，非两网合并；remove 未恢复）",
+    "w1-negative-merge（SourcePrimitiveWire.add 只产生孤立 $1N6，未合并）"
+  ],
+  "boundary": "这是对故意改错结果的 FAIL 检测证据，不代表误改能通过产品；AC-03/AC-04/AC-05/AC-06 的真实 EDA 端到端仍未执行。"
+}

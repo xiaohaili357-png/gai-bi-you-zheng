@@ -10,12 +10,13 @@
 
 公开 GitHub 仓库：<https://github.com/xiaohaili357-png/gai-bi-you-zheng>
 
-## 当前状态（2026-12-24）
+## 当前状态（2026-12-25）
 
 - 报名立项已提交，活动页显示「审核中」。
 - **v0.1 alpha 垂直切片已实现**：Python 3.11+、仅标准库，包含官方 JLCEDA 网表响应规范化、契约护栏、确定性差异、约束复算、三态判定与 CLI/SDK。不是完整产品，也不替代 EDA 官方 DRC/ERC、仿真或实测。
 - 真实 Gate 0 工程上，`gbyz verify` 对改前/改后官方网表给出 **PASS（退出码 0）**：唯一变化是 R1 的 `Name` 由 `10k` → `20k`，未改值与拓扑，`vout_nominal=4 V` 落在夹具范围 `[3.6, 4.4] V` 内。重开工程后的快照同样 PASS；格式修补候选 v2 重开后也 PASS。报告见 [`gate0/evidence/gbyz-ac01-result.json`](gate0/evidence/gbyz-ac01-result.json) 与 [`gate0/evidence/gbyz-ac01-v2-final.json`](gate0/evidence/gbyz-ac01-v2-final.json)。
-- 自动测试 16 个通过：AC-01 使用真实官方快照；AC-02～AC-06 为**合成/隔离负例**，尚未在真实 EDA 上执行误接线、回执成功但未生效等场景。详见 [`tests/test_verifier.py`](tests/test_verifier.py) 与 [`docs/acceptance.md`](docs/acceptance.md)。
+- 自动测试 16 个通过：AC-01 使用真实官方快照；AC-03～AC-06 仍为**合成/隔离负例**。详见 [`tests/test_verifier.py`](tests/test_verifier.py) 与 [`docs/acceptance.md`](docs/acceptance.md)。
+- **W1 已补齐真实 AC-02 负例**：在 `gate0/w1-negative-merge2` 上用官方 `sch_PrimitiveWire.create` 把 `DIV_MID` 误并入 `VIN`；`gbyz verify` 判 **FAIL（退出码 1）**，同时 targets/constraint 为 PASS，列出 3 项 unexpected_change 与 2 项 net_membership_changed，missing=0。关闭重开后快照一致。见 [`W1 真实负例记录`](docs/w1-real-negative-2026-12-25.md) 与 [`w1-real-negative-summary.json`](gate0/evidence/w1-real-negative-summary.json)。AC-03、AC-04 仍无真实端到端证据。
 - **内部 Gate 0 已签核（2026-12-24）**：v1 的官方 `lceda-pro format validate` 原报 1 error / 1 warning / 1 info。已定位为参考生成器 A4 模板的悬空 OBJ 引用与缺 `CANVAS`；仅修这两处格式的 v2 候选重开并通过严格官方校验（`--fail-on-problem` 退出 0，0 error / 0 warning，余 1 条跨文档 `REF_UNVERIFIABLE` info），电气内容未改。见 [格式修补记录](docs/gate0-format-remediation-2026-12-24.md) 与 [Gate 0 技术取证结果](docs/gate0-result-2026-12-24.md)。上游生成器缺陷未修，v1 仍保留为失败基线。
 - 环境/取证记录：[Gate 0 环境检查](docs/gate0-environment-2026-12-24.md)、[Gate 0 技术取证结果](docs/gate0-result-2026-12-24.md)。实施思路与验证计划见 `docs/report/` 的 v0.1 报告（规划稿，部分状态已被本页更新）。
 
@@ -60,6 +61,16 @@ gbyz verify --before gate0/probes/netlist-v1-before.json `
 汇总: targets=1, constraints=1, unexpected_changes=0, missing_evidence=0, violations=0
 ```
 
+真实 AC-02 负例（预期 FAIL，退出码 1；已实际运行）：
+
+```powershell
+gbyz verify --before gate0/w1_probes/v1-before.snapshot.json `
+  --after gate0/w1_probes/w1-merge2-reopen.snapshot.json `
+  --contract examples/contracts/gate0-ac01.json --format text
+```
+
+预期要点：`判定: FAIL (exit 1)`；targets/constraints 均 PASS；3 项 `unexpected_change`（R1.2、R2.1、TP1.1 的 net 从 DIV_MID 变 VIN）与 2 项 `net_membership_changed`；`missing_evidence=0`。
+
 - `--format json` 输出机器可读结果；`--out <file>` 另写 UTF-8 文件。
 - 改前/改后输入可以是官方 CLI `SCH_Netlist.getNetlist("JLCEDA")` 的保存结果，也可以是 `gbyz normalize` 产生的规范化快照；两者不得混用不同 schema。
 - `gbyz --help`、`gbyz verify --help`、`gbyz normalize --help` 可查看参数。
@@ -84,7 +95,7 @@ gbyz verify --before gate0/probes/netlist-v1-before.json `
 - 不自己执行改值；写入/等待/重开取证仍由官方 CLI 操作和人工编排完成。没有 MCP 封装或 Agent Skill，没有多模型接入。
 - 只解析 `JLCEDA` 网表；其它 export 类型不支持；BOM 只通过已保存属性间接核对，不生成制造 BOM。
 - 约束表达式仅适用于简单确定性算术；不做量纲推导、不确定度分析、器件应力签核或电路性能证明。
-- AC-02～AC-06 目前是合成测试，不是实际 EDA 端到端证据；Gate 0 的格式阻断已用候选 v2 解除，但这不等于完整产品验收。
+- AC-02 已有真实 EDA 误接线负例（见 [W1 真实负例记录](docs/w1-real-negative-2026-12-25.md)）；AC-03～AC-06 仍是合成测试，不是完整真实 EDA 端到端证据。Gate 0 的格式阻断已用候选 v2 解除，但这不等于完整产品验收。
 - 报名的模型厂商字段留空；核心工具不依赖大模型，若要宣称多厂商兼容须另行提供实测记录。
 
 ## 目录
@@ -98,6 +109,7 @@ gbyz verify --before gate0/probes/netlist-v1-before.json `
 │  ├─ gate0-environment-2026-12-24.md  # 实测环境与缺口
 │  ├─ gate0-result-2026-12-24.md        # 改值/重开/差异的手工取证
 │  ├─ gate0-format-remediation-2026-12-24.md # v1 官方校验告警与候选 v2 修补
+│  ├─ w1-real-negative-2026-12-25.md  # W1：真实误接线（DIV_MID→VIN）判 FAIL
 │  └─ report/                          # 实施思路与验证计划 v0.1（规划稿）
 ├─ gate0/                              # 赛事期间新建的试验工程、原始快照、证据
 ├─ examples/contracts/                # 实际可运行契约样例

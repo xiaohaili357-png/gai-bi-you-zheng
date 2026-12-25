@@ -1,0 +1,109 @@
+{
+  "constraints": [
+    {
+      "expr": "vin * R2 / (R1 + R2)",
+      "id": "vout_nominal",
+      "message": "vout_nominal = 4 V 在 [3.6, 4.4] V 内（12 * 10000 / (20000 + 10000) = 4 V）",
+      "range": [
+        3.6,
+        4.4
+      ],
+      "status": "PASS",
+      "substitution": "12 * 10000 / (20000 + 10000) = 4 V",
+      "unit": "V",
+      "value": 4.0,
+      "variables": {
+        "R1": 20000.0,
+        "R2": 10000.0,
+        "vin": 12.0
+      }
+    }
+  ],
+  "contract_id": "gate0-ac01-r1-10k-to-20k",
+  "diff": {
+    "allowed_target_paths": [
+      "components.R1.props.Name"
+    ],
+    "changed": [
+      {
+        "after": "",
+        "before": "DIV_MID",
+        "path": "components.R1.pins.2.net"
+      },
+      {
+        "after": "20k",
+        "before": "10k",
+        "path": "components.R1.props.Name"
+      }
+    ],
+    "net_membership_changes": [
+      {
+        "added": [],
+        "net": "DIV_MID",
+        "removed": [
+          "R1.2"
+        ]
+      }
+    ],
+    "unexpected": [
+      {
+        "after": "",
+        "before": "DIV_MID",
+        "kind": "unexpected_change",
+        "path": "components.R1.pins.2.net"
+      }
+    ]
+  },
+  "evidence": {
+    "after": {
+      "documentType": 1,
+      "parentProjectUuid": "1e20cd53d357107f375fdffed2186ea70c80fe4b42c0bc35a3495f947e168adb",
+      "tabId": "fc92117542867b7a@1e20cd53d357107f375fdffed2186ea70c80fe4b42c0bc35a3495f947e168adb",
+      "uuid": "fc92117542867b7a"
+    },
+    "before": {
+      "documentType": 1,
+      "parentProjectUuid": "055e4042127e2a8a7c430441386c94de8805c2b2e72b5bc92683c1d83ebbe572",
+      "tabId": "fc92117542867b7a@055e4042127e2a8a7c430441386c94de8805c2b2e72b5bc92683c1d83ebbe572",
+      "uuid": "fc92117542867b7a"
+    }
+  },
+  "exit_code": 1,
+  "missing_evidence": [],
+  "schema": "gbyz.result.v0",
+  "summary": {
+    "constraints": 1,
+    "constraints_failed": 0,
+    "missing_evidence": 0,
+    "targets": 1,
+    "targets_failed": 0,
+    "unexpected_changes": 1,
+    "violations": 2
+  },
+  "targets": [
+    {
+      "after": "20k",
+      "before": "10k",
+      "field": "value",
+      "from": "10k",
+      "path": "components.R1.props.Name",
+      "reason": "目标变化符合契约",
+      "ref": "R1",
+      "status": "PASS",
+      "to": "20k"
+    }
+  ],
+  "verdict": "FAIL",
+  "violations": [
+    {
+      "code": "unexpected_change",
+      "message": "契约未允许的字段变化: components.R1.pins.2.net: \"DIV_MID\" -> \"\"",
+      "path": "components.R1.pins.2.net"
+    },
+    {
+      "code": "net_membership_changed",
+      "message": "网络 DIV_MID 成员变化: 新增 无; 移除 ['R1.2']",
+      "path": "net.DIV_MID"
+    }
+  ]
+}
