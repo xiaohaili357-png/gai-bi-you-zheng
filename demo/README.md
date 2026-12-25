@@ -2,8 +2,7 @@
 
 `#嘉立创EDA AI生态热身赛`
 
-视频文件：[`gbyz-w3-demo.mp4`](gbyz-w3-demo.mp4)（1280×720，15 fps，H.264/yuv420p，30.2 s，543,040 B）  
-封面：[`gbyz-w3-demo-cover.png`](gbyz-w3-demo-cover.png)
+视频文件：[`gbyz-w3-demo.mp4`](gbyz-w3-demo.mp4)（1280×720，15 fps，H.264/yuv420p，30.2 s，543,040 B）。封面：[`gbyz-w3-demo-cover.png`](gbyz-w3-demo-cover.png)。
 
 > 本视频是 `v0.1.0a2` 真实命令输出的逐行脚本回放，**不是实时录屏**。画面中的 stdout 来自仓库内保存的真实 W1 快照；没有配音，没有手动改结果行。原始证据、后续 W4/W5 更强版本与最新说明见仓库根目录的 [README](../README.md)。
 
