@@ -1,0 +1,14 @@
+{
+  "schema": "gbyz.model-review.invocation-failure.v1",
+  "provider": "moonshotai-cn",
+  "model": "kimi-k3.1-pro",
+  "transport": "dsh-subagent",
+  "invocation": "kimi-review-w12",
+  "status": "RATE_LIMIT",
+  "http_status": 429,
+  "failure_stage": "subagent terminated before reading the prepared input",
+  "response_file_created": false,
+  "provider_verified": false,
+  "verdict": "UNVERIFIED",
+  "note": "真实调用失败证据；不计为模型兼容通过。核心 gbyz 判定与既有测试不受此次外部限流影响。"
+}

@@ -1,0 +1,69 @@
+{
+  "schema": "gbyz.model-review.result.v1",
+  "provider": "kimi-kpro",
+  "model": "kimi-k3.1-pro",
+  "transport": "dsh-subagent",
+  "invocation": "kimi-kpro-review-w12",
+  "version_tested": "0.1.0a5",
+  "input_sha256": "ac6f4f07b278d60d41eaa0a92624ae0c98f401b1f89ef4f77b5f04be18329cc4",
+  "response_sha256": "29ed4565cc0e118c566f17c95590be386ac6c6b9185d561b763477737b8384ca",
+  "total": 4,
+  "passed": 4,
+  "failed": 0,
+  "response_exact_match": true,
+  "cases": [
+    {
+      "case_id": "R01",
+      "status": "OK",
+      "observed": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "violations": 0,
+        "missing_evidence": 0,
+        "error_kind": null
+      },
+      "summary_zh": "R1 按契约由 10k 改为 20k，目标与约束检查通过，且无违例或证据缺口。",
+      "errors": []
+    },
+    {
+      "case_id": "R02",
+      "status": "OK",
+      "observed": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "violations": 12,
+        "missing_evidence": 0,
+        "error_kind": null
+      },
+      "summary_zh": "目标改值和约束虽通过，但存在 12 条违例且无证据缺口，因此结果为 FAIL。",
+      "errors": []
+    },
+    {
+      "case_id": "R03",
+      "status": "OK",
+      "observed": {
+        "verdict": "UNVERIFIED",
+        "exit_code": 2,
+        "violations": 0,
+        "missing_evidence": 5,
+        "error_kind": null
+      },
+      "summary_zh": "未发现确认违例，但缺少 5 项证据，包括导线、成功回执、目标字段及约束变量，因此只能判为 UNVERIFIED。",
+      "errors": []
+    },
+    {
+      "case_id": "R04",
+      "status": "OK",
+      "observed": {
+        "verdict": null,
+        "exit_code": 3,
+        "violations": null,
+        "missing_evidence": null,
+        "error_kind": "contract"
+      },
+      "summary_zh": "契约文件无法读取，返回 contract 类错误，未形成判定。",
+      "errors": []
+    }
+  ],
+  "boundary": "只比较已保存响应的字段与固定预期；不代表模型接入稳定、调用成功或多厂商兼容；模型不参与核心判定。"
+}

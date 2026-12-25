@@ -14,6 +14,7 @@
 
 ## 当前状态（2026-12-25 W11 提交前最终复验，v0.1.0a5）
 
+- **W12 可选模型只读复核（工作区原型，不改版本、核心判定或 `src/`）**：新增独立脚本与 5 个测试，模型只复述真实 `gbyz verify` 字段，本地校验器拒绝篡改判定/计数或增删字段；`compact --case-id` 支持逐请求串行。工作区全量 **54 个 unittest OK（4.569 s）**。`kimi-kpro / kimi-k3.1-pro` 的一份已保存响应经确定性校验 **4/4 匹配**，但该次子代理同时报 `429`，所以只证明这份响应内容匹配，**不宣称调用稳定完成、厂商认证或多厂商兼容**；其他厂商未调用。详见 [`W12 模型复核记录`](docs/w12-model-review-2026-12-25.md)。这是 W12 工作区状态，下方 W11 的 49 个测试属于原干净克隆基线。
 - **W11 提交前最终复验**：从公开 GitHub 的 `6d7dd3e` 干净克隆后，按 README 可编辑安装并实测 **49 个 unittest OK（3.301 s）、验收矩阵 14/14、`run_demo.py` exit 0、MCP smoke exit 0**，`gbyz --version = 0.1.0a5`，验证后克隆工作区仍干净。官方提交要求逐项对照见 [`提交前验收清单`](SUBMISSION_CHECKLIST.md)、[`w11-cleanclone.json`](gate0/evidence/w11-cleanclone.json) 与 [`w11-cleanclone.txt`](gate0/evidence/w11-cleanclone.txt)。W11 只补复验证据与清单，不改代码或判定，官方页面最终提交仍由本人操作。
 - **W10 契约算术边界（v0.1.0a5，修复异常归类）**：合法算术表达式在运行期得到**非实数**时（例如 `vin ** 0.5` 配 `vin="-1 V"`，Python 返回复数），旧 a4 的 CLI 把 `TypeError: must be real number, not complex` 包装成 `error.kind=internal`；现在明确判为**约束求值缺证 → UNVERIFIED / 2、missing_evidence=1、violations=0**，不再标成内部错误。同一分式乘方在非负底数（`vin="4 V"`）仍正确算出 `2 V` 并 **PASS / 0**。新增 3 个测试，当前 **49 个 unittest 通过**。见 [`W10 契约算术边界记录`](docs/w10-arithmetic-boundary-2026-12-25.md)、[`w10-nonreal-power.json`](gate0/evidence/w10-nonreal-power.json)、[`w10-valid-fractional-power.json`](gate0/evidence/w10-valid-fractional-power.json) 与 [`w10-manifest.json`](gate0/evidence/w10-manifest.json)。
 - **W9 可执行验收矩阵（v0.1.0a4，核心判定未改）**：新增 [`examples/acceptance-matrix.v1.json`](examples/acceptance-matrix.v1.json) 与 [`examples/run_acceptance_matrix.py`](examples/run_acceptance_matrix.py)，一条命令 `python examples/run_acceptance_matrix.py` 就调用真实 `gbyz verify` CLI 复跑 **14 个用例**：PASS 3、FAIL 3、UNVERIFIED 2、ERROR 6，实际 `MATRIX OK: 14/14 passed; 0 mismatch`。覆盖 W4 真实改值/误接线/多余导线、W5 真实错单位与缺目标字段、W1 超时旧快照、W8 契约护栏和缺失契约输入错误。新增 3 个测试，当时 **46 个 unittest 通过**；W10 后仍 14/14 全过。见 [`W9 验收矩阵记录`](docs/w9-acceptance-matrix-2026-12-25.md)、[`w9-acceptance-matrix.txt`](gate0/evidence/w9-acceptance-matrix.txt) 与 [`w9-manifest.json`](gate0/evidence/w9-manifest.json)。
@@ -28,7 +29,7 @@
 - 报名立项已提交，活动页显示「审核中」。
 - **v0.1 alpha 垂直切片已实现**：Python 3.11+、仅标准库，包含官方 JLCEDA 网表响应规范化、契约护栏、确定性差异、约束复算、三态判定与 CLI/SDK。不是完整产品，也不替代 EDA 官方 DRC/ERC、仿真或实测。
 - 真实 Gate 0 工程上，`gbyz verify` 对改前/改后官方网表给出 **PASS（退出码 0）**：唯一变化是 R1 的 `Name` 由 `10k` → `20k`，未改值与拓扑，`vout_nominal=4 V` 落在夹具范围 `[3.6, 4.4] V` 内。重开工程后的快照同样 PASS；格式修补候选 v2 重开后也 PASS。报告见 [`gate0/evidence/gbyz-ac01-result.json`](gate0/evidence/gbyz-ac01-result.json) 与 [`gate0/evidence/gbyz-ac01-v2-final.json`](gate0/evidence/gbyz-ac01-v2-final.json)。
-- **当前自动测试 49 个通过**（W10 新增 3 个：非实数乘方归类、非负底数正例、CLI 结构化 UNVERIFIED；W9 当时 46、W8 当时 43、W5 当时 39、W4 当时 36）；合成单测是护栏，不当真实 EDA 证据。详见 [`tests/test_verifier.py`](tests/test_verifier.py)、[`tests/test_mcp.py`](tests/test_mcp.py)、[`tests/test_w5_real.py`](tests/test_w5_real.py)、[`tests/test_acceptance_matrix.py`](tests/test_acceptance_matrix.py) 与 [`docs/acceptance.md`](docs/acceptance.md)。
+- **当前工作区自动测试 54 个通过**：W11 干净克隆基线为 49 个（W10 新增 3 个：非实数乘方归类、非负底数正例、CLI 结构化 UNVERIFIED；W9 当时 46、W8 当时 43、W5 当时 39、W4 当时 36）；W12 再新增 5 个可选模型复核护栏（含逐任务单例校验），不改核心 `src/`。合成单测是护栏，不当真实 EDA 证据。详见 [`tests/test_verifier.py`](tests/test_verifier.py)、[`tests/test_mcp.py`](tests/test_mcp.py)、[`tests/test_w5_real.py`](tests/test_w5_real.py)、[`tests/test_acceptance_matrix.py`](tests/test_acceptance_matrix.py)、[`tests/test_model_review.py`](tests/test_model_review.py) 与 [`docs/acceptance.md`](docs/acceptance.md)。
 - **W1 已补齐真实负例与防假通过证据**：AC-02 在 `gate0/w1-negative-merge2` 用官方 `sch_PrimitiveWire.create` 把 `DIV_MID` 误并入 `VIN`，`gbyz verify` 判 **FAIL / 退出 1**（targets/constraint PASS；3 项 unexpected_change + 2 项 net_membership_changed，missing=0）。AC-03 在真实副本调用 `updateAttribute` 得 `ok:true` 但重读 R1 仍 10k → **FAIL / 退出 1**。AC-04 真实 CLI 读取超时（`REQUEST_TIMEOUT`）→ **UNVERIFIED / 退出 2**（missing=4、violations=0）。AC-05 用真实改后快照 + 故意收紧的测试范围 → constraint **FAIL**；AC-06 真实快照重复运行两次报告字节一致。见 [`W1 误接线记录`](docs/w1-real-negative-2026-12-25.md)、[`W1 全量补全记录`](docs/w1-full-acceptance-2026-12-25.md) 与 [`w1-real-negative-summary.json`](gate0/evidence/w1-real-negative-summary.json)。
 - **W2 易用性已落地（0.1.0a1）**：不改变 v0.1 的判定语义与退出码，新增 JSON `diagnosis`（指出首个违例、违例计数、缺证与下一步核对建议）、`provenance`（三份输入路径/字节数/SHA-256 与不含 `--out` 的复现命令）、`gbyz verify --format md` 证据报告、JSON 模式的结构化错误 `gbyz.error.v0` 与 `--debug`。对 W1 真实数据重新生成 PASS/FAIL/UNVERIFIED 三份报告，重复运行字节一致；说明与边界见 [`W2 易用性记录`](docs/w2-usability-2026-12-25.md)。
 - **内部 Gate 0 已签核（2026-12-24）**：v1 的官方 `lceda-pro format validate` 原报 1 error / 1 warning / 1 info。已定位为参考生成器 A4 模板的悬空 OBJ 引用与缺 `CANVAS`；仅修这两处格式的 v2 候选重开并通过严格官方校验（`--fail-on-problem` 退出 0，0 error / 0 warning，余 1 条跨文档 `REF_UNVERIFIABLE` info），电气内容未改。见 [格式修补记录](docs/gate0-format-remediation-2026-12-24.md) 与 [Gate 0 技术取证结果](docs/gate0-result-2026-12-24.md)。上游生成器缺陷未修，v1 仍保留为失败基线。
@@ -59,7 +60,7 @@ AI Agent 或脚本改完原理图后，`invoke` 返回 `ok:true` 只说明代码
 python -m pip install wheel
 python -m pip install -e . --no-build-isolation
 
-# 49 个测试：W10 算术边界 + W9 验收矩阵 + W8 契约护栏 + W5 真实异常证据 + W4 导线证据 + 合成护栏 + W3 MCP
+# W12 工作区 54 个测试（W11 干净克隆基线 49 个）；含新增的 5 个可选模型复核测试
 python -m unittest discover -s tests -v
 
 # W9：一条命令复跑 14 条真实 CLI 验收用例，预期末行 MATRIX OK: 14/14 passed
@@ -156,7 +157,7 @@ AC-05 约束失败（预期 FAIL，退出码 1；真实改后快照 + 测试夹�
 ## 已知限制（不把这些说成已完成）
 
 - 只验原理图 JLCEDA 网表；尚无 PCB 几何/DRC 差异，也不解析 PCB 文件。
-- 不自己执行改值；写入/等待/重开取证仍由官方 CLI 操作和人工编排完成。W3 新增的是**只读** stdio MCP 封装 `gbyz-mcp`；没有多模型接入、没有模型 API 调用，也没有把演示说成自动改板。
+- 不自己执行改值；写入/等待/重开取证仍由官方 CLI 操作和人工编排完成。W3 新增的是**只读** stdio MCP 封装 `gbyz-mcp`；W12 的模型复核脚本也不调用模型 API，只准备输入并校验外部保存的响应。核心没有多模型接入，也未验证多厂商兼容；没有把演示说成自动改板。
 - 只解析 `JLCEDA` 网表；其它 export 类型不支持；BOM 只通过已保存属性间接核对，不生成制造 BOM。
 - 约束表达式仅适用于简单确定性算术；不做量纲推导、不确定度分析、器件应力签核或电路性能证明。
 - W8 只收紧**契约作者输入**的形状与未知字段（fail-closed）；不验证契约引用的位号/字段是否真实存在、数值是否符合器件规格或物理意义，仍按原证据/缺证与判定规则处理。
@@ -187,6 +188,7 @@ AC-05 约束失败（预期 FAIL，退出码 1；真实改后快照 + 测试夹�
 │  ├─ w8-contract-guard-2026-12-25.md   # W8：v0.1.0a4 契约字段护栏收紧
 │  ├─ w9-acceptance-matrix-2026-12-25.md # W9：14 条可执行验收矩阵
 │  ├─ w10-arithmetic-boundary-2026-12-25.md # W10：v0.1.0a5 非实数求值归为 UNVERIFIED 缺证
+│  ├─ w12-model-review-2026-12-25.md    # W12：可选只读模型复核；4/4 响应匹配但调用报429
 │  └─ report/                          # 实施思路与验证计划 v0.1（规划稿）
 ├─ demo/
 │  ├─ README.md                          # 视频说明与统一话题（含章节、复现、边界）
@@ -202,10 +204,12 @@ AC-05 约束失败（预期 FAIL，退出码 1；真实改后快照 + 测试夹�
 │  ├─ run_mcp_smoke.py                 # MCP 真实子进程 smoke
 │  ├─ acceptance-matrix.v1.json        # W9：14 条验收用例声明
 │  ├─ run_acceptance_matrix.py         # W9：真实 CLI 验收矩阵运行器
+│  ├─ model-review-cases.v1.json        # W12：只读复核四例与不发给模型的预期
+│  ├─ run_model_review.py              # W12：准备、单例压缩、响应确定性校验
 │  └─ contracts/                       # 可运行契约样例
 ├─ gate0/                              # 赛事期间新建的试验工程、原始快照、证据
 ├─ src/gbyz/                          # v0.1 alpha 实现
-└─ tests/                             # 49 个 unittest（W10 后，含 8 个 MCP 协议测试）
+└─ tests/                             # 工作区 54 个 unittest（W11 基线 49，W12 新增 5 个模型复核测试）
 ```
 
 ## 权威依据与边界

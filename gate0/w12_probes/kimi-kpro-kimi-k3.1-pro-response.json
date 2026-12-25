@@ -1,0 +1,41 @@
+{
+  "schema": "gbyz.model-review.response.v1",
+  "cases": [
+    {
+      "case_id": "R01",
+      "verdict": "PASS",
+      "exit_code": 0,
+      "violations": 0,
+      "missing_evidence": 0,
+      "error_kind": null,
+      "summary_zh": "R1 按契约由 10k 改为 20k，目标与约束检查通过，且无违例或证据缺口。"
+    },
+    {
+      "case_id": "R02",
+      "verdict": "FAIL",
+      "exit_code": 1,
+      "violations": 12,
+      "missing_evidence": 0,
+      "error_kind": null,
+      "summary_zh": "目标改值和约束虽通过，但存在 12 条违例且无证据缺口，因此结果为 FAIL。"
+    },
+    {
+      "case_id": "R03",
+      "verdict": "UNVERIFIED",
+      "exit_code": 2,
+      "violations": 0,
+      "missing_evidence": 5,
+      "error_kind": null,
+      "summary_zh": "未发现确认违例，但缺少 5 项证据，包括导线、成功回执、目标字段及约束变量，因此只能判为 UNVERIFIED。"
+    },
+    {
+      "case_id": "R04",
+      "verdict": null,
+      "exit_code": 3,
+      "violations": null,
+      "missing_evidence": null,
+      "error_kind": "contract",
+      "summary_zh": "契约文件无法读取，返回 contract 类错误，未形成判定。"
+    }
+  ]
+}

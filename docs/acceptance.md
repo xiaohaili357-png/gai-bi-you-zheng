@@ -189,3 +189,16 @@ W11 以公开 GitHub `main` 的 `6d7dd3e` 为代码验收对象，克隆到空�
 | W11-A4 | 提交材料与链接 | README 与 demo/README 的统一话题各 1 次；Apache-2.0 LICENSE 存在；主审文档内部链接审计 missing=0；官方页面最终提交、站外视频发布/话题、报名审核与账户付款仍由本人确认，本轮未做 |
 
 证据：[`w11-cleanclone.txt`](../gate0/evidence/w11-cleanclone.txt)、[`w11-cleanclone.json`](../gate0/evidence/w11-cleanclone.json)、[`w11-local-restore.txt`](../gate0/evidence/w11-local-restore.txt)、[`w11-link-audit.txt`](../gate0/evidence/w11-link-audit.txt)、[`w11-manifest.json`](../gate0/evidence/w11-manifest.json)。复验脚本是 [`capture_w11_cleanclone.py`](../gate0/w11_probes/capture_w11_cleanclone.py)。W11 只补复验证据与清单，没有新 EDA 写入、没有新电气结论、未改 `src/`、`tests/`、契约 schema、版本号或行为；W7 视频仍是 a3 录制，未冒充 a5 新录。
+
+## W12 可选模型只读复核（2026-12-25，实验性，v0.1.0a5，核心未改）
+
+W12 不属于参赛硬门槛，也不改 `src/gbyz/`、契约、快照、CLI verdict 或版本。模型不参与判定，只读取真实 `gbyz verify` JSON，并输出固定 schema 的只读复核。详见 [`W12 模型复核记录`](w12-model-review-2026-12-25.md)。
+
+| 编号 | 探测 | 实测结果与边界 |
+|---|---|---|
+| W12-A1 | 输入准备 | `prepare` 实际跑四例 CLI；`expect` 不进入模型输入，`MISMATCH` 负例（把 FAIL 改成 PASS、给 ERROR 编造计数）能拒绝；`compact` 可输出 4 例或 `--case-id` 单例，供串行调用 |
+| W12-A2 | `kimi-kpro / kimi-k3.1-pro` 的一份已保存响应 | 响应文件 1,227 B，SHA-256 `29ed4565…b8384ca`；本地 `validate` 四例字段/退出码/计数/错误类型 **4/4 精确匹配**，结果见 [`kimi-kpro-review-result.json`](../gate0/w12_probes/kimi-kpro-review-result.json)。该次子代理最终向宿主报 429；因此不将它计作稳定接入或兼容认证 |
+| W12-A3 | 其他请求 | `moonshotai-cn / kimi-k3.1-pro` 的两次子代理尝试、切换通道后的 `kimi-single-r01` 单例尝试均返回 429 且无响应文件；首轮失败诊断见 [`w12-kimi-rate-limit.json`](../gate0/evidence/w12-kimi-rate-limit.json)。不再为额度消耗重试，其他厂商未调用 |
+| W12-A4 | 本地回归 | W12 工作区全量 **54 个 unittest OK（4.569 s）**（W11 基线 49 + 5 个模型复核护栏）；W9 矩阵仍 14/14，demo/MCP smoke 退出 0。源版本仍是 `0.1.0a5`；W11 干净克隆的 49 个结果保留为历史，不混写 |
+
+W12 的结论边界：成功证据仅限一份实际落盘的响应内容与冻结预期匹配；该次调用通道同时报 429，不证明稳定完成，更不证明其他模型或厂商兼容。工具生态参赛核心仍是确定性的 `gbyz` 验收。

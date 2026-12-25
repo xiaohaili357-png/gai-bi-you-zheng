@@ -1,0 +1,242 @@
+{
+  "schema": "gbyz.acceptance-matrix.result.v1",
+  "matrix": "examples/acceptance-matrix.v1.json",
+  "version_tested": "0.1.0a4",
+  "total": 14,
+  "passed": 14,
+  "failed": 0,
+  "cases": [
+    {
+      "id": "M01",
+      "title": "AC-01 真实改值 → PASS / 0",
+      "status": "OK",
+      "process_exit_code": 0,
+      "observed": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "summary": {
+          "constraints": 1,
+          "constraints_failed": 0,
+          "missing_evidence": 0,
+          "targets": 1,
+          "targets_failed": 0,
+          "unexpected_changes": 0,
+          "violations": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "id": "M02",
+      "title": "AC-02 真实误接线 → FAIL / 1（12 条违例）",
+      "status": "OK",
+      "process_exit_code": 1,
+      "observed": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "summary": {
+          "constraints": 1,
+          "constraints_failed": 0,
+          "missing_evidence": 0,
+          "targets": 1,
+          "targets_failed": 0,
+          "unexpected_changes": 10,
+          "violations": 12
+        }
+      },
+      "errors": []
+    },
+    {
+      "id": "M03",
+      "title": "W4 真实多余导线（四个引脚网不变）→ FAIL / 1（2 条违例）",
+      "status": "OK",
+      "process_exit_code": 1,
+      "observed": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "summary": {
+          "constraints": 1,
+          "constraints_failed": 0,
+          "missing_evidence": 0,
+          "targets": 1,
+          "targets_failed": 0,
+          "unexpected_changes": 2,
+          "violations": 2
+        }
+      },
+      "errors": []
+    },
+    {
+      "id": "M04",
+      "title": "AC-01 关闭重开后快照 → PASS / 0",
+      "status": "OK",
+      "process_exit_code": 0,
+      "observed": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "summary": {
+          "constraints": 1,
+          "constraints_failed": 0,
+          "missing_evidence": 0,
+          "targets": 1,
+          "targets_failed": 0,
+          "unexpected_changes": 0,
+          "violations": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "id": "M05",
+      "title": "W5 真实错单位 20 kF → FAIL / 1（1 违例、1 缺证）",
+      "status": "OK",
+      "process_exit_code": 1,
+      "observed": {
+        "verdict": "FAIL",
+        "exit_code": 1,
+        "summary": {
+          "constraints": 1,
+          "constraints_failed": 0,
+          "missing_evidence": 1,
+          "targets": 1,
+          "targets_failed": 1,
+          "unexpected_changes": 0,
+          "violations": 1
+        }
+      },
+      "errors": []
+    },
+    {
+      "id": "M06",
+      "title": "W5 真实缺目标字段（官方移除 R1）→ UNVERIFIED / 2",
+      "status": "OK",
+      "process_exit_code": 2,
+      "observed": {
+        "verdict": "UNVERIFIED",
+        "exit_code": 2,
+        "summary": {
+          "constraints": 1,
+          "constraints_failed": 0,
+          "missing_evidence": 2,
+          "targets": 1,
+          "targets_failed": 0,
+          "unexpected_changes": 0,
+          "violations": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "id": "M07",
+      "title": "AC-04 真实 CLI 超时旧快照 → UNVERIFIED / 2（缺证 5，含缺 wires）",
+      "status": "OK",
+      "process_exit_code": 2,
+      "observed": {
+        "verdict": "UNVERIFIED",
+        "exit_code": 2,
+        "summary": {
+          "constraints": 1,
+          "constraints_failed": 0,
+          "missing_evidence": 5,
+          "targets": 1,
+          "targets_failed": 0,
+          "unexpected_changes": 0,
+          "violations": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "id": "M08",
+      "title": "W8 顶层 constrains 拼写错误 → ERROR / 3，无 verdict",
+      "status": "OK",
+      "process_exit_code": 3,
+      "observed": {
+        "schema": "gbyz.error.v0",
+        "exit_code": 3,
+        "error_kind": "contract"
+      },
+      "errors": []
+    },
+    {
+      "id": "M09",
+      "title": "W8 target 未知字段 ref_typo → ERROR / 3，无 verdict",
+      "status": "OK",
+      "process_exit_code": 3,
+      "observed": {
+        "schema": "gbyz.error.v0",
+        "exit_code": 3,
+        "error_kind": "contract"
+      },
+      "errors": []
+    },
+    {
+      "id": "M10",
+      "title": "W8 constraint 未知字段 range_typo → ERROR / 3，无 verdict",
+      "status": "OK",
+      "process_exit_code": 3,
+      "observed": {
+        "schema": "gbyz.error.v0",
+        "exit_code": 3,
+        "error_kind": "contract"
+      },
+      "errors": []
+    },
+    {
+      "id": "M11",
+      "title": "W8 缺少 constraints 键 → ERROR / 3，无 verdict",
+      "status": "OK",
+      "process_exit_code": 3,
+      "observed": {
+        "schema": "gbyz.error.v0",
+        "exit_code": 3,
+        "error_kind": "contract"
+      },
+      "errors": []
+    },
+    {
+      "id": "M12",
+      "title": "W8 description 不是字符串 → ERROR / 3，无 verdict",
+      "status": "OK",
+      "process_exit_code": 3,
+      "observed": {
+        "schema": "gbyz.error.v0",
+        "exit_code": 3,
+        "error_kind": "contract"
+      },
+      "errors": []
+    },
+    {
+      "id": "M13",
+      "title": "W8 显式空约束 constraints: [] → PASS / 0（约束数 0）",
+      "status": "OK",
+      "process_exit_code": 0,
+      "observed": {
+        "verdict": "PASS",
+        "exit_code": 0,
+        "summary": {
+          "constraints": 0,
+          "constraints_failed": 0,
+          "missing_evidence": 0,
+          "targets": 1,
+          "targets_failed": 0,
+          "unexpected_changes": 0,
+          "violations": 0
+        }
+      },
+      "errors": []
+    },
+    {
+      "id": "M14",
+      "title": "契约文件不存在 → ERROR / 3（输入/契约错误独立路径）",
+      "status": "OK",
+      "process_exit_code": 3,
+      "observed": {
+        "schema": "gbyz.error.v0",
+        "exit_code": 3,
+        "error_kind": "contract"
+      },
+      "errors": []
+    }
+  ]
+}

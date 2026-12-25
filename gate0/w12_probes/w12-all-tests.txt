@@ -1,0 +1,110 @@
+python.exe : test_expectation_checker_rejects_tampering (test_acceptance_matrix.AcceptanceMatrixTests.test_expectation_
+checker_rejects_tampering) ... ok
+所在位置 行:1 字符: 255
++ ... ython.exe'; & $python -m unittest discover -s tests -v *> gate0\w12_p ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_expectatio...mpering) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_manifest_declares_all_paths_and_outcome_kinds (test_acceptance_matrix.AcceptanceMatrixTests.test_manifest_declares
+_all_paths_and_outcome_kinds) ... ok
+test_repository_matrix_runs_all_cases_and_writes_result (test_acceptance_matrix.AcceptanceMatrixTests.test_repository_m
+atrix_runs_all_cases_and_writes_result) ... ok
+test_initialize_and_tools_list (test_mcp.McpProtocolTests.test_initialize_and_tools_list) ... ok
+test_missing_contract_is_structured_error_result (test_mcp.McpProtocolTests.test_missing_contract_is_structured_error_r
+esult) ... ok
+test_notification_has_no_response (test_mcp.McpProtocolTests.test_notification_has_no_response) ... ok
+test_pass_is_valid_tool_result_not_protocol_error (test_mcp.McpProtocolTests.test_pass_is_valid_tool_result_not_protoco
+l_error) ... ok
+test_pass_positive_returns_exit_zero (test_mcp.McpProtocolTests.test_pass_positive_returns_exit_zero) ... ok
+test_stdio_roundtrip_uses_newline_delimited_jsonrpc (test_mcp.McpProtocolTests.test_stdio_roundtrip_uses_newline_delimi
+ted_jsonrpc) ... ok
+test_unknown_method_returns_jsonrpc_error (test_mcp.McpProtocolTests.test_unknown_method_returns_jsonrpc_error) ... ok
+test_unknown_tool_name_is_invalid_params (test_mcp.McpProtocolTests.test_unknown_tool_name_is_invalid_params) ... ok
+test_cases_cover_four_result_kinds_without_exposing_answers_in_prompt (test_model_review.ModelReviewTests.test_cases_co
+ver_four_result_kinds_without_exposing_answers_in_prompt) ... ok
+test_prepare_excludes_expected_answers_and_cli_validate_writes_result (test_model_review.ModelReviewTests.test_prepare_
+excludes_expected_answers_and_cli_validate_writes_result) ... ok
+test_single_case_compact_and_validation_support_serial_requests (test_model_review.ModelReviewTests.test_single_case_co
+mpact_and_validation_support_serial_requests) ... ok
+test_validator_accepts_exact_review_and_rejects_model_overrule (test_model_review.ModelReviewTests.test_validator_accep
+ts_exact_review_and_rejects_model_overrule) ... ok
+test_validator_rejects_missing_cases_and_error_path_fake_counts (test_model_review.ModelReviewTests.test_validator_reje
+cts_missing_cases_and_error_path_fake_counts) ... ok
+test_cli_json_errors_are_structured_and_debug_is_opt_in (test_verifier.CliExitCodeTests.test_cli_json_errors_are_struct
+ured_and_debug_is_opt_in) ... ok
+test_cli_json_includes_diagnosis_and_file_provenance (test_verifier.CliExitCodeTests.test_cli_json_includes_diagnosis_a
+nd_file_provenance) ... ok
+test_cli_markdown_is_actionable_deterministic_and_records_argv (test_verifier.CliExitCodeTests.test_cli_markdown_is_act
+ionable_deterministic_and_records_argv) ... ok
+test_cli_misspelled_contract_key_is_error_3_not_a_verdict (test_verifier.CliExitCodeTests.test_cli_misspelled_contract_
+key_is_error_3_not_a_verdict) ... ok
+test_cli_non_real_power_is_unverified_not_internal_error (test_verifier.CliExitCodeTests.test_cli_non_real_power_is_unv
+erified_not_internal_error) ... ok
+test_cli_normalize_is_reusable_snapshot (test_verifier.CliExitCodeTests.test_cli_normalize_is_reusable_snapshot) ... ok
+test_cli_normalize_with_wires_attaches_real_wire_evidence (test_verifier.CliExitCodeTests.test_cli_normalize_with_wires
+_attaches_real_wire_evidence) ... ok
+test_cli_pass_fail_unverified_exit_codes (test_verifier.CliExitCodeTests.test_cli_pass_fail_unverified_exit_codes) ... 
+ok
+test_cli_unverified_diagnosis_keeps_missing_evidence_upfront (test_verifier.CliExitCodeTests.test_cli_unverified_diagno
+sis_keeps_missing_evidence_upfront) ... ok
+test_diagnosis_violation_counts_match_real_w1_fail (test_verifier.CliExitCodeTests.test_diagnosis_violation_counts_matc
+h_real_w1_fail) ... ok
+test_bad_range_raises_contract_error (test_verifier.ContractGuardTests.test_bad_range_raises_contract_error) ... ok
+test_constraints_key_must_be_explicit_even_when_empty (test_verifier.ContractGuardTests.test_constraints_key_must_be_ex
+plicit_even_when_empty) ... ok
+test_description_must_be_text (test_verifier.ContractGuardTests.test_description_must_be_text) ... ok
+test_expression_calls_and_attribute_access_are_rejected (test_verifier.ContractGuardTests.test_expression_calls_and_att
+ribute_access_are_rejected) ... ok
+test_invalid_json_raises_snapshot_format_error (test_verifier.ContractGuardTests.test_invalid_json_raises_snapshot_form
+at_error) ... ok
+test_non_negative_fractional_power_still_evaluates (test_verifier.ContractGuardTests.test_non_negative_fractional_power
+_still_evaluates) ... ok
+test_non_real_power_is_unverified_gap_not_internal_error (test_verifier.ContractGuardTests.test_non_real_power_is_unver
+ified_gap_not_internal_error) ... ok
+test_schema_is_checked (test_verifier.ContractGuardTests.test_schema_is_checked) ... ok
+test_unknown_fields_are_rejected_at_every_level (test_verifier.ContractGuardTests.test_unknown_fields_are_rejected_at_e
+very_level) ... ok
+test_ac01_real_change_passes_and_names_only_expected_diff (test_verifier.Gate0AcceptanceTests.test_ac01_real_change_pas
+ses_and_names_only_expected_diff) ... ok
+test_ac01_reopened_snapshot_also_passes (test_verifier.Gate0AcceptanceTests.test_ac01_reopened_snapshot_also_passes) ..
+. ok
+test_ac02_wire_merge_fails_and_names_affected_nets (test_verifier.Gate0AcceptanceTests.test_ac02_wire_merge_fails_and_n
+ames_affected_nets) ... ok
+test_ac03_ok_receipt_but_unchanged_value_fails (test_verifier.Gate0AcceptanceTests.test_ac03_ok_receipt_but_unchanged_v
+alue_fails) ... ok
+test_ac04_missing_target_field_is_unverified_not_pass (test_verifier.Gate0AcceptanceTests.test_ac04_missing_target_fiel
+d_is_unverified_not_pass) ... ok
+test_ac04_timeout_style_ok_false_response_is_unverified (test_verifier.Gate0AcceptanceTests.test_ac04_timeout_style_ok_
+false_response_is_unverified) ... ok
+test_ac04_timeout_without_logs_keeps_cli_error_code (test_verifier.Gate0AcceptanceTests.test_ac04_timeout_without_logs_
+keeps_cli_error_code) ... ok
+test_ac04_unknown_or_bad_unit_is_unverified_not_pass (test_verifier.Gate0AcceptanceTests.test_ac04_unknown_or_bad_unit_
+is_unverified_not_pass) ... ok
+test_ac05_target_met_but_constraint_fails (test_verifier.Gate0AcceptanceTests.test_ac05_target_met_but_constraint_fails
+) ... ok
+test_ac06_repeated_and_reordered_inputs_give_identical_result (test_verifier.Gate0AcceptanceTests.test_ac06_repeated_an
+d_reordered_inputs_give_identical_result) ... ok
+test_snapshot_normalization_removes_volatile_page_fields (test_verifier.Gate0AcceptanceTests.test_snapshot_normalizatio
+n_removes_volatile_page_fields) ... ok
+test_extra_wire_only_is_rejected_even_when_pin_nets_are_unchanged (test_verifier.WireAwareSnapshotTests.test_extra_wire
+_only_is_rejected_even_when_pin_nets_are_unchanged) ... ok
+test_failed_wire_api_read_is_recorded_as_gap (test_verifier.WireAwareSnapshotTests.test_failed_wire_api_read_is_recorde
+d_as_gap) ... ok
+test_malformed_wire_points_raise_snapshot_format_error (test_verifier.WireAwareSnapshotTests.test_malformed_wire_points
+_raise_snapshot_format_error) ... ok
+test_missing_wire_evidence_is_unverified_not_pass (test_verifier.WireAwareSnapshotTests.test_missing_wire_evidence_is_u
+nverified_not_pass) ... ok
+test_wire_normalization_sorts_ids_and_drops_only_adjacent_duplicate_points (test_verifier.WireAwareSnapshotTests.test_w
+ire_normalization_sorts_ids_and_drops_only_adjacent_duplicate_points) ... ok
+test_real_invalid_unit_on_target_is_confirmed_fail_with_missing_constraint (test_w5_real.W5RealAbnormalEvidenceTests.te
+st_real_invalid_unit_on_target_is_confirmed_fail_with_missing_constraint) ... ok
+test_real_removed_component_missing_target_field_is_unverified_not_pass (test_w5_real.W5RealAbnormalEvidenceTests.test_
+real_removed_component_missing_target_field_is_unverified_not_pass) ... ok
+test_reopened_real_abnormal_snapshots_are_unchanged (test_w5_real.W5RealAbnormalEvidenceTests.test_reopened_real_abnorm
+al_snapshots_are_unchanged) ... ok
+
+----------------------------------------------------------------------
+Ran 54 tests in 4.569s
+
+OK

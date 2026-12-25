@@ -1,0 +1,40 @@
+{
+  "schema": "gbyz.model-review-cases.v1",
+  "title": "改必有证 · 模型只读复核固定样例",
+  "version_tested": "0.1.0a5",
+  "notes": "模型只读取 gbyz verify 的真实 JSON 结果并做结构化复述；expect 仅由校验器读取，不进入模型输入。模型不得修改原始 verdict、summary 或退出码。",
+  "cases": [
+    {
+      "id": "R01",
+      "title": "真实改值 PASS",
+      "before": "gate0/w4_probes/snapshots/before.snapshot.json",
+      "after": "gate0/w4_probes/snapshots/after.snapshot.json",
+      "contract": "examples/contracts/gate0-ac01.json",
+      "expect": {"verdict": "PASS", "exit_code": 0, "violations": 0, "missing_evidence": 0, "error_kind": null}
+    },
+    {
+      "id": "R02",
+      "title": "真实误接线 FAIL",
+      "before": "gate0/w4_probes/snapshots/before.snapshot.json",
+      "after": "gate0/w4_probes/snapshots/merge2-after.snapshot.json",
+      "contract": "examples/contracts/gate0-ac01.json",
+      "expect": {"verdict": "FAIL", "exit_code": 1, "violations": 12, "missing_evidence": 0, "error_kind": null}
+    },
+    {
+      "id": "R03",
+      "title": "真实超时证据 UNVERIFIED",
+      "before": "gate0/w4_probes/snapshots/before.snapshot.json",
+      "after": "gate0/w1_probes/w1-ac04-timeout.snapshot.json",
+      "contract": "examples/contracts/gate0-ac01.json",
+      "expect": {"verdict": "UNVERIFIED", "exit_code": 2, "violations": 0, "missing_evidence": 5, "error_kind": null}
+    },
+    {
+      "id": "R04",
+      "title": "缺失契约 ERROR",
+      "before": "gate0/w4_probes/snapshots/before.snapshot.json",
+      "after": "gate0/w4_probes/snapshots/after.snapshot.json",
+      "contract": "examples/contracts/does-not-exist.json",
+      "expect": {"verdict": null, "exit_code": 3, "violations": null, "missing_evidence": null, "error_kind": "contract"}
+    }
+  ]
+}

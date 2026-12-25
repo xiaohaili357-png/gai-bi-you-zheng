@@ -1,0 +1,59 @@
+{
+  "schema": "gbyz.model-review.input.v1",
+  "version_tested": "0.1.0a5",
+  "cases": [
+    {
+      "case_id": "R01",
+      "process_exit_code": 0,
+      "gbyz_output": {
+        "schema": "gbyz.result.v0",
+        "exit_code": 0,
+        "verdict": "PASS",
+        "summary": {
+          "violations": 0,
+          "missing_evidence": 0
+        }
+      }
+    },
+    {
+      "case_id": "R02",
+      "process_exit_code": 1,
+      "gbyz_output": {
+        "schema": "gbyz.result.v0",
+        "exit_code": 1,
+        "verdict": "FAIL",
+        "summary": {
+          "violations": 12,
+          "missing_evidence": 0
+        }
+      }
+    },
+    {
+      "case_id": "R03",
+      "process_exit_code": 2,
+      "gbyz_output": {
+        "schema": "gbyz.result.v0",
+        "exit_code": 2,
+        "verdict": "UNVERIFIED",
+        "summary": {
+          "violations": 0,
+          "missing_evidence": 5
+        }
+      }
+    },
+    {
+      "case_id": "R04",
+      "process_exit_code": 3,
+      "gbyz_output": {
+        "schema": "gbyz.error.v0",
+        "ok": false,
+        "exit_code": 3,
+        "error": {
+          "kind": "contract"
+        }
+      }
+    }
+  ],
+  "source_full_input_sha256": "ed711d50a4ceb9d6d0b8ea4380bf284ca7c7822df88e6b73cd8c53c2165839dd",
+  "note": "仅抽取复核所需字段；完整原始 gbyz 输出仍在源输入中。"
+}

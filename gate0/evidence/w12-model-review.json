@@ -1,0 +1,49 @@
+{
+  "schema": "gbyz.model-review.summary.v1",
+  "date_local": "2026-12-25",
+  "core_version": "0.1.0a5",
+  "core_changed": false,
+  "required_for_tool_track": false,
+  "observed_saved_response": {
+    "provider": "kimi-kpro",
+    "model": "kimi-k3.1-pro",
+    "transport": "dsh-subagent",
+    "invocation": "kimi-kpro-review-w12",
+    "response_path": "gate0/w12_probes/kimi-kpro-kimi-k3.1-pro-response.json",
+    "response_bytes": 1227,
+    "response_sha256": "29ed4565cc0e118c566f17c95590be386ac6c6b9185d561b763477737b8384ca",
+    "response_file_mtime": "2026-12-25T15:16:25+08:00",
+    "input_path": "gate0/w12_probes/model-review-compact-input.json",
+    "input_sha256": "ac6f4f07b278d60d41eaa0a92624ae0c98f401b1f89ef4f77b5f04be18329cc4",
+    "validation_path": "gate0/w12_probes/kimi-kpro-review-result.json",
+    "validation_exit_code": 0,
+    "total": 4,
+    "passed": 4,
+    "response_exact_match": true,
+    "host_reported_for_this_invocation": "RATE_LIMIT / HTTP 429",
+    "conclusion": "有一份已落盘响应通过确定性字段比较；调用报告429，不能宣称稳定完成、厂商认证或多厂商兼容。"
+  },
+  "other_attempts": [
+    {
+      "provider": "moonshotai-cn",
+      "model": "kimi-k3.1-pro",
+      "result": "RATE_LIMIT / HTTP 429 before response artifact",
+      "evidence": "gate0/evidence/w12-kimi-rate-limit.json"
+    },
+    {
+      "provider": "kimi-kpro",
+      "model": "kimi-k3.1-pro",
+      "invocation": "kimi-single-r01",
+      "input": "gate0/w12_probes/model-review-compact-R01.json",
+      "result": "RATE_LIMIT / HTTP 429; no response artifact",
+      "response_file_created": false
+    }
+  ],
+  "other_vendors_called": [],
+  "local_regression": {
+    "unittest": {"passed": 54, "failed": 0, "seconds": 4.569, "log": "gate0/w12_probes/w12-all-tests.txt"},
+    "acceptance_matrix": {"passed": 14, "total": 14, "log": "gate0/w12_probes/acceptance-matrix.txt"},
+    "demo_exit_code": 0,
+    "mcp_smoke_exit_code": 0
+  }
+}
