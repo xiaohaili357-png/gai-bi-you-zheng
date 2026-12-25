@@ -16,23 +16,26 @@ sys.path.insert(0, str(ROOT / "src"))
 from gbyz.contract import ContractError, load_contract, validate_contract  # noqa: E402
 from gbyz.errors import SnapshotFormatError  # noqa: E402
 from gbyz.snapshot import (  # noqa: E402
+    add_wire_evidence,
     load_snapshot,
     normalize_netlist_response,
+    normalize_wire_response,
     read_json,
 )
 from gbyz.verify import verify_snapshots  # noqa: E402
 
 PROBES = ROOT / "gate0" / "probes"
 W1_PROBES = ROOT / "gate0" / "w1_probes"
+W4_SNAPSHOTS = ROOT / "gate0" / "w4_probes" / "snapshots"
 CONTRACT = ROOT / "examples" / "contracts" / "gate0-ac01.json"
 
 
 def _before():
-    return load_snapshot(PROBES / "netlist-v1-before.json")
+    return load_snapshot(W4_SNAPSHOTS / "before.snapshot.json")
 
 
 def _after():
-    return load_snapshot(PROBES / "netlist-v1-after.json")
+    return load_snapshot(W4_SNAPSHOTS / "after.snapshot.json")
 
 
 def _contract():
@@ -74,7 +77,7 @@ class Gate0AcceptanceTests(unittest.TestCase):
         self.assertEqual(result["diff"]["net_membership_changes"], [])
 
     def test_ac01_reopened_snapshot_also_passes(self):
-        reopened = load_snapshot(PROBES / "reopen-netlist-v1-after.json")
+        reopened = load_snapshot(W4_SNAPSHOTS / "after-reopened.snapshot.json")
         result = verify_snapshots(_before(), reopened, _contract())
         self.assertEqual(result["verdict"], "PASS")
         self.assertEqual(result["diff"]["changed"][0]["path"], "components.R1.props.Name")
@@ -207,6 +210,85 @@ class Gate0AcceptanceTests(unittest.TestCase):
         self.assertNotIn("info", before)
 
 
+class WireAwareSnapshotTests(unittest.TestCase):
+    def test_extra_wire_only_is_rejected_even_when_pin_nets_are_unchanged(self):
+        before = load_snapshot(W4_SNAPSHOTS / "before.snapshot.json")
+        after = load_snapshot(W4_SNAPSHOTS / "extra-wire-after.snapshot.json")
+        result = verify_snapshots(before, after, _contract())
+        self.assertEqual(result["verdict"], "FAIL")
+        self.assertEqual(result["exit_code"], 1)
+        self.assertEqual(result["targets"][0]["status"], "PASS")
+        self.assertEqual(result["constraints"][0]["status"], "PASS")
+        self.assertEqual(result["summary"]["missing_evidence"], 0)
+        self.assertEqual(result["summary"]["unexpected_changes"], 2)
+        self.assertEqual(result["summary"]["violations"], 2)
+        paths = [item["path"] for item in result["diff"]["unexpected"]]
+        self.assertEqual(
+            paths,
+            [
+                "wires.3b0e0350e63d3d4c.net",
+                "wires.3b0e0350e63d3d4c.points",
+            ],
+        )
+        self.assertEqual(
+            [item["path"] for item in result["diff"]["wire_changes"]], paths
+        )
+        self.assertTrue(all(v["code"] == "unexpected_change" for v in result["violations"]))
+
+    def test_missing_wire_evidence_is_unverified_not_pass(self):
+        before = _before()
+        del before["wires"]
+        result = verify_snapshots(before, _after(), _contract())
+        self.assertEqual(result["verdict"], "UNVERIFIED")
+        self.assertEqual(result["exit_code"], 2)
+        self.assertEqual(result["violations"], [])
+        self.assertTrue(
+            any(
+                item["side"] == "before" and item["path"] == "$wires"
+                for item in result["missing_evidence"]
+            )
+        )
+
+    def test_failed_wire_api_read_is_recorded_as_gap(self):
+        snapshot = add_wire_evidence(
+            _after(), {"ok": False, "error": {"code": "REQUEST_TIMEOUT", "message": "x"}}
+        )
+        self.assertEqual(snapshot["wires"], [])
+        self.assertTrue(any(g["path"] == "$wires.ok" for g in snapshot["gaps"]))
+        result = verify_snapshots(_before(), snapshot, _contract())
+        self.assertEqual(result["verdict"], "UNVERIFIED")
+        self.assertEqual(result["exit_code"], 2)
+        self.assertEqual(result["violations"], [])
+        self.assertTrue(
+            any(
+                item["side"] == "after" and item["path"] == "$wires.ok"
+                for item in result["missing_evidence"]
+            )
+        )
+
+    def test_wire_normalization_sorts_ids_and_drops_only_adjacent_duplicate_points(self):
+        payload = {
+            "ok": True,
+            "value": [
+                {"id": "b", "net": "GND", "line": [0, 0, 0, 0, 10, 0]},
+                {"id": "a", "net": None, "line": [1, 2, 3, 4]},
+            ],
+        }
+        wires = normalize_wire_response(payload)
+        self.assertEqual([w["id"] for w in wires], ["a", "b"])
+        self.assertEqual(wires[0]["net"], "")
+        self.assertEqual(wires[0]["points"], [[1, 2], [3, 4]])
+        self.assertEqual(wires[1]["points"], [[0, 0], [10, 0]])
+        payload["value"].reverse()
+        self.assertEqual(normalize_wire_response(payload), wires)
+
+    def test_malformed_wire_points_raise_snapshot_format_error(self):
+        with self.assertRaises(SnapshotFormatError):
+            normalize_wire_response(
+                {"ok": True, "value": [{"id": "w", "net": "", "line": [0, 0, 10]}]}
+            )
+
+
 class ContractGuardTests(unittest.TestCase):
     def test_schema_is_checked(self):
         bad = _contract()
@@ -254,9 +336,9 @@ class CliExitCodeTests(unittest.TestCase):
             [
                 "verify",
                 "--before",
-                str(PROBES / "netlist-v1-before.json"),
+                str(W4_SNAPSHOTS / "before.snapshot.json"),
                 "--after",
-                str(PROBES / "netlist-v1-after.json"),
+                str(W4_SNAPSHOTS / "after.snapshot.json"),
                 "--contract",
                 str(CONTRACT),
                 "--format",
@@ -276,9 +358,9 @@ class CliExitCodeTests(unittest.TestCase):
                 [
                     "verify",
                     "--before",
-                    str(PROBES / "netlist-v1-before.json"),
+                    str(W4_SNAPSHOTS / "before.snapshot.json"),
                     "--after",
-                    str(PROBES / "netlist-v1-after.json"),
+                    str(W4_SNAPSHOTS / "after.snapshot.json"),
                     "--contract",
                     str(fail_path),
                 ]
@@ -294,7 +376,7 @@ class CliExitCodeTests(unittest.TestCase):
                 [
                     "verify",
                     "--before",
-                    str(PROBES / "netlist-v1-before.json"),
+                    str(W4_SNAPSHOTS / "before.snapshot.json"),
                     "--after",
                     str(missing_path),
                     "--contract",
@@ -308,9 +390,9 @@ class CliExitCodeTests(unittest.TestCase):
                 [
                     "verify",
                     "--before",
-                    str(PROBES / "netlist-v1-before.json"),
+                    str(W4_SNAPSHOTS / "before.snapshot.json"),
                     "--after",
-                    str(PROBES / "netlist-v1-after.json"),
+                    str(W4_SNAPSHOTS / "after.snapshot.json"),
                     "--contract",
                     str(missing_path),
                 ]
@@ -336,12 +418,32 @@ class CliExitCodeTests(unittest.TestCase):
             self.assertEqual(list(snap["components"]), ["R1", "R2", "TP1"])
             self.assertEqual(snap["gaps"], [])
 
+    def test_cli_normalize_with_wires_attaches_real_wire_evidence(self):
+        with tempfile.TemporaryDirectory() as td:
+            out_path = Path(td) / "snapshot.json"
+            run = self._run(
+                [
+                    "normalize",
+                    "--response",
+                    str(PROBES / "netlist-v1-before.json"),
+                    "--wires",
+                    str(ROOT / "gate0" / "w4_probes" / "wires-ac03.json"),
+                    "--out",
+                    str(out_path),
+                ]
+            )
+            self.assertEqual(run.returncode, 0, run.stderr)
+            snap = json.loads(out_path.read_text(encoding="utf-8"))
+            self.assertEqual(snap["schema"], "gbyz.snapshot.v0")
+            self.assertEqual(len(snap["wires"]), 5)
+            self.assertEqual(snap["gaps"], [])
+
     def test_cli_json_includes_diagnosis_and_file_provenance(self):
         run = self._run(
             [
                 "verify",
-                "--before", str(PROBES / "netlist-v1-before.json"),
-                "--after", str(PROBES / "netlist-v1-after.json"),
+                "--before", str(W4_SNAPSHOTS / "before.snapshot.json"),
+                "--after", str(W4_SNAPSHOTS / "after.snapshot.json"),
                 "--contract", str(CONTRACT),
                 "--format", "json",
             ]
@@ -366,8 +468,8 @@ class CliExitCodeTests(unittest.TestCase):
     def test_cli_markdown_is_actionable_deterministic_and_records_argv(self):
         args = [
             "verify",
-            "--before", str(W1_PROBES / "v1-before.snapshot.json"),
-            "--after", str(W1_PROBES / "w1-merge2-reopen.snapshot.json"),
+            "--before", str(W4_SNAPSHOTS / "before.snapshot.json"),
+            "--after", str(W4_SNAPSHOTS / "merge2-after.snapshot.json"),
             "--contract", str(CONTRACT),
             "--format", "md",
         ]
@@ -393,7 +495,7 @@ class CliExitCodeTests(unittest.TestCase):
         run = self._run(
             [
                 "verify",
-                "--before", str(PROBES / "netlist-v1-before.json"),
+                "--before", str(W4_SNAPSHOTS / "before.snapshot.json"),
                 "--after", str(W1_PROBES / "w1-ac04-timeout.snapshot.json"),
                 "--contract", str(CONTRACT),
                 "--format", "json",
@@ -413,8 +515,8 @@ class CliExitCodeTests(unittest.TestCase):
             bad.write_text('{"schema": "not-gbyz"}', encoding="utf-8")
             args = [
                 "verify",
-                "--before", str(PROBES / "netlist-v1-before.json"),
-                "--after", str(PROBES / "netlist-v1-after.json"),
+                "--before", str(W4_SNAPSHOTS / "before.snapshot.json"),
+                "--after", str(W4_SNAPSHOTS / "after.snapshot.json"),
                 "--contract", str(bad),
                 "--format", "json",
             ]
@@ -434,7 +536,7 @@ class CliExitCodeTests(unittest.TestCase):
                 [
                     "verify",
                     "--before", str(Path(td) / "does-not-exist.json"),
-                    "--after", str(PROBES / "netlist-v1-after.json"),
+                    "--after", str(W4_SNAPSHOTS / "after.snapshot.json"),
                     "--contract", str(CONTRACT),
                     "--format", "json",
                 ]
@@ -444,17 +546,17 @@ class CliExitCodeTests(unittest.TestCase):
     def test_diagnosis_violation_counts_match_real_w1_fail(self):
         from gbyz.verify import verify_snapshots
 
-        before = load_snapshot(W1_PROBES / "v1-before.snapshot.json")
-        after = load_snapshot(W1_PROBES / "w1-merge2-reopen.snapshot.json")
+        before = load_snapshot(W4_SNAPSHOTS / "before.snapshot.json")
+        after = load_snapshot(W4_SNAPSHOTS / "merge2-after.snapshot.json")
         result = verify_snapshots(before, after, _contract())
         self.assertEqual(result["verdict"], "FAIL")
         self.assertEqual(result["diagnosis"]["basis"], "violation")
         self.assertEqual(
             result["diagnosis"]["violations_by_code"],
-            {"unexpected_change": 3, "net_membership_changed": 2},
+            {"unexpected_change": 10, "net_membership_changed": 2},
         )
         self.assertEqual(result["diagnosis"]["primary"]["code"], "unexpected_change")
-        self.assertEqual(result["summary"]["violations"], 5)
+        self.assertEqual(result["summary"]["violations"], 12)
 
 
 if __name__ == "__main__":

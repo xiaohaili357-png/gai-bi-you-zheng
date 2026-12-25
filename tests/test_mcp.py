@@ -14,9 +14,9 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from gbyz.mcp_server import TOOL_NAME, handle_message  # noqa: E402
 
-W1 = ROOT / "gate0" / "w1_probes"
-BEFORE = W1 / "v1-before.snapshot.json"
-AC02_AFTER = W1 / "w1-merge2-reopen.snapshot.json"
+W4 = ROOT / "gate0" / "w4_probes" / "snapshots"
+BEFORE = W4 / "before.snapshot.json"
+AC02_AFTER = W4 / "merge2-after.snapshot.json"
 CONTRACT = ROOT / "examples" / "contracts" / "gate0-ac01.json"
 
 
@@ -58,7 +58,7 @@ class McpProtocolTests(unittest.TestCase):
         # This pair is the real wrong-wire negative: FAIL is a valid answer.
         self.assertEqual(payload["verdict"], "FAIL")
         self.assertEqual(payload["exit_code"], 1)
-        self.assertEqual(payload["summary"]["violations"], 5)
+        self.assertEqual(payload["summary"]["violations"], 12)
         self.assertEqual(payload["diagnosis"]["schema"], "gbyz.diagnosis.v0")
         self.assertIn("reproduce", payload["provenance"])
 
@@ -66,8 +66,8 @@ class McpProtocolTests(unittest.TestCase):
         reply = handle_message({
             "jsonrpc": "2.0", "id": 5, "method": "tools/call",
             "params": {"name": TOOL_NAME, "arguments": {
-                "before": str(ROOT / "gate0" / "probes" / "netlist-v1-before.json"),
-                "after": str(ROOT / "gate0" / "probes" / "netlist-v1-after.json"),
+                "before": str(W4 / "before.snapshot.json"),
+                "after": str(W4 / "after.snapshot.json"),
                 "contract": str(CONTRACT), "output_format": "md",
             }},
         })

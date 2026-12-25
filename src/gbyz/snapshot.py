@@ -7,12 +7,14 @@ presentation fields are intentionally excluded from the comparison view.
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 from typing import Any
 
 from .errors import SnapshotFormatError
 
 SNAPSHOT_SCHEMA = "gbyz.snapshot.v0"
+WIRE_SCHEMA = "gbyz.wires.v0"
 
 # Contract-facing field names -> actual JLCEDA netlist component-property keys.
 FIELD_ALIASES = {
@@ -197,6 +199,101 @@ def normalize_netlist_response(payload: Any) -> dict[str, Any]:
     }
 
 
+def _wire_coord(value: Any, field: str) -> int | float:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise SnapshotFormatError(f"导线 {field} 坐标必须是数字")
+    value = float(value)
+    if not math.isfinite(value):
+        raise SnapshotFormatError(f"导线 {field} 坐标不是有限数值")
+    return int(value) if value.is_integer() else value
+
+
+def _normalize_wire_points(raw: Any, wire_id: str) -> list[list[int | float]]:
+    """Canonicalize the flat coordinate list returned by EasyEDA.
+
+    The official editor API may repeat shared vertices (for example
+    [x0,y0,x1,y1,x1,y1,x2,y2]).  Repeated *adjacent* points add no geometry;
+    remove only those.  Do not reorder points or infer connectivity from
+    crossings: the wire group's own net field is the electrical meaning.
+    """
+
+    if not isinstance(raw, list) or len(raw) < 4 or len(raw) % 2:
+        raise SnapshotFormatError(f"导线 {wire_id} 的 line 必须是至少 2 个点的扁平坐标数组")
+    points: list[list[int | float]] = []
+    for index in range(0, len(raw), 2):
+        point = [_wire_coord(raw[index], wire_id), _wire_coord(raw[index + 1], wire_id)]
+        if not points or point != points[-1]:
+            points.append(point)
+    if len(points) < 2:
+        raise SnapshotFormatError(f"导线 {wire_id} 规范化后不足 2 个不同坐标点")
+    return points
+
+
+def normalize_wire_response(payload: Any) -> list[dict[str, Any]]:
+    """Normalize the response of ``eda.sch_PrimitiveWire.getAll()``.
+
+    The returned snapshot field is an ID-indexed list of wire groups.  ``id``
+    is part of the comparison: adding or deleting any wire group is a change,
+    even if all component pin nets stay unchanged (the W4 blind spot).
+    Only electrical geometry and net name are kept; visual style is excluded.
+    """
+
+    if not isinstance(payload, dict):
+        raise SnapshotFormatError("导线 API 响应顶层必须是 JSON 对象")
+    if payload.get("ok") is not True:
+        raise SnapshotFormatError(f"导线 API 调用未成功: {_cli_failure_message(payload)}")
+    value = payload.get("value")
+    if not isinstance(value, list):
+        raise SnapshotFormatError("导线 API 响应缺少 value 数组")
+
+    wires: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for index, raw in enumerate(value):
+        if not isinstance(raw, dict):
+            raise SnapshotFormatError(f"导线响应 value[{index}] 不是对象")
+        wire_id = raw.get("id")
+        if not isinstance(wire_id, str) or not wire_id:
+            raise SnapshotFormatError(f"导线响应 value[{index}] 缺少 id")
+        if wire_id in seen:
+            raise SnapshotFormatError(f"导线响应中 id 重复: {wire_id}")
+        seen.add(wire_id)
+        net = raw.get("net", "")
+        if net is None:
+            net = ""
+        if not isinstance(net, str):
+            raise SnapshotFormatError(f"导线 {wire_id} 的 net 必须是字符串")
+        wires.append(
+            {
+                "id": wire_id,
+                "net": net,
+                "points": _normalize_wire_points(raw.get("line"), wire_id),
+            }
+        )
+    return sorted(wires, key=lambda item: item["id"])
+
+
+def add_wire_evidence(snapshot: dict[str, Any], wire_payload: Any) -> dict[str, Any]:
+    """Return a copy of *snapshot* with normalized wire evidence attached.
+
+    A failed wire API call does not masquerade as "no wires": it records a gap
+    and an empty wire list, which the evaluator treats as missing evidence.
+    """
+
+    if not isinstance(snapshot, dict):
+        raise SnapshotFormatError("快照必须是 JSON 对象")
+    result = json.loads(json.dumps(snapshot, ensure_ascii=False))
+    gaps = result.setdefault("gaps", [])
+    if not isinstance(wire_payload, dict) or wire_payload.get("ok") is not True:
+        result["wires"] = []
+        gaps.append(_gap("$wires.ok", f"导线证据读取失败: {_cli_failure_message(wire_payload)}"))
+        return result
+    try:
+        result["wires"] = normalize_wire_response(wire_payload)
+    except SnapshotFormatError as exc:
+        raise SnapshotFormatError(f"无法规范化导线证据: {exc}") from exc
+    return result
+
+
 def _validate_normalized(snapshot: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(snapshot.get("components"), dict):
         raise SnapshotFormatError("规范化快照缺少 components 对象")
@@ -208,6 +305,20 @@ def _validate_normalized(snapshot: dict[str, Any]) -> dict[str, Any]:
     gaps = snapshot.get("gaps", [])
     if not isinstance(gaps, list):
         raise SnapshotFormatError("规范化快照的 gaps 必须是列表")
+    if "wires" in snapshot:
+        wires = snapshot["wires"]
+        if not isinstance(wires, list):
+            raise SnapshotFormatError("规范化快照的 wires 必须是列表")
+        for index, wire in enumerate(wires):
+            if not isinstance(wire, dict):
+                raise SnapshotFormatError(f"规范化快照的 wires[{index}] 不是对象")
+            if not isinstance(wire.get("id"), str) or not wire.get("id"):
+                raise SnapshotFormatError(f"规范化快照的 wires[{index}] 缺少 id")
+            if not isinstance(wire.get("net", ""), str):
+                raise SnapshotFormatError(f"规范化快照的 wires[{index}].net 必须是字符串")
+            points = wire.get("points")
+            if not isinstance(points, list) or len(points) < 2:
+                raise SnapshotFormatError(f"规范化快照的 wires[{index}].points 非法")
     return snapshot
 
 

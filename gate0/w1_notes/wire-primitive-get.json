@@ -1,0 +1,3 @@
+﻿
+{"ok":false,"error":{"code":"DOC_QUERY_FAILED","message":"[help] eda 命名空间下不存在类型：sch_PrimitiveWire; did you mean: SCH_PrimitiveWire, ISCH_PrimitiveWire, SCH_Primitive, ISCH_PrimitiveWireModifyOptions?"}}
+DOC_QUERY_FAILED: [help] eda 命名空间下不存在类型：sch_PrimitiveWire; did you mean: SCH_PrimitiveWire, ISCH_PrimitiveWire, SCH_Primitive, ISCH_PrimitiveWireModifyOptions?

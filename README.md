@@ -10,15 +10,16 @@
 
 公开 GitHub 仓库：<https://github.com/xiaohaili357-png/gai-bi-you-zheng>
 
-## 当前状态（2026-12-25 W3，v0.1.0a2）
+## 当前状态（2026-12-25 W4，v0.1.0a3）
 
-- **W3 可提交版收尾已完成（0.1.0a2）**：新增一键只读演示入口 `python examples/run_demo.py`（AC-01 PASS/0、AC-02 FAIL/1、AC-04 UNVERIFIED/2、契约缺失 ERROR/3 → `DEMO OK`）；新增 Python 标准库 stdio MCP 服务 `gbyz-mcp`（协议 `2024-11-05`，唯一工具 `gbyz_verify`，`readOnlyHint:true`，不写 EDA、不修改证据）和真实子进程 smoke `examples/run_mcp_smoke.py`。自动测试 **30 个通过**（W2 的 22 + 8 个 MCP 协议测试）。演示视频 [`demo/gbyz-w3-demo.mp4`](demo/gbyz-w3-demo.mp4) 与本页/smoke 的真实文字输出对应，是**脚本回放、非实时录屏**。见 [`W3 交付记录`](docs/w3-delivery-2026-12-25.md)。
+- **W4 导线证据防假通过已完成（0.1.0a3）**：修复 W1 暴露的盲区——旧快照只含元件/引脚，未授权多加一根导线但引脚网不变时会被误判 PASS。现在 `gbyz normalize --wires <sch_PrimitiveWire.getAll 响应>` 把每个 WIRE 组的 `id/net/points` 纳入快照；`verify` 对缺少 `wires` 的快照判 **UNVERIFIED / 2**（`$wires` 缺证），不再默认没有导线。真实多余导线样本：目标与约束仍 PASS，但整体 **FAIL / 1**（2 条 wire 违例）；真实 AC-02 误合并 FAIL 现在有 12 条违例（10 条 unexpected_change 含 7 条 wire 叶路径 + 2 条 net_membership_changed）。旧 a2 旧代码对同一对快照实测 **误判 PASS**（`gate0/evidence/w4-old-a2-extra-wire-false-pass.json`），a3 已拦住。自动测试 **36 个通过**（W4 新增 6 项）。见 [`W4 导线证据记录`](docs/w4-wire-evidence-2026-12-25.md)。**a3 兼容性变化**：W0–W3 的旧快照没有 `wires`，原样保留作历史证据；交给 a3 验收器会缺证 UNVERIFIED，当前复跑请用 `gate0/w4_probes/snapshots/`。
+- **W3 可提交版收尾（0.1.0a2，历史）**：新增一键只读演示入口 `python examples/run_demo.py`（AC-01 PASS/0、AC-02 FAIL/1、AC-04 UNVERIFIED/2、契约缺失 ERROR/3 → `DEMO OK`）；新增 Python 标准库 stdio MCP 服务 `gbyz-mcp`（协议 `2024-11-05`，唯一工具 `gbyz_verify`，`readOnlyHint:true`，不写 EDA、不修改证据）和真实子进程 smoke `examples/run_mcp_smoke.py`。W3 当时自动测试 30 个通过。演示视频 [`demo/gbyz-w3-demo.mp4`](demo/gbyz-w3-demo.mp4) 是 `0.1.0a2` 的**脚本回放、非实时录屏**，原样保留。见 [`W3 交付记录`](docs/w3-delivery-2026-12-25.md)。
 - 版本边界：W3 只做交付与调用封装，**不新增 EDA 写入、不新增电气结论**；仍是没有模型的确定性验收器，未接入任何大模型 provider，也未宣称多厂商兼容。
 - 干净克隆复验：从公开仓库提交 `393f659` 克隆到临时目录后，按 README 的 editable 安装、30 个单测、`run_demo.py` 和 `run_mcp_smoke.py` 均成功；见 [`w3-cleanclone-check.txt`](gate0/evidence/w3-cleanclone-check.txt)。
 - 报名立项已提交，活动页显示「审核中」。
 - **v0.1 alpha 垂直切片已实现**：Python 3.11+、仅标准库，包含官方 JLCEDA 网表响应规范化、契约护栏、确定性差异、约束复算、三态判定与 CLI/SDK。不是完整产品，也不替代 EDA 官方 DRC/ERC、仿真或实测。
 - 真实 Gate 0 工程上，`gbyz verify` 对改前/改后官方网表给出 **PASS（退出码 0）**：唯一变化是 R1 的 `Name` 由 `10k` → `20k`，未改值与拓扑，`vout_nominal=4 V` 落在夹具范围 `[3.6, 4.4] V` 内。重开工程后的快照同样 PASS；格式修补候选 v2 重开后也 PASS。报告见 [`gate0/evidence/gbyz-ac01-result.json`](gate0/evidence/gbyz-ac01-result.json) 与 [`gate0/evidence/gbyz-ac01-v2-final.json`](gate0/evidence/gbyz-ac01-v2-final.json)。
-- 自动测试 **30 个通过**；合成单测是护栏，不当真实 EDA 证据。详见 [`tests/test_verifier.py`](tests/test_verifier.py)、[`tests/test_mcp.py`](tests/test_mcp.py) 与 [`docs/acceptance.md`](docs/acceptance.md)。
+- **W4 后自动测试 36 个通过**；合成单测是护栏，不当真实 EDA 证据。详见 [`tests/test_verifier.py`](tests/test_verifier.py)、[`tests/test_mcp.py`](tests/test_mcp.py) 与 [`docs/acceptance.md`](docs/acceptance.md)。
 - **W1 已补齐真实负例与防假通过证据**：AC-02 在 `gate0/w1-negative-merge2` 用官方 `sch_PrimitiveWire.create` 把 `DIV_MID` 误并入 `VIN`，`gbyz verify` 判 **FAIL / 退出 1**（targets/constraint PASS；3 项 unexpected_change + 2 项 net_membership_changed，missing=0）。AC-03 在真实副本调用 `updateAttribute` 得 `ok:true` 但重读 R1 仍 10k → **FAIL / 退出 1**。AC-04 真实 CLI 读取超时（`REQUEST_TIMEOUT`）→ **UNVERIFIED / 退出 2**（missing=4、violations=0）。AC-05 用真实改后快照 + 故意收紧的测试范围 → constraint **FAIL**；AC-06 真实快照重复运行两次报告字节一致。见 [`W1 误接线记录`](docs/w1-real-negative-2026-12-25.md)、[`W1 全量补全记录`](docs/w1-full-acceptance-2026-12-25.md) 与 [`w1-real-negative-summary.json`](gate0/evidence/w1-real-negative-summary.json)。
 - **W2 易用性已落地（0.1.0a1）**：不改变 v0.1 的判定语义与退出码，新增 JSON `diagnosis`（指出首个违例、违例计数、缺证与下一步核对建议）、`provenance`（三份输入路径/字节数/SHA-256 与不含 `--out` 的复现命令）、`gbyz verify --format md` 证据报告、JSON 模式的结构化错误 `gbyz.error.v0` 与 `--debug`。对 W1 真实数据重新生成 PASS/FAIL/UNVERIFIED 三份报告，重复运行字节一致；说明与边界见 [`W2 易用性记录`](docs/w2-usability-2026-12-25.md)。
 - **内部 Gate 0 已签核（2026-12-24）**：v1 的官方 `lceda-pro format validate` 原报 1 error / 1 warning / 1 info。已定位为参考生成器 A4 模板的悬空 OBJ 引用与缺 `CANVAS`；仅修这两处格式的 v2 候选重开并通过严格官方校验（`--fail-on-problem` 退出 0，0 error / 0 warning，余 1 条跨文档 `REF_UNVERIFIABLE` info），电气内容未改。见 [格式修补记录](docs/gate0-format-remediation-2026-12-24.md) 与 [Gate 0 技术取证结果](docs/gate0-result-2026-12-24.md)。上游生成器缺陷未修，v1 仍保留为失败基线。
@@ -39,7 +40,9 @@ AI Agent 或脚本改完原理图后，`invoke` 返回 `ok:true` 只说明代码
 
 证据不足绝不判通过。核心判定不依赖大模型。
 
-## 快速开始（Windows / PowerShell）
+## 快速开始（Windows / PowerShell，当前 0.1.0a3）
+
+> **a3 版本提示**：下列快速开始的 W4 命令使用带真实导线证据的快照。更下方标为 W1 的历史命令属 0.1.0a2；旧快照没有 `wires`，用 a3 直接运行会因缺证判 UNVERIFIED，历史证据原样保留、不要覆盖。当前版本的 W4 命令见 [`W4 导线证据记录`](docs/w4-wire-evidence-2026-12-25.md)。
 
 仓库根目录执行：
 
@@ -47,7 +50,7 @@ AI Agent 或脚本改完原理图后，`invoke` 返回 `ok:true` 只说明代码
 python -m pip install wheel
 python -m pip install -e . --no-build-isolation
 
-# 30 个测试：真实 Gate 0 / W1 数据 + 合成护栏 + W2 诊断/报告 + W3 MCP
+# 36 个测试：W4 真实导线证据 + 合成护栏 + W2 诊断/报告 + W3 MCP
 python -m unittest discover -s tests -v
 
 # W3 一键只读演示：4 个子进程输入/预期退出码 0 / 1 / 2 / 3
@@ -56,10 +59,15 @@ python examples/run_demo.py
 # W3 Agent 入口 smoke：真实启动 stdio MCP 子进程并调用 gbyz_verify
 python examples/run_mcp_smoke.py
 
-# 真实 Gate 0 AC-01：改前 / 改后官方网表响应 + 契约
-gbyz verify --before gate0/probes/netlist-v1-before.json `
-  --after gate0/probes/netlist-v1-after.json `
+# 当前 W4 AC-01：真实改前 / 改后快照（含官方导线证据）+ 契约
+gbyz verify --before gate0/w4_probes/snapshots/before.snapshot.json `
+  --after gate0/w4_probes/snapshots/after.snapshot.json `
   --contract examples/contracts/gate0-ac01.json --format text
+
+# W4 新增保护：只多出一根未授权导线、引脚网没变，仍判 FAIL
+gbyz verify --before gate0/w4_probes/snapshots/before.snapshot.json `
+  --after gate0/w4_probes/snapshots/extra-wire-after.snapshot.json `
+  --contract examples/contracts/gate0-ac01.json --format md
 ```
 
 预期要点（已在本机实际运行，退出码 0）：
@@ -71,17 +79,19 @@ gbyz verify --before gate0/probes/netlist-v1-before.json `
 汇总: targets=1, constraints=1, unexpected_changes=0, missing_evidence=0, violations=0
 ```
 
-真实 AC-02 负例（预期 FAIL，退出码 1；已实际运行）：
+当前 W4 真实 AC-02 负例（预期 FAIL，退出码 1；已实际运行）：
 
 ```powershell
-gbyz verify --before gate0/w1_probes/v1-before.snapshot.json `
-  --after gate0/w1_probes/w1-merge2-reopen.snapshot.json `
+gbyz verify --before gate0/w4_probes/snapshots/before.snapshot.json `
+  --after gate0/w4_probes/snapshots/merge2-after.snapshot.json `
   --contract examples/contracts/gate0-ac01.json --format text
 ```
 
-预期要点：`判定: FAIL (exit 1)`；targets/constraints 均 PASS；3 项 `unexpected_change`（R1.2、R2.1、TP1.1 的 net 从 DIV_MID 变 VIN）与 2 项 `net_membership_changed`；`missing_evidence=0`。
+预期要点：`判定: FAIL (exit 1)`；targets/constraints 均 PASS；10 项 `unexpected_change`（3 条引脚 net 从 DIV_MID 变 VIN + 7 条 wire 叶路径）与 2 项 `net_membership_changed`；`missing_evidence=0`。
 
-真实 AC-03 假回执（预期 FAIL，退出码 1；已实际运行）：用 `gate0/w1_probes/w1-ac03-action-response.json` 证明官方 `updateAttribute` 回 `ok:true` 后，对 before / after 同值快照执行：
+以下 AC-03～AC-05 的命令是 **W1（0.1.0a2）历史证据**，旧快照没有 W4 的 `wires` 字段，用 a3 复跑会 UNVERIFIED；需要当前复跑时先用 W4 的 `normalize --wires` 补齐真实导线证据。历史命令保留：
+
+真实 AC-03 假回执（0.1.0a2 历史；预期 FAIL，退出码 1）：用 `gate0/w1_probes/w1-ac03-action-response.json` 证明官方 `updateAttribute` 回 `ok:true` 后，对 before / after 同值快照执行：
 
 ```powershell
 gbyz verify --before gate0/w1_probes/w1-ac03-before.snapshot.json `
@@ -111,7 +121,7 @@ AC-05 约束失败（预期 FAIL，退出码 1；真实改后快照 + 测试夹�
 | 三态判定 | 已确认违约优先 `FAIL`；否则证据缺失 `UNVERIFIED`；全部条件满足才 `PASS`；契约/格式/工具错误 `ERROR` |
 | CLI | `gbyz normalize`；`gbyz verify --before --after --contract [--format text\|json\|md] [--out] [--debug]`，退出码 0/1/2/3；JSON 追加 `diagnosis` 与 `provenance`，另有 Markdown 证据报告与结构化错误 |
 
-实现是单页 JLCEDA 网表的最小垂直切片，源码在 [`src/gbyz/`](src/gbyz/)，契约样例 [`examples/contracts/gate0-ac01.json`](examples/contracts/gate0-ac01.json)。
+实现是单页 JLCEDA 网表 + 导线组的最小垂直切片，源码在 [`src/gbyz/`](src/gbyz/)，契约样例 [`examples/contracts/gate0-ac01.json`](examples/contracts/gate0-ac01.json)。
 
 ## 已知限制（不把这些说成已完成）
 
@@ -138,6 +148,7 @@ AC-05 约束失败（预期 FAIL，退出码 1；真实改后快照 + 测试夹�
 │  ├─ w1-full-acceptance-2026-12-25.md # W1：真实假回执/超时、约束失败与重跑一致
 │  ├─ w2-usability-2026-12-25.md       # W2：diagnosis、provenance、Markdown 与结构化错误
 │  ├─ w3-delivery-2026-12-25.md        # W3：演示入口、MCP、视频与复现
+│  ├─ w4-wire-evidence-2026-12-25.md   # W4：导线证据、缺证 fail-closed 与假通过盲区
 │  └─ report/                          # 实施思路与验证计划 v0.1（规划稿）
 ├─ demo/
 │  ├─ gbyz-w3-demo.mp4                 # 30s 真实输出回放（非录屏）
@@ -149,7 +160,7 @@ AC-05 约束失败（预期 FAIL，退出码 1；真实改后快照 + 测试夹�
 │  └─ contracts/                       # 可运行契约样例
 ├─ gate0/                              # 赛事期间新建的试验工程、原始快照、证据
 ├─ src/gbyz/                          # v0.1 alpha 实现
-└─ tests/                             # 30 个 unittest（含 8 个 MCP 协议测试）
+└─ tests/                             # 36 个 unittest（W4 后，含 8 个 MCP 协议测试）
 ```
 
 ## 权威依据与边界

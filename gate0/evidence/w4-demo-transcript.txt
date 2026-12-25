@@ -1,0 +1,75 @@
+改必有证 · 可重复演示（真实 W1 快照，只读）
+仓库根：C:\Users\31858\Desktop\jialichuangdasai\gai-bi-you-zheng
+判定边界：exit 0=PASS, 1=FAIL, 2=UNVERIFIED, 3=ERROR
+
+==============================================================================
+AC-01 · 真实改值：R1 10k -> 20k，改前/改后已重开取证
+$ gbyz verify --before gate0/w4_probes/snapshots/before.snapshot.json --after gate0/w4_probes/snapshots/after.snapshot.json --contract examples/contracts/gate0-ac01.json --format text
+判定: PASS (exit 0)
+契约: gate0-ac01-r1-10k-to-20k
+诊断: 全部契约检查通过：无违例且无证据缺口。
+[PASS] target R1.value: '10k' -> '20k' (期望 '10k' -> '20k')
+    目标变化符合契约
+[PASS] constraint vout_nominal: vout_nominal = 4 V 在 [3.6, 4.4] V 内（12 * 10000 / (20000 + 10000) = 4 V）
+汇总: targets=1, targets_failed=0, constraints=1, constraints_failed=0, unexpected_changes=0, missing_evidence=0, violations=0
+下一步核对:
+  - 保留 before、after、契约文件和本次输出；本次 PASS 仅对这份契约的检查范围成立。
+[DEMO OK] expected exit 0
+
+==============================================================================
+AC-02 · 真实误接线：DIV_MID 被并入 VIN（目标/约束都 PASS，保护项仍拦下）
+$ gbyz verify --before gate0/w4_probes/snapshots/before.snapshot.json --after gate0/w4_probes/snapshots/merge2-after.snapshot.json --contract examples/contracts/gate0-ac01.json --format text
+判定: FAIL (exit 1)
+契约: gate0-ac01-r1-10k-to-20k
+诊断: 已确认 12 条违例：存在违例即判 FAIL，其他检查 PASS 不能覆盖。
+[PASS] target R1.value: '10k' -> '20k' (期望 '10k' -> '20k')
+    目标变化符合契约
+[PASS] constraint vout_nominal: vout_nominal = 4 V 在 [3.6, 4.4] V 内（12 * 10000 / (20000 + 10000) = 4 V）
+    网络 DIV_MID: 新增 []; 移除 ['R1.2', 'R2.1', 'TP1.1']
+    网络 VIN: 新增 ['R1.2', 'R2.1', 'TP1.1']; 移除 []
+违反 [unexpected_change]: 契约未允许的字段变化: components.R1.pins.2.net: "DIV_MID" -> "VIN"
+违反 [unexpected_change]: 契约未允许的字段变化: components.R2.pins.1.net: "DIV_MID" -> "VIN"
+违反 [unexpected_change]: 契约未允许的字段变化: components.TP1.pins.1.net: "DIV_MID" -> "VIN"
+违反 [unexpected_change]: 契约未允许的字段变化: wires.0aad89813ca60f98.net: "DIV_MID" -> <缺失>
+违反 [unexpected_change]: 契约未允许的字段变化: wires.0aad89813ca60f98.points: [[280, 180], [280, 220], [400, 220], [400, 270]] -> <缺失>
+违反 [unexpected_change]: 契约未允许的字段变化: wires.265fdc6d1f17b3dd.points: [[280, 360], [280, 440]] -> [[280, 360], [280, 440], [280, 500], [620, 500], [620, 270], [560, 270], [400, 270], [560, 270], [320, 270], [400, 270], [320, 360], [320, 270], [400, 220], [400, 270], [280, 220], [400, 220], [280, 180], [280, 220]]
+违反 [unexpected_change]: 契约未允许的字段变化: wires.281d9fdc961eddfc.net: "DIV_MID" -> <缺失>
+违反 [unexpected_change]: 契约未允许的字段变化: wires.281d9fdc961eddfc.points: [[400, 270], [560, 270]] -> <缺失>
+违反 [unexpected_change]: 契约未允许的字段变化: wires.4da33ca0d1befc48.net: "DIV_MID" -> <缺失>
+违反 [unexpected_change]: 契约未允许的字段变化: wires.4da33ca0d1befc48.points: [[320, 360], [320, 270], [400, 270]] -> <缺失>
+违反 [net_membership_changed]: 网络 DIV_MID 成员变化: 新增 无; 移除 ['R1.2', 'R2.1', 'TP1.1']
+违反 [net_membership_changed]: 网络 VIN 成员变化: 新增 ['R1.2', 'R2.1', 'TP1.1']; 移除 无
+汇总: targets=1, targets_failed=0, constraints=1, constraints_failed=0, unexpected_changes=10, missing_evidence=0, violations=12
+下一步核对:
+  - 按 diff.unexpected 的 path 逐条核对未允许的变化并回退；目标 PASS 不代表保护项通过。
+  - 按 net_membership_changes 核对受影响网络的 added/removed 成员，定位误接或断接。
+[DEMO OK] expected exit 1
+
+==============================================================================
+AC-04 · 真实 CLI 超时：REQUEST_TIMEOUT，没有足够证据就不能判通过
+$ gbyz verify --before gate0/w4_probes/snapshots/before.snapshot.json --after gate0/w1_probes/w1-ac04-timeout.snapshot.json --contract examples/contracts/gate0-ac01.json --format text
+判定: UNVERIFIED (exit 2)
+契约: gate0-ac01-r1-10k-to-20k
+诊断: 没有确认的违例，但缺少 5 项证据：只能判 UNVERIFIED，不能判 PASS。
+[UNVERIFIED] target R1.value: '10k' -> None (期望 '10k' -> '20k')
+    目标字段在快照中缺失
+[UNVERIFIED] constraint vout_nominal: 缺少可换算变量: R1, R2
+缺证据 [after $wires]: 快照缺少导线证据（wires），无法确认是否存在未授权走线
+缺证据 [after $response.ok]: CLI 未返回成功回执: REQUEST_TIMEOUT: request 'invoke' timed out after 300ms (budget 300ms; gave up waiting; the operation may still be running, and its result will be discarded)
+缺证据 [after components.R1.props.Name]: 缺少目标字段 R1.value
+缺证据 [after constraint.vout_nominal.variable.R1]: 约束 vout_nominal 的变量 R1 没有可换算的数值
+缺证据 [after constraint.vout_nominal.variable.R2]: 约束 vout_nominal 的变量 R2 没有可换算的数值
+汇总: targets=1, targets_failed=0, constraints=1, constraints_failed=0, unexpected_changes=0, missing_evidence=5, violations=0
+下一步核对:
+  - 按 missing_evidence 的 path 补齐字段或输入后重跑；缺证不得判 PASS。
+[DEMO OK] expected exit 2
+
+==============================================================================
+ERROR · 输入/契约错误独立报告为退出码 3，不混同为设计 FAIL
+$ gbyz verify --before gate0/w4_probes/snapshots/before.snapshot.json --after gate0/w4_probes/snapshots/merge2-after.snapshot.json --contract examples/contracts/does-not-exist.json --format json
+{"error": {"kind": "contract", "message": "无法读取契约 examples\\contracts\\does-not-exist.json: [Errno 2] No such file or directory: 'examples\\\\contracts\\\\does-not-exist.json'"}, "exit_code": 3, "ok": false, "schema": "gbyz.error.v0"}
+[DEMO OK] expected exit 3
+
+==============================================================================
+DEMO OK: 3 个真实工程判定 + 1 个契约错误路径均符合预期。
+下一步：gbyz verify --help；正式输出可用 --format md 或 json 并保存。

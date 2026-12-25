@@ -1,0 +1,724 @@
+{
+  "constraints": [
+    {
+      "expr": "vin * R2 / (R1 + R2)",
+      "id": "vout_nominal",
+      "message": "vout_nominal = 4 V 在 [3.6, 4.4] V 内（12 * 10000 / (20000 + 10000) = 4 V）",
+      "range": [
+        3.6,
+        4.4
+      ],
+      "status": "PASS",
+      "substitution": "12 * 10000 / (20000 + 10000) = 4 V",
+      "unit": "V",
+      "value": 4.0,
+      "variables": {
+        "R1": 20000.0,
+        "R2": 10000.0,
+        "vin": 12.0
+      }
+    }
+  ],
+  "contract_id": "gate0-ac01-r1-10k-to-20k",
+  "diagnosis": {
+    "basis": "violation",
+    "headline": "已确认 12 条违例：存在违例即判 FAIL，其他检查 PASS 不能覆盖。",
+    "missing_by_side": {},
+    "next_checks": [
+      "按 diff.unexpected 的 path 逐条核对未允许的变化并回退；目标 PASS 不代表保护项通过。",
+      "按 net_membership_changes 核对受影响网络的 added/removed 成员，定位误接或断接。"
+    ],
+    "primary": {
+      "code": "unexpected_change",
+      "message": "契约未允许的字段变化: components.R1.pins.2.net: \"DIV_MID\" -> \"VIN\"",
+      "path": "components.R1.pins.2.net"
+    },
+    "schema": "gbyz.diagnosis.v0",
+    "violations_by_code": {
+      "net_membership_changed": 2,
+      "unexpected_change": 10
+    }
+  },
+  "diff": {
+    "allowed_target_paths": [
+      "components.R1.props.Name"
+    ],
+    "changed": [
+      {
+        "after": "VIN",
+        "before": "DIV_MID",
+        "path": "components.R1.pins.2.net"
+      },
+      {
+        "after": "20k",
+        "before": "10k",
+        "path": "components.R1.props.Name"
+      },
+      {
+        "after": "VIN",
+        "before": "DIV_MID",
+        "path": "components.R2.pins.1.net"
+      },
+      {
+        "after": "VIN",
+        "before": "DIV_MID",
+        "path": "components.TP1.pins.1.net"
+      },
+      {
+        "after": null,
+        "before": "DIV_MID",
+        "path": "wires.0aad89813ca60f98.net"
+      },
+      {
+        "after": null,
+        "before": [
+          [
+            280,
+            180
+          ],
+          [
+            280,
+            220
+          ],
+          [
+            400,
+            220
+          ],
+          [
+            400,
+            270
+          ]
+        ],
+        "path": "wires.0aad89813ca60f98.points"
+      },
+      {
+        "after": [
+          [
+            280,
+            360
+          ],
+          [
+            280,
+            440
+          ],
+          [
+            280,
+            500
+          ],
+          [
+            620,
+            500
+          ],
+          [
+            620,
+            270
+          ],
+          [
+            560,
+            270
+          ],
+          [
+            400,
+            270
+          ],
+          [
+            560,
+            270
+          ],
+          [
+            320,
+            270
+          ],
+          [
+            400,
+            270
+          ],
+          [
+            320,
+            360
+          ],
+          [
+            320,
+            270
+          ],
+          [
+            400,
+            220
+          ],
+          [
+            400,
+            270
+          ],
+          [
+            280,
+            220
+          ],
+          [
+            400,
+            220
+          ],
+          [
+            280,
+            180
+          ],
+          [
+            280,
+            220
+          ]
+        ],
+        "before": [
+          [
+            280,
+            360
+          ],
+          [
+            280,
+            440
+          ]
+        ],
+        "path": "wires.265fdc6d1f17b3dd.points"
+      },
+      {
+        "after": null,
+        "before": "DIV_MID",
+        "path": "wires.281d9fdc961eddfc.net"
+      },
+      {
+        "after": null,
+        "before": [
+          [
+            400,
+            270
+          ],
+          [
+            560,
+            270
+          ]
+        ],
+        "path": "wires.281d9fdc961eddfc.points"
+      },
+      {
+        "after": null,
+        "before": "DIV_MID",
+        "path": "wires.4da33ca0d1befc48.net"
+      },
+      {
+        "after": null,
+        "before": [
+          [
+            320,
+            360
+          ],
+          [
+            320,
+            270
+          ],
+          [
+            400,
+            270
+          ]
+        ],
+        "path": "wires.4da33ca0d1befc48.points"
+      }
+    ],
+    "net_membership_changes": [
+      {
+        "added": [],
+        "net": "DIV_MID",
+        "removed": [
+          "R1.2",
+          "R2.1",
+          "TP1.1"
+        ]
+      },
+      {
+        "added": [
+          "R1.2",
+          "R2.1",
+          "TP1.1"
+        ],
+        "net": "VIN",
+        "removed": []
+      }
+    ],
+    "unexpected": [
+      {
+        "after": "VIN",
+        "before": "DIV_MID",
+        "kind": "unexpected_change",
+        "path": "components.R1.pins.2.net"
+      },
+      {
+        "after": "VIN",
+        "before": "DIV_MID",
+        "kind": "unexpected_change",
+        "path": "components.R2.pins.1.net"
+      },
+      {
+        "after": "VIN",
+        "before": "DIV_MID",
+        "kind": "unexpected_change",
+        "path": "components.TP1.pins.1.net"
+      },
+      {
+        "after": null,
+        "before": "DIV_MID",
+        "kind": "unexpected_change",
+        "path": "wires.0aad89813ca60f98.net"
+      },
+      {
+        "after": null,
+        "before": [
+          [
+            280,
+            180
+          ],
+          [
+            280,
+            220
+          ],
+          [
+            400,
+            220
+          ],
+          [
+            400,
+            270
+          ]
+        ],
+        "kind": "unexpected_change",
+        "path": "wires.0aad89813ca60f98.points"
+      },
+      {
+        "after": [
+          [
+            280,
+            360
+          ],
+          [
+            280,
+            440
+          ],
+          [
+            280,
+            500
+          ],
+          [
+            620,
+            500
+          ],
+          [
+            620,
+            270
+          ],
+          [
+            560,
+            270
+          ],
+          [
+            400,
+            270
+          ],
+          [
+            560,
+            270
+          ],
+          [
+            320,
+            270
+          ],
+          [
+            400,
+            270
+          ],
+          [
+            320,
+            360
+          ],
+          [
+            320,
+            270
+          ],
+          [
+            400,
+            220
+          ],
+          [
+            400,
+            270
+          ],
+          [
+            280,
+            220
+          ],
+          [
+            400,
+            220
+          ],
+          [
+            280,
+            180
+          ],
+          [
+            280,
+            220
+          ]
+        ],
+        "before": [
+          [
+            280,
+            360
+          ],
+          [
+            280,
+            440
+          ]
+        ],
+        "kind": "unexpected_change",
+        "path": "wires.265fdc6d1f17b3dd.points"
+      },
+      {
+        "after": null,
+        "before": "DIV_MID",
+        "kind": "unexpected_change",
+        "path": "wires.281d9fdc961eddfc.net"
+      },
+      {
+        "after": null,
+        "before": [
+          [
+            400,
+            270
+          ],
+          [
+            560,
+            270
+          ]
+        ],
+        "kind": "unexpected_change",
+        "path": "wires.281d9fdc961eddfc.points"
+      },
+      {
+        "after": null,
+        "before": "DIV_MID",
+        "kind": "unexpected_change",
+        "path": "wires.4da33ca0d1befc48.net"
+      },
+      {
+        "after": null,
+        "before": [
+          [
+            320,
+            360
+          ],
+          [
+            320,
+            270
+          ],
+          [
+            400,
+            270
+          ]
+        ],
+        "kind": "unexpected_change",
+        "path": "wires.4da33ca0d1befc48.points"
+      }
+    ],
+    "wire_changes": [
+      {
+        "after": null,
+        "before": "DIV_MID",
+        "path": "wires.0aad89813ca60f98.net"
+      },
+      {
+        "after": null,
+        "before": [
+          [
+            280,
+            180
+          ],
+          [
+            280,
+            220
+          ],
+          [
+            400,
+            220
+          ],
+          [
+            400,
+            270
+          ]
+        ],
+        "path": "wires.0aad89813ca60f98.points"
+      },
+      {
+        "after": [
+          [
+            280,
+            360
+          ],
+          [
+            280,
+            440
+          ],
+          [
+            280,
+            500
+          ],
+          [
+            620,
+            500
+          ],
+          [
+            620,
+            270
+          ],
+          [
+            560,
+            270
+          ],
+          [
+            400,
+            270
+          ],
+          [
+            560,
+            270
+          ],
+          [
+            320,
+            270
+          ],
+          [
+            400,
+            270
+          ],
+          [
+            320,
+            360
+          ],
+          [
+            320,
+            270
+          ],
+          [
+            400,
+            220
+          ],
+          [
+            400,
+            270
+          ],
+          [
+            280,
+            220
+          ],
+          [
+            400,
+            220
+          ],
+          [
+            280,
+            180
+          ],
+          [
+            280,
+            220
+          ]
+        ],
+        "before": [
+          [
+            280,
+            360
+          ],
+          [
+            280,
+            440
+          ]
+        ],
+        "path": "wires.265fdc6d1f17b3dd.points"
+      },
+      {
+        "after": null,
+        "before": "DIV_MID",
+        "path": "wires.281d9fdc961eddfc.net"
+      },
+      {
+        "after": null,
+        "before": [
+          [
+            400,
+            270
+          ],
+          [
+            560,
+            270
+          ]
+        ],
+        "path": "wires.281d9fdc961eddfc.points"
+      },
+      {
+        "after": null,
+        "before": "DIV_MID",
+        "path": "wires.4da33ca0d1befc48.net"
+      },
+      {
+        "after": null,
+        "before": [
+          [
+            320,
+            360
+          ],
+          [
+            320,
+            270
+          ],
+          [
+            400,
+            270
+          ]
+        ],
+        "path": "wires.4da33ca0d1befc48.points"
+      }
+    ]
+  },
+  "evidence": {
+    "after": {
+      "documentType": 1,
+      "parentProjectUuid": "dfc1c691d154913c7a652d900917a2db50e67d87d71fed27ffd75a540bf1ab47",
+      "tabId": "fc92117542867b7a@dfc1c691d154913c7a652d900917a2db50e67d87d71fed27ffd75a540bf1ab47",
+      "uuid": "fc92117542867b7a"
+    },
+    "before": {
+      "documentType": 1,
+      "parentProjectUuid": "055e4042127e2a8a7c430441386c94de8805c2b2e72b5bc92683c1d83ebbe572",
+      "tabId": "fc92117542867b7a@055e4042127e2a8a7c430441386c94de8805c2b2e72b5bc92683c1d83ebbe572",
+      "uuid": "fc92117542867b7a"
+    }
+  },
+  "exit_code": 1,
+  "missing_evidence": [],
+  "provenance": {
+    "inputs": {
+      "after": {
+        "bytes": 4082,
+        "path": "gate0/w4_probes/snapshots/merge2-after.snapshot.json",
+        "sha256": "769e8013af24c236f96332f256ab64b3e27b8992e8e5c896e57ce2637562b20f"
+      },
+      "before": {
+        "bytes": 4016,
+        "path": "gate0/w4_probes/snapshots/before.snapshot.json",
+        "sha256": "b620b36199e3b991f60d5fc8e70199a1c76a6794282c855da3bed3955fedaac9"
+      },
+      "contract": {
+        "bytes": 799,
+        "path": "examples/contracts/gate0-ac01.json",
+        "sha256": "000813da8df01bd9dcbffe5a806e5b0ac2c3b09e9d42f5105d1cbec02e4c575c"
+      }
+    },
+    "reproduce": {
+      "argv": [
+        "gbyz",
+        "verify",
+        "--before",
+        "gate0/w4_probes/snapshots/before.snapshot.json",
+        "--after",
+        "gate0/w4_probes/snapshots/merge2-after.snapshot.json",
+        "--contract",
+        "examples/contracts/gate0-ac01.json",
+        "--format",
+        "json"
+      ],
+      "command": "gbyz verify --before gate0/w4_probes/snapshots/before.snapshot.json --after gate0/w4_probes/snapshots/merge2-after.snapshot.json --contract examples/contracts/gate0-ac01.json --format json"
+    },
+    "tool": "gbyz",
+    "version": "0.1.0a3"
+  },
+  "schema": "gbyz.result.v0",
+  "summary": {
+    "constraints": 1,
+    "constraints_failed": 0,
+    "missing_evidence": 0,
+    "targets": 1,
+    "targets_failed": 0,
+    "unexpected_changes": 10,
+    "violations": 12
+  },
+  "targets": [
+    {
+      "after": "20k",
+      "before": "10k",
+      "field": "value",
+      "from": "10k",
+      "path": "components.R1.props.Name",
+      "reason": "目标变化符合契约",
+      "ref": "R1",
+      "status": "PASS",
+      "to": "20k"
+    }
+  ],
+  "verdict": "FAIL",
+  "violations": [
+    {
+      "code": "unexpected_change",
+      "message": "契约未允许的字段变化: components.R1.pins.2.net: \"DIV_MID\" -> \"VIN\"",
+      "path": "components.R1.pins.2.net"
+    },
+    {
+      "code": "unexpected_change",
+      "message": "契约未允许的字段变化: components.R2.pins.1.net: \"DIV_MID\" -> \"VIN\"",
+      "path": "components.R2.pins.1.net"
+    },
+    {
+      "code": "unexpected_change",
+      "message": "契约未允许的字段变化: components.TP1.pins.1.net: \"DIV_MID\" -> \"VIN\"",
+      "path": "components.TP1.pins.1.net"
+    },
+    {
+      "code": "unexpected_change",
+      "message": "契约未允许的字段变化: wires.0aad89813ca60f98.net: \"DIV_MID\" -> <缺失>",
+      "path": "wires.0aad89813ca60f98.net"
+    },
+    {
+      "code": "unexpected_change",
+      "message": "契约未允许的字段变化: wires.0aad89813ca60f98.points: [[280, 180], [280, 220], [400, 220], [400, 270]] -> <缺失>",
+      "path": "wires.0aad89813ca60f98.points"
+    },
+    {
+      "code": "unexpected_change",
+      "message": "契约未允许的字段变化: wires.265fdc6d1f17b3dd.points: [[280, 360], [280, 440]] -> [[280, 360], [280, 440], [280, 500], [620, 500], [620, 270], [560, 270], [400, 270], [560, 270], [320, 270], [400, 270], [320, 360], [320, 270], [400, 220], [400, 270], [280, 220], [400, 220], [280, 180], [280, 220]]",
+      "path": "wires.265fdc6d1f17b3dd.points"
+    },
+    {
+      "code": "unexpected_change",
+      "message": "契约未允许的字段变化: wires.281d9fdc961eddfc.net: \"DIV_MID\" -> <缺失>",
+      "path": "wires.281d9fdc961eddfc.net"
+    },
+    {
+      "code": "unexpected_change",
+      "message": "契约未允许的字段变化: wires.281d9fdc961eddfc.points: [[400, 270], [560, 270]] -> <缺失>",
+      "path": "wires.281d9fdc961eddfc.points"
+    },
+    {
+      "code": "unexpected_change",
+      "message": "契约未允许的字段变化: wires.4da33ca0d1befc48.net: \"DIV_MID\" -> <缺失>",
+      "path": "wires.4da33ca0d1befc48.net"
+    },
+    {
+      "code": "unexpected_change",
+      "message": "契约未允许的字段变化: wires.4da33ca0d1befc48.points: [[320, 360], [320, 270], [400, 270]] -> <缺失>",
+      "path": "wires.4da33ca0d1befc48.points"
+    },
+    {
+      "code": "net_membership_changed",
+      "message": "网络 DIV_MID 成员变化: 新增 无; 移除 ['R1.2', 'R2.1', 'TP1.1']",
+      "path": "net.DIV_MID"
+    },
+    {
+      "code": "net_membership_changed",
+      "message": "网络 VIN 成员变化: 新增 ['R1.2', 'R2.1', 'TP1.1']; 移除 无",
+      "path": "net.VIN"
+    }
+  ]
+}

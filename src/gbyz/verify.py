@@ -35,6 +35,10 @@ def flatten_snapshot(snapshot: dict[str, Any]) -> dict[str, Any]:
             pin_data = comp["pins"][pin]
             flat[f"components.{ref}.pins.{pin}.name"] = pin_data.get("name", "")
             flat[f"components.{ref}.pins.{pin}.net"] = pin_data.get("net")
+    for wire in snapshot.get("wires", []):
+        wire_id = wire["id"]
+        flat[f"wires.{wire_id}.net"] = wire.get("net", "")
+        flat[f"wires.{wire_id}.points"] = wire.get("points")
     return flat
 
 
@@ -158,6 +162,16 @@ def verify_snapshots(
     targets_result: list[dict[str, Any]] = []
     constraints_result: list[dict[str, Any]] = []
     allowed_paths: set[str] = set()
+
+    for side, snapshot in (("before", before), ("after", after)):
+        if "wires" not in snapshot:
+            missing.append(
+                {
+                    "side": side,
+                    "path": "$wires",
+                    "message": "快照缺少导线证据（wires），无法确认是否存在未授权走线",
+                }
+            )
 
     for gap in before.get("gaps", []):
         missing.append({"side": "before", **gap})
@@ -399,6 +413,9 @@ def verify_snapshots(
             "changed": changed,
             "unexpected": unexpected,
             "net_membership_changes": net_changes,
+            "wire_changes": [
+                item for item in changed if str(item.get("path", "")).startswith("wires.")
+            ],
         },
         "constraints": constraints_result,
         "violations": violations,

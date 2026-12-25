@@ -1,0 +1,125 @@
+{
+  "constraints": [
+    {
+      "expr": "vin * R2 / (R1 + R2)",
+      "id": "vout_nominal",
+      "message": "vout_nominal = 4 V 在 [3.6, 4.4] V 内（12 * 10000 / (20000 + 10000) = 4 V）",
+      "range": [
+        3.6,
+        4.4
+      ],
+      "status": "PASS",
+      "substitution": "12 * 10000 / (20000 + 10000) = 4 V",
+      "unit": "V",
+      "value": 4.0,
+      "variables": {
+        "R1": 20000.0,
+        "R2": 10000.0,
+        "vin": 12.0
+      }
+    }
+  ],
+  "contract_id": "gate0-ac01-r1-10k-to-20k",
+  "diagnosis": {
+    "basis": "all_checks_passed",
+    "headline": "全部契约检查通过：无违例且无证据缺口。",
+    "missing_by_side": {},
+    "next_checks": [
+      "保留 before、after、契约文件和本次输出；本次 PASS 仅对这份契约的检查范围成立。"
+    ],
+    "primary": null,
+    "schema": "gbyz.diagnosis.v0",
+    "violations_by_code": {}
+  },
+  "diff": {
+    "allowed_target_paths": [
+      "components.R1.props.Name"
+    ],
+    "changed": [
+      {
+        "after": "20k",
+        "before": "10k",
+        "path": "components.R1.props.Name"
+      }
+    ],
+    "net_membership_changes": [],
+    "unexpected": []
+  },
+  "evidence": {
+    "after": {
+      "documentType": 1,
+      "parentProjectUuid": "80422e845cac69d997327e642563d75ccd44a67890fc2268a6aedfe6a381bd6a",
+      "tabId": "fc92117542867b7a@80422e845cac69d997327e642563d75ccd44a67890fc2268a6aedfe6a381bd6a",
+      "uuid": "fc92117542867b7a"
+    },
+    "before": {
+      "documentType": 1,
+      "parentProjectUuid": "055e4042127e2a8a7c430441386c94de8805c2b2e72b5bc92683c1d83ebbe572",
+      "tabId": "fc92117542867b7a@055e4042127e2a8a7c430441386c94de8805c2b2e72b5bc92683c1d83ebbe572",
+      "uuid": "fc92117542867b7a"
+    }
+  },
+  "exit_code": 0,
+  "missing_evidence": [],
+  "provenance": {
+    "inputs": {
+      "after": {
+        "bytes": 4541,
+        "path": "C:\\Users\\31858\\Desktop\\jialichuangdasai\\gai-bi-you-zheng\\gate0\\w4_probes\\snapshots\\extra-wire-after.snapshot.json",
+        "sha256": "037a4fa6dc69212a70fb53854ea08334ce5590535bd4452cb9017acefbecc07b"
+      },
+      "before": {
+        "bytes": 4016,
+        "path": "C:\\Users\\31858\\Desktop\\jialichuangdasai\\gai-bi-you-zheng\\gate0\\w4_probes\\snapshots\\before.snapshot.json",
+        "sha256": "b620b36199e3b991f60d5fc8e70199a1c76a6794282c855da3bed3955fedaac9"
+      },
+      "contract": {
+        "bytes": 799,
+        "path": "C:\\Users\\31858\\Desktop\\jialichuangdasai\\gai-bi-you-zheng\\examples\\contracts\\gate0-ac01.json",
+        "sha256": "000813da8df01bd9dcbffe5a806e5b0ac2c3b09e9d42f5105d1cbec02e4c575c"
+      }
+    },
+    "reproduce": {
+      "argv": [
+        "gbyz",
+        "verify",
+        "--before",
+        "C:\\Users\\31858\\Desktop\\jialichuangdasai\\gai-bi-you-zheng\\gate0\\w4_probes\\snapshots\\before.snapshot.json",
+        "--after",
+        "C:\\Users\\31858\\Desktop\\jialichuangdasai\\gai-bi-you-zheng\\gate0\\w4_probes\\snapshots\\extra-wire-after.snapshot.json",
+        "--contract",
+        "C:\\Users\\31858\\Desktop\\jialichuangdasai\\gai-bi-you-zheng\\examples\\contracts\\gate0-ac01.json",
+        "--format",
+        "json"
+      ],
+      "command": "gbyz verify --before C:\\Users\\31858\\Desktop\\jialichuangdasai\\gai-bi-you-zheng\\gate0\\w4_probes\\snapshots\\before.snapshot.json --after C:\\Users\\31858\\Desktop\\jialichuangdasai\\gai-bi-you-zheng\\gate0\\w4_probes\\snapshots\\extra-wire-after.snapshot.json --contract C:\\Users\\31858\\Desktop\\jialichuangdasai\\gai-bi-you-zheng\\examples\\contracts\\gate0-ac01.json --format json"
+    },
+    "tool": "gbyz",
+    "version": "0.1.0a2"
+  },
+  "schema": "gbyz.result.v0",
+  "summary": {
+    "constraints": 1,
+    "constraints_failed": 0,
+    "missing_evidence": 0,
+    "targets": 1,
+    "targets_failed": 0,
+    "unexpected_changes": 0,
+    "violations": 0
+  },
+  "targets": [
+    {
+      "after": "20k",
+      "before": "10k",
+      "field": "value",
+      "from": "10k",
+      "path": "components.R1.props.Name",
+      "reason": "目标变化符合契约",
+      "ref": "R1",
+      "status": "PASS",
+      "to": "20k"
+    }
+  ],
+  "verdict": "PASS",
+  "violations": []
+}

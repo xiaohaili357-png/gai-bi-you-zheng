@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gai-bi-you-zheng"
-version = "0.1.0a2"
-description = "改必有证：嘉立创 EDA 原理图变更契约验收 CLI/SDK（v0.1 alpha 2，W3 可演示交付）"
+version = "0.1.0a3"
+description = "改必有证：嘉立创 EDA 原理图变更契约验收 CLI/SDK（v0.1 alpha 3，W4 导线证据防假通过）"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []

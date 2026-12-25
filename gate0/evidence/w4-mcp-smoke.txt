@@ -1,0 +1,8 @@
+[MCP] server: {'name': 'gbyz-verify', 'version': '0.1.0a3'}
+[MCP] protocol: 2024-11-05
+[MCP] tool: gbyz_verify readOnlyHint= True
+[MCP] isError: False
+[MCP] verdict: FAIL exit_code: 1
+[MCP] violations: 12 missing: 0
+[MCP] primary: components.R1.pins.2.net | code: unexpected_change
+[MCP OK] FAIL is a valid tool result (isError=false); read-only handshake and call succeeded.

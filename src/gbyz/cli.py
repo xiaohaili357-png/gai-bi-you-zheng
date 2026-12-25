@@ -13,7 +13,12 @@ from . import __version__
 from .contract import load_contract
 from .errors import ContractError, SnapshotFormatError
 from .report import build_provenance, render_markdown
-from .snapshot import load_snapshot, normalize_netlist_response, read_json
+from .snapshot import (
+    add_wire_evidence,
+    load_snapshot,
+    normalize_netlist_response,
+    read_json,
+)
 from .verify import EXIT_CODES, verify_snapshots
 
 
@@ -125,6 +130,10 @@ def build_parser() -> argparse.ArgumentParser:
 
     normalize = sub.add_parser("normalize", help="把官方 JLCEDA 网表响应规范化为快照 JSON")
     normalize.add_argument("--response", required=True, help="官方 read-netlist 响应 JSON")
+    normalize.add_argument(
+        "--wires",
+        help="可选（验收时必需）：官方 sch_PrimitiveWire.getAll() 的 invoke 响应 JSON",
+    )
     normalize.add_argument("--out", help="可选：规范化快照输出文件")
     normalize.add_argument("--debug", action="store_true", help="异常时把 traceback 打到 stderr")
 
@@ -143,6 +152,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "normalize":
         try:
             snapshot = normalize_netlist_response(read_json(args.response))
+            if args.wires:
+                snapshot = add_wire_evidence(snapshot, read_json(args.wires))
         except Exception as exc:
             return _emit_error(args, exc)
         text = json.dumps(snapshot, ensure_ascii=False, sort_keys=True, indent=2) + "\n"

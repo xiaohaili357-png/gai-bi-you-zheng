@@ -1,4 +1,6 @@
-# v0.1 验收表（2026-12-25 W3 可提交版补充）
+# v0.1 验收表（2026-12-25 W4 导线证据补充）
+
+> **当前版本 0.1.0a3（W4）**：W4 补上 W1 暴露的导线盲区。W0–W3 的记录与原始快照按当时版本保留；旧快照没有 `wires`，a3 下会缺证判 UNVERIFIED，不作为当前 PASS 证据。当前 W4 验收见文末，以及 [`W4 导线证据记录`](w4-wire-evidence-2026-12-25.md)。
 
 > 更新：2026-12-25（W1）。**真实证据闭环：AC-01 改值 PASS、AC-02 误接线 FAIL、AC-03 假回执 FAIL、AC-04 CLI 超时 UNVERIFIED。** AC-05 用真实改后快照 + 故意收紧的测试验收带（非工程规格）；AC-06 用真实快照重复运行一致；缺字段/错单位的合成单测仍保留并明确标注，不冒充真实 EDA 响应。
 >
@@ -21,7 +23,7 @@
 | AC-05 | R1 目标值确实改对了，但按契约公式复算，分压输出超出给定范围 | `FAIL` / 退出 1 | 目标改变项存在，但约束不满足；整体仍为 FAIL，并展示代入值与计算过程 | **真实改后快照 + 测试夹具**：`examples/contracts/w1-ac05-tight-bound.json` 故意把范围收紧为 [3.0,3.6] V（非工程规格）；target PASS、constraint FAIL（4 V 超界）、unexpected=0、violations=1、退出1；报告含 substitution。 |
 | AC-06 | 将同样的输入重新排序或重复运行两次 | 判定一致 | 规范化差异与判定相同；只有时间、耗时等运行信息可变 | **真实快照重复运行通过**：同一 before/after/contract 连续 `--format json` 两次，均退出0、报告字节一致（SHA-256 `B3DB4B75…54C7`）。合成重排单测仍通过。 |
 
-活动规则至少要求 3 个可运行测试案例。当前可重复运行的自动测试共 **30 个**通过（见 `python -m unittest discover -s tests -v`）；AC-01～AC-04 另有真实 EDA/CLI 证据，AC-05/AC-06 分别使用真实快照+测试验收带与真实快照重复运行。合成单测仍是护栏，不作为真实 EDA 证据。
+活动规则至少要求 3 个可运行测试案例。W4 后当前可重复运行的自动测试共 **36 个**通过（见 `python -m unittest discover -s tests -v`）；AC-01～AC-04 另有真实 EDA/CLI 证据，AC-05/AC-06 分别使用真实快照+测试验收带与真实快照重复运行。合成单测仍是护栏，不作为真实 EDA 证据。
 
 ## v0.1 完成定义（DoD）
 
@@ -62,3 +64,20 @@ W3 只包装已有 W0–W2 证据和程序：没有新 EDA 写入、没有新电
 | W3-D4 | 演示视频 | `demo/gbyz-w3-demo.mp4`：1280×720、15 fps、H.264、约 30.2 s；逐行回放真实 `w3-demo-transcript.txt` 与 `w3-mcp-smoke.txt` 输出（**非实时录屏**）；包含 PASS/FAIL/UNVERIFIED/ERROR、真实 AC-01/AC-02/AC-04、MCP smoke 与复现命令。 |
 | W3-D5 | 文档与边界 | README、本表、W3 交付记录写清命令、预期、版本、证据和未完成项；视频只展示已跑通范围；未宣称 PCB/DRC、多模型、多厂商或真实改板自动化。 |
 | W3-D6 | 干净克隆复验 | 从公开仓库提交 `393f659` 克隆到新临时目录，按 README 可编辑安装；30 个单测、`run_demo.py` 与 `run_mcp_smoke.py` 均退出 0。见 `gate0/evidence/w3-cleanclone-check.txt`。 |
+
+## W4 导线证据验收（2026-12-25，0.1.0a3）
+
+W4 只扩展了快照证据输入与「缺 `wires`」缺证处理；没有新做 EDA 写入，W1 原始实测记录不改。
+
+| 编号 | 场景 / 操作 | 实测结果 |
+|---|---|---|
+| W4-A1 | 真实 W1 多余导线状态（`w1-negative-merge`，6 个 WIRE 组，引脚网与原基线相同） | a2 旧代码实际误判 PASS/0；a3 判 **FAIL/1**：targets PASS、constraints PASS，`unexpected_changes=2, violations=2, missing_evidence=0`，两条都指向新增 WIRE 组 `3b0e0350e63d3d4c` 的 net/points。 |
+| W4-A2 | 缺 `wires` 的快照（历史 W1/W3 输入） | a3 **UNVERIFIED/2**，`missing_evidence=1` 为 `$wires`、`violations=0`，不再默认「没有导线」。 |
+| W4-A3 | 导线 API 返回失败 / 无 value | 生成 `$wires.ok` 缺证 gap，整单 UNVERIFIED；不冒充无导线。 |
+| W4-A4 | 真实 AC-01 改值 + 真实导线 | W4 前后均含 5 个真实 WIRE 组，`PASS/0`；重开 after 快照也 PASS。 |
+| W4-A5 | 真实 AC-02 误合并 + 真实 WIRE 组 | `FAIL/1`：targets/constraints PASS；10 条 unexpected_change（3 条引脚 net + 7 条 wire 叶路径）+ 2 条 net_membership_changed，`missing_evidence=0`，violations=12（相比 a2 的 5 是新增了导线证据，不是放宽）。 |
+| W4-A6 | 回归、演示、MCP | unittest **36/36**；`examples/run_demo.py` 退出 0、`DEMO OK`；`examples/run_mcp_smoke.py` 退出 0，serverInfo.version=0.1.0a3，AC-02 返回 `FAIL, exit_code=1, violations=12, missing=0`。 |
+| W4-A7 | 规范化与确定性 | 真实 `sch_PrimitiveWire.getAll()` 响应的 `line` 只删相邻重复点；WIRE 组按 id 排序稳定；只改顺序结果相同；坏坐标/重复 id 抛 `SnapshotFormatError`。`gbyz normalize --wires` 已新增。 |
+
+证据入口：`gate0/evidence/w4-*.{json,md,txt}`、`gate0/w4_probes/wires-*.json`、`gate0/w4_probes/snapshots/*.snapshot.json`。测试命令：
+`python -m unittest discover -s tests -v`（当前 36 tests OK）。边界仍是单页 JLCEDA 网表 + 导线组对账，不验 PCB 几何/DRC、线宽/间距/载流、器件规格或电路功能。

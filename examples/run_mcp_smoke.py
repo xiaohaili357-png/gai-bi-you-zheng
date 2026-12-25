@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-W1 = ROOT / "gate0" / "w1_probes"
+W4 = ROOT / "gate0" / "w4_probes" / "snapshots"
 
 
 def main() -> int:
@@ -45,8 +45,8 @@ def main() -> int:
 
         reply = send({"jsonrpc": "2.0", "id": 3, "method": "tools/call",
                       "params": {"name": "gbyz_verify", "arguments": {
-                          "before": str(W1 / "v1-before.snapshot.json"),
-                          "after": str(W1 / "w1-merge2-reopen.snapshot.json"),
+                          "before": str(W4 / "before.snapshot.json"),
+                          "after": str(W4 / "merge2-after.snapshot.json"),
                           "contract": str(ROOT / "examples" / "contracts" / "gate0-ac01.json"),
                           "output_format": "json"}}})
         result = reply["result"]

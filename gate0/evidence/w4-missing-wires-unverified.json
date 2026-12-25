@@ -1,0 +1,369 @@
+{
+  "constraints": [
+    {
+      "expr": "vin * R2 / (R1 + R2)",
+      "id": "vout_nominal",
+      "message": "vout_nominal = 4 V 在 [3.6, 4.4] V 内（12 * 10000 / (20000 + 10000) = 4 V）",
+      "range": [
+        3.6,
+        4.4
+      ],
+      "status": "PASS",
+      "substitution": "12 * 10000 / (20000 + 10000) = 4 V",
+      "unit": "V",
+      "value": 4.0,
+      "variables": {
+        "R1": 20000.0,
+        "R2": 10000.0,
+        "vin": 12.0
+      }
+    }
+  ],
+  "contract_id": "gate0-ac01-r1-10k-to-20k",
+  "diagnosis": {
+    "basis": "missing_evidence",
+    "headline": "没有确认的违例，但缺少 1 项证据：只能判 UNVERIFIED，不能判 PASS。",
+    "missing_by_side": {
+      "after": 1
+    },
+    "next_checks": [
+      "按 missing_evidence 的 path 补齐字段或输入后重跑；缺证不得判 PASS。"
+    ],
+    "primary": {
+      "code": "missing_evidence",
+      "message": "快照缺少导线证据（wires），无法确认是否存在未授权走线",
+      "path": "$wires",
+      "side": "after"
+    },
+    "schema": "gbyz.diagnosis.v0",
+    "violations_by_code": {}
+  },
+  "diff": {
+    "allowed_target_paths": [
+      "components.R1.props.Name"
+    ],
+    "changed": [
+      {
+        "after": "VIN",
+        "before": "DIV_MID",
+        "path": "components.R1.pins.2.net"
+      },
+      {
+        "after": "20k",
+        "before": "10k",
+        "path": "components.R1.props.Name"
+      },
+      {
+        "after": "VIN",
+        "before": "DIV_MID",
+        "path": "components.R2.pins.1.net"
+      },
+      {
+        "after": "VIN",
+        "before": "DIV_MID",
+        "path": "components.TP1.pins.1.net"
+      },
+      {
+        "after": null,
+        "before": "DIV_MID",
+        "path": "wires.0aad89813ca60f98.net"
+      },
+      {
+        "after": null,
+        "before": [
+          [
+            280,
+            180
+          ],
+          [
+            280,
+            220
+          ],
+          [
+            400,
+            220
+          ],
+          [
+            400,
+            270
+          ]
+        ],
+        "path": "wires.0aad89813ca60f98.points"
+      },
+      {
+        "after": null,
+        "before": "VIN",
+        "path": "wires.265fdc6d1f17b3dd.net"
+      },
+      {
+        "after": null,
+        "before": [
+          [
+            280,
+            360
+          ],
+          [
+            280,
+            440
+          ]
+        ],
+        "path": "wires.265fdc6d1f17b3dd.points"
+      },
+      {
+        "after": null,
+        "before": "DIV_MID",
+        "path": "wires.281d9fdc961eddfc.net"
+      },
+      {
+        "after": null,
+        "before": [
+          [
+            400,
+            270
+          ],
+          [
+            560,
+            270
+          ]
+        ],
+        "path": "wires.281d9fdc961eddfc.points"
+      },
+      {
+        "after": null,
+        "before": "DIV_MID",
+        "path": "wires.4da33ca0d1befc48.net"
+      },
+      {
+        "after": null,
+        "before": [
+          [
+            320,
+            360
+          ],
+          [
+            320,
+            270
+          ],
+          [
+            400,
+            270
+          ]
+        ],
+        "path": "wires.4da33ca0d1befc48.points"
+      },
+      {
+        "after": null,
+        "before": "GND",
+        "path": "wires.78cef082231022bb.net"
+      },
+      {
+        "after": null,
+        "before": [
+          [
+            320,
+            180
+          ],
+          [
+            320,
+            120
+          ]
+        ],
+        "path": "wires.78cef082231022bb.points"
+      }
+    ],
+    "net_membership_changes": [],
+    "unexpected": [],
+    "wire_changes": [
+      {
+        "after": null,
+        "before": "DIV_MID",
+        "path": "wires.0aad89813ca60f98.net"
+      },
+      {
+        "after": null,
+        "before": [
+          [
+            280,
+            180
+          ],
+          [
+            280,
+            220
+          ],
+          [
+            400,
+            220
+          ],
+          [
+            400,
+            270
+          ]
+        ],
+        "path": "wires.0aad89813ca60f98.points"
+      },
+      {
+        "after": null,
+        "before": "VIN",
+        "path": "wires.265fdc6d1f17b3dd.net"
+      },
+      {
+        "after": null,
+        "before": [
+          [
+            280,
+            360
+          ],
+          [
+            280,
+            440
+          ]
+        ],
+        "path": "wires.265fdc6d1f17b3dd.points"
+      },
+      {
+        "after": null,
+        "before": "DIV_MID",
+        "path": "wires.281d9fdc961eddfc.net"
+      },
+      {
+        "after": null,
+        "before": [
+          [
+            400,
+            270
+          ],
+          [
+            560,
+            270
+          ]
+        ],
+        "path": "wires.281d9fdc961eddfc.points"
+      },
+      {
+        "after": null,
+        "before": "DIV_MID",
+        "path": "wires.4da33ca0d1befc48.net"
+      },
+      {
+        "after": null,
+        "before": [
+          [
+            320,
+            360
+          ],
+          [
+            320,
+            270
+          ],
+          [
+            400,
+            270
+          ]
+        ],
+        "path": "wires.4da33ca0d1befc48.points"
+      },
+      {
+        "after": null,
+        "before": "GND",
+        "path": "wires.78cef082231022bb.net"
+      },
+      {
+        "after": null,
+        "before": [
+          [
+            320,
+            180
+          ],
+          [
+            320,
+            120
+          ]
+        ],
+        "path": "wires.78cef082231022bb.points"
+      }
+    ]
+  },
+  "evidence": {
+    "after": {
+      "documentType": 1,
+      "parentProjectUuid": "dfc1c691d154913c7a652d900917a2db50e67d87d71fed27ffd75a540bf1ab47",
+      "tabId": "fc92117542867b7a@dfc1c691d154913c7a652d900917a2db50e67d87d71fed27ffd75a540bf1ab47",
+      "uuid": "fc92117542867b7a"
+    },
+    "before": {
+      "documentType": 1,
+      "parentProjectUuid": "055e4042127e2a8a7c430441386c94de8805c2b2e72b5bc92683c1d83ebbe572",
+      "tabId": "fc92117542867b7a@055e4042127e2a8a7c430441386c94de8805c2b2e72b5bc92683c1d83ebbe572",
+      "uuid": "fc92117542867b7a"
+    }
+  },
+  "exit_code": 2,
+  "missing_evidence": [
+    {
+      "message": "快照缺少导线证据（wires），无法确认是否存在未授权走线",
+      "path": "$wires",
+      "side": "after"
+    }
+  ],
+  "provenance": {
+    "inputs": {
+      "after": {
+        "bytes": 2791,
+        "path": "gate0/w1_probes/w1-merge2-reopen.snapshot.json",
+        "sha256": "d8eb93be6c628ca7ba3e9d144d6e778853f0d8807d71881e08e38fe1999cae5a"
+      },
+      "before": {
+        "bytes": 4016,
+        "path": "gate0/w4_probes/snapshots/before.snapshot.json",
+        "sha256": "b620b36199e3b991f60d5fc8e70199a1c76a6794282c855da3bed3955fedaac9"
+      },
+      "contract": {
+        "bytes": 799,
+        "path": "examples/contracts/gate0-ac01.json",
+        "sha256": "000813da8df01bd9dcbffe5a806e5b0ac2c3b09e9d42f5105d1cbec02e4c575c"
+      }
+    },
+    "reproduce": {
+      "argv": [
+        "gbyz",
+        "verify",
+        "--before",
+        "gate0/w4_probes/snapshots/before.snapshot.json",
+        "--after",
+        "gate0/w1_probes/w1-merge2-reopen.snapshot.json",
+        "--contract",
+        "examples/contracts/gate0-ac01.json",
+        "--format",
+        "json"
+      ],
+      "command": "gbyz verify --before gate0/w4_probes/snapshots/before.snapshot.json --after gate0/w1_probes/w1-merge2-reopen.snapshot.json --contract examples/contracts/gate0-ac01.json --format json"
+    },
+    "tool": "gbyz",
+    "version": "0.1.0a3"
+  },
+  "schema": "gbyz.result.v0",
+  "summary": {
+    "constraints": 1,
+    "constraints_failed": 0,
+    "missing_evidence": 1,
+    "targets": 1,
+    "targets_failed": 0,
+    "unexpected_changes": 0,
+    "violations": 0
+  },
+  "targets": [
+    {
+      "after": "20k",
+      "before": "10k",
+      "field": "value",
+      "from": "10k",
+      "path": "components.R1.props.Name",
+      "reason": "目标变化符合契约",
+      "ref": "R1",
+      "status": "PASS",
+      "to": "20k"
+    }
+  ],
+  "verdict": "UNVERIFIED",
+  "violations": []
+}

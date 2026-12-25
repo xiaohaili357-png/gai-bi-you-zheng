@@ -1,0 +1,107 @@
+{
+  "schema": "gbyz.w4.evidence-manifest.v0",
+  "version": "0.1.0a3",
+  "scope": "W4 wire-aware snapshot and fail-closed missing-wire handling over existing real EDA evidence; no new EDA write or electrical conclusion",
+  "evidence": {
+    "w4-ac01-pass.json": {
+      "bytes": 3701,
+      "sha256": "fcb129456a172786c92e1ba33ae726e633e44f4f181f664f2f190dd9dd4ef014"
+    },
+    "w4-ac01-pass.md": {
+      "bytes": 1486,
+      "sha256": "0486fa364a3e2c5484b543185e09bea33b9abe2f43b5430a05dd2e8c1c37e904"
+    },
+    "w4-ac02-merge2-fail.json": {
+      "bytes": 16165,
+      "sha256": "c305690a637233c8b0c255f32e7e600e16fdae6e99bf99a680b5266d4493a37e"
+    },
+    "w4-ac02-merge2-fail.md": {
+      "bytes": 3527,
+      "sha256": "2e0e14523d140737060402980b2f465de7385a521bfea836f483ac3fc6a3b630"
+    },
+    "w4-extra-wire-fail.json": {
+      "bytes": 6741,
+      "sha256": "2ac60604ec52730cec7b8b72ff8481fae1721c5ca8ae3fc80227416db16aee8c"
+    },
+    "w4-extra-wire-fail.md": {
+      "bytes": 1870,
+      "sha256": "5814f3572b47a3d40f29b5b5544e3fd6e5b549f3461f7f46cf48749301bbea26"
+    },
+    "w4-missing-wires-unverified.json": {
+      "bytes": 8479,
+      "sha256": "50f62e56feedc733d4ea26d5695e46078c582fecd8fab324902f3bc6b9c8e6fa"
+    },
+    "w4-old-a2-extra-wire-false-pass.json": {
+      "bytes": 4300,
+      "sha256": "f6820584b5d38e4e056200d5d58713610d43e813c65cace958a4bdc7d83a87fd"
+    },
+    "w4-unittest.txt": {
+      "bytes": 152,
+      "sha256": "66709002a7a91a267e2f2f3f174b7b0dafbb7cebcf567e2ae447a6fc3825c606"
+    },
+    "w4-demo-transcript.txt": {
+      "bytes": 6488,
+      "sha256": "78dd485a325cf9b7116203d9ad7c18a3b30d545fd7f1c05f8b23f4415e636461"
+    },
+    "w4-mcp-smoke.txt": {
+      "bytes": 384,
+      "sha256": "b4de4c8230caba1fc45b3b27121d2ab193c8e2a1049ee17f60a8b620e9a5add3"
+    }
+  },
+  "probes": {
+    "gate0/w4_probes/wires-ac03.json": {
+      "bytes": 660,
+      "sha256": "72ab9f78cdff3651bdc65149aba88fc012271042369379fbeaca74a9f789e8f9"
+    },
+    "gate0/w4_probes/wires-after.json": {
+      "bytes": 658,
+      "sha256": "fa12292153fb7d1407bc360d1622df9d49b8262785c05fb77c3f4e11711ef012"
+    },
+    "gate0/w4_probes/wires-merge.json": {
+      "bytes": 812,
+      "sha256": "faa901122bb06dbe462fa1548cc16fc3b536797fba7e3ea9474a7b488fadcd50"
+    },
+    "gate0/w4_probes/wires-merge2.json": {
+      "bytes": 431,
+      "sha256": "08f0dfa5ff211247a083e8154aae8f382391f1cc9a5dd750651510627ecd0c1e"
+    },
+    "gate0/w4_probes/read-wires.js": {
+      "bytes": 346,
+      "sha256": "da2a5a58a6558807d77115958d0434599036bd38910b2c58618564ca02a51653"
+    },
+    "gate0/w4_probes/build_wired_snapshots.py": {
+      "bytes": 1749,
+      "sha256": "462c58e7c924f687ce56a4eb3d6b4a1e43a66c788786de147e352d2aa099e35c"
+    },
+    "gate0/w4_probes/snapshots/after-reopened.snapshot.json": {
+      "bytes": 4016,
+      "sha256": "4d47b2955e471fd25331288f74f861c5f2ca830042565cd0e840ca9379e59527"
+    },
+    "gate0/w4_probes/snapshots/after.snapshot.json": {
+      "bytes": 4016,
+      "sha256": "4d47b2955e471fd25331288f74f861c5f2ca830042565cd0e840ca9379e59527"
+    },
+    "gate0/w4_probes/snapshots/before.snapshot.json": {
+      "bytes": 4016,
+      "sha256": "b620b36199e3b991f60d5fc8e70199a1c76a6794282c855da3bed3955fedaac9"
+    },
+    "gate0/w4_probes/snapshots/extra-wire-after.snapshot.json": {
+      "bytes": 4541,
+      "sha256": "037a4fa6dc69212a70fb53854ea08334ce5590535bd4452cb9017acefbecc07b"
+    },
+    "gate0/w4_probes/snapshots/merge2-after.snapshot.json": {
+      "bytes": 4082,
+      "sha256": "769e8013af24c236f96332f256ab64b3e27b8992e8e5c896e57ce2637562b20f"
+    }
+  },
+  "unittest_total": 36,
+  "unittest_passed": 36,
+  "exit_codes": {
+    "AC-01 W4 PASS": 0,
+    "AC-02 W4 merge2 FAIL": 1,
+    "extra wire FAIL": 1,
+    "missing wires UNVERIFIED": 2,
+    "old-a2 extra wire false PASS": 0
+  },
+  "note": "No new EDA write in W4; old W1-W3 snapshots are preserved as historical evidence."
+}

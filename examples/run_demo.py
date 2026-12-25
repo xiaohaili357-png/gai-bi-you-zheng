@@ -14,36 +14,37 @@ import sys
 
 
 ROOT = Path(__file__).resolve().parents[1]
-BEFORE_V1 = "gate0/probes/netlist-v1-before.json"
-BEFORE_W1 = "gate0/w1_probes/v1-before.snapshot.json"
+BEFORE_W4 = "gate0/w4_probes/snapshots/before.snapshot.json"
+AFTER_W4 = "gate0/w4_probes/snapshots/after.snapshot.json"
+AFTER_W4_MERGE2 = "gate0/w4_probes/snapshots/merge2-after.snapshot.json"
 CONTRACT = "examples/contracts/gate0-ac01.json"
 
 CASES = [
     (
         "AC-01 · 真实改值：R1 10k -> 20k，改前/改后已重开取证",
         0,
-        ["verify", "--before", BEFORE_V1, "--after", "gate0/probes/reopen-netlist-v1-after.json",
+        ["verify", "--before", BEFORE_W4, "--after", AFTER_W4,
          "--contract", CONTRACT, "--format", "text"],
         "PASS",
     ),
     (
         "AC-02 · 真实误接线：DIV_MID 被并入 VIN（目标/约束都 PASS，保护项仍拦下）",
         1,
-        ["verify", "--before", BEFORE_W1, "--after", "gate0/w1_probes/w1-merge2-reopen.snapshot.json",
+        ["verify", "--before", BEFORE_W4, "--after", AFTER_W4_MERGE2,
          "--contract", CONTRACT, "--format", "text"],
         "FAIL",
     ),
     (
         "AC-04 · 真实 CLI 超时：REQUEST_TIMEOUT，没有足够证据就不能判通过",
         2,
-        ["verify", "--before", BEFORE_W1, "--after", "gate0/w1_probes/w1-ac04-timeout.snapshot.json",
+        ["verify", "--before", BEFORE_W4, "--after", "gate0/w1_probes/w1-ac04-timeout.snapshot.json",
          "--contract", CONTRACT, "--format", "text"],
         "UNVERIFIED",
     ),
     (
         "ERROR · 输入/契约错误独立报告为退出码 3，不混同为设计 FAIL",
         3,
-        ["verify", "--before", BEFORE_W1, "--after", "gate0/w1_probes/w1-merge2-reopen.snapshot.json",
+        ["verify", "--before", BEFORE_W4, "--after", AFTER_W4_MERGE2,
          "--contract", "examples/contracts/does-not-exist.json", "--format", "json"],
         "gbyz.error.v0",
     ),
