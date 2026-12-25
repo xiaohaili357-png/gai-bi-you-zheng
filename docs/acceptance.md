@@ -1,4 +1,4 @@
-# v0.1 验收表（2026-12-25 W2 补充易用性验收）
+# v0.1 验收表（2026-12-25 W3 可提交版补充）
 
 > 更新：2026-12-25（W1）。**真实证据闭环：AC-01 改值 PASS、AC-02 误接线 FAIL、AC-03 假回执 FAIL、AC-04 CLI 超时 UNVERIFIED。** AC-05 用真实改后快照 + 故意收紧的测试验收带（非工程规格）；AC-06 用真实快照重复运行一致；缺字段/错单位的合成单测仍保留并明确标注，不冒充真实 EDA 响应。
 >
@@ -36,7 +36,7 @@
 
 1. 客户端 `format validate` 对 v1 的原始输出曾报 `REF_DANGLING`、`COMPANION_MISSING`、`REF_UNVERIFIABLE`；已由候选 v2 解除（1 info `REF_UNVERIFIABLE` 仍为跨文件提示），上游生成器缺陷未修，v1 保留作失败基线；见 [格式修补记录](gate0-format-remediation-2026-12-24.md)。
 2. W1 约定范围已补齐：AC-01～AC-04 真实闭环；AC-05 是真实快照上的测试约束失败；AC-06 真实快照重复运行一致（见 [W1 全量补全记录](w1-full-acceptance-2026-12-25.md)）。未单独实测“真实 EDA 返回的缺字段/错单位响应”，该部分仍只由合成单测覆盖。
-3. 干净目录重新克隆→安装→运行、演示视频、MCP/Agent Skill 封装、可选模型接入均未作为本阶段产物；当前核心验收仍是单页 JLCEDA 网表。
+3. W1 时尚未打包的干净目录复现、演示视频与 MCP 只读封装已在 W3 收尾（见文末 W3 验收）；可选模型接入/多厂商实测仍未完成，核心验收仍是单页 JLCEDA 网表。
 
 ## W2 易用性验收（2026-12-25，0.1.0a1）
 
@@ -49,3 +49,15 @@ W2 只追加解释、渲染、来源与错误表示，不改变判定算法或�
 | W2-D3 | 来源与复现 | JSON `provenance` 含 before/after/contract 的路径、字节数、SHA-256 与工具版本；`reproduce.argv` 不包含 `--out`。输入不存在时 `--format json` 返回一行 `gbyz.error.v0`，退出 3。 |
 | W2-D4 | 回归与确定性 | 22/22 unittest 通过（原 17 + 新 5）；同一 AC-01 输入重复运行的 JSON 与 Markdown 报告均字节一致；W1 AC-01～AC-04 原判与退出码不变。 |
 | W2-D5 | 边界清楚 | 文档明确：`next_checks` 只是核对建议，不参与判定、不自动修复；本阶段没有新的真实 EDA 响应、没有扩大功能范围。 |
+
+## W3 可提交版验收（2026-12-25，0.1.0a2）
+
+W3 只包装已有 W0–W2 证据和程序：没有新 EDA 写入、没有新电气结论/模型接入。详见 [W3 交付记录](w3-delivery-2026-12-25.md)。
+
+| 编号 | 能力 | 验收结果 |
+|---|---|---|
+| W3-D1 | 一键演示入口 | `python examples/run_demo.py` 退出 0；真实子进程读取 W1 快照/契约：AC-01 PASS/0、AC-02 FAIL/1、AC-04 UNVERIFIED/2、缺失契约 ERROR/3；输出 `DEMO OK`。见 `gate0/evidence/w3-demo-transcript.txt`。 |
+| W3-D2 | 只读 MCP 封装 | `python examples/run_mcp_smoke.py` 退出 0；`initialize` 返回协议 `2024-11-05`、`serverInfo.version=0.1.0a2`；`tools/list` 仅 1 个 `gbyz_verify`，`readOnlyHint=true`；真实 AC-02 调用返回 `isError=false, verdict=FAIL, exit_code=1, violations=5, missing=0`、primary=`components.R1.pins.2.net`。见 `gate0/evidence/w3-mcp-smoke.txt`。 |
+| W3-D3 | 回归与协议测试 | 30/30 unittest 通过（22 W2 + 8 MCP 协议/子进程测试）；`initialize`/notifications/tools list/真实 tools call/非法工具/缺契约结构错误/stdio 往返均覆盖。见 `gate0/evidence/w3-unittest.txt`。 |
+| W3-D4 | 演示视频 | `demo/gbyz-w3-demo.mp4`：1280×720、15 fps、H.264、约 30.2 s；逐行回放真实 `w3-demo-transcript.txt` 与 `w3-mcp-smoke.txt` 输出（**非实时录屏**）；包含 PASS/FAIL/UNVERIFIED/ERROR、真实 AC-01/AC-02/AC-04、MCP smoke 与复现命令。 |
+| W3-D5 | 文档与边界 | README、本表、W3 交付记录写清命令、预期、版本、证据和未完成项；视频只展示已跑通范围；未宣称 PCB/DRC、多模型、多厂商或真实改板自动化。 |

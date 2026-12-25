@@ -1,0 +1,35 @@
+test_initialize_and_tools_list (test_mcp.McpProtocolTests.test_initialize_and_tools_list) ... ok
+test_missing_contract_is_structured_error_result (test_mcp.McpProtocolTests.test_missing_contract_is_structured_error_result) ... ok
+test_notification_has_no_response (test_mcp.McpProtocolTests.test_notification_has_no_response) ... ok
+test_pass_is_valid_tool_result_not_protocol_error (test_mcp.McpProtocolTests.test_pass_is_valid_tool_result_not_protocol_error) ... ok
+test_pass_positive_returns_exit_zero (test_mcp.McpProtocolTests.test_pass_positive_returns_exit_zero) ... ok
+test_stdio_roundtrip_uses_newline_delimited_jsonrpc (test_mcp.McpProtocolTests.test_stdio_roundtrip_uses_newline_delimited_jsonrpc) ... ok
+test_unknown_method_returns_jsonrpc_error (test_mcp.McpProtocolTests.test_unknown_method_returns_jsonrpc_error) ... ok
+test_unknown_tool_name_is_invalid_params (test_mcp.McpProtocolTests.test_unknown_tool_name_is_invalid_params) ... ok
+test_cli_json_errors_are_structured_and_debug_is_opt_in (test_verifier.CliExitCodeTests.test_cli_json_errors_are_structured_and_debug_is_opt_in) ... ok
+test_cli_json_includes_diagnosis_and_file_provenance (test_verifier.CliExitCodeTests.test_cli_json_includes_diagnosis_and_file_provenance) ... ok
+test_cli_markdown_is_actionable_deterministic_and_records_argv (test_verifier.CliExitCodeTests.test_cli_markdown_is_actionable_deterministic_and_records_argv) ... ok
+test_cli_normalize_is_reusable_snapshot (test_verifier.CliExitCodeTests.test_cli_normalize_is_reusable_snapshot) ... ok
+test_cli_pass_fail_unverified_exit_codes (test_verifier.CliExitCodeTests.test_cli_pass_fail_unverified_exit_codes) ... ok
+test_cli_unverified_diagnosis_keeps_missing_evidence_upfront (test_verifier.CliExitCodeTests.test_cli_unverified_diagnosis_keeps_missing_evidence_upfront) ... ok
+test_diagnosis_violation_counts_match_real_w1_fail (test_verifier.CliExitCodeTests.test_diagnosis_violation_counts_match_real_w1_fail) ... ok
+test_bad_range_raises_contract_error (test_verifier.ContractGuardTests.test_bad_range_raises_contract_error) ... ok
+test_expression_calls_and_attribute_access_are_rejected (test_verifier.ContractGuardTests.test_expression_calls_and_attribute_access_are_rejected) ... ok
+test_invalid_json_raises_snapshot_format_error (test_verifier.ContractGuardTests.test_invalid_json_raises_snapshot_format_error) ... ok
+test_schema_is_checked (test_verifier.ContractGuardTests.test_schema_is_checked) ... ok
+test_ac01_real_change_passes_and_names_only_expected_diff (test_verifier.Gate0AcceptanceTests.test_ac01_real_change_passes_and_names_only_expected_diff) ... ok
+test_ac01_reopened_snapshot_also_passes (test_verifier.Gate0AcceptanceTests.test_ac01_reopened_snapshot_also_passes) ... ok
+test_ac02_wire_merge_fails_and_names_affected_nets (test_verifier.Gate0AcceptanceTests.test_ac02_wire_merge_fails_and_names_affected_nets) ... ok
+test_ac03_ok_receipt_but_unchanged_value_fails (test_verifier.Gate0AcceptanceTests.test_ac03_ok_receipt_but_unchanged_value_fails) ... ok
+test_ac04_missing_target_field_is_unverified_not_pass (test_verifier.Gate0AcceptanceTests.test_ac04_missing_target_field_is_unverified_not_pass) ... ok
+test_ac04_timeout_style_ok_false_response_is_unverified (test_verifier.Gate0AcceptanceTests.test_ac04_timeout_style_ok_false_response_is_unverified) ... ok
+test_ac04_timeout_without_logs_keeps_cli_error_code (test_verifier.Gate0AcceptanceTests.test_ac04_timeout_without_logs_keeps_cli_error_code) ... ok
+test_ac04_unknown_or_bad_unit_is_unverified_not_pass (test_verifier.Gate0AcceptanceTests.test_ac04_unknown_or_bad_unit_is_unverified_not_pass) ... ok
+test_ac05_target_met_but_constraint_fails (test_verifier.Gate0AcceptanceTests.test_ac05_target_met_but_constraint_fails) ... ok
+test_ac06_repeated_and_reordered_inputs_give_identical_result (test_verifier.Gate0AcceptanceTests.test_ac06_repeated_and_reordered_inputs_give_identical_result) ... ok
+test_snapshot_normalization_removes_volatile_page_fields (test_verifier.Gate0AcceptanceTests.test_snapshot_normalization_removes_volatile_page_fields) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 1.357s
+
+OK

@@ -1,0 +1,73 @@
+{
+  "checks": {
+    "mcp_protocol": "2024-11-05",
+    "mcp_readOnlyHint": true,
+    "mcp_tool": "gbyz_verify",
+    "run_demo_exit": 0,
+    "run_mcp_smoke_exit": 0,
+    "unittest": "Ran 30 tests ... OK"
+  },
+  "date": "2026-12-25",
+  "files": {
+    "demo/build_demo_video.py": {
+      "bytes": 14682,
+      "sha256": "41b573266941ca9bdb1d7af2fe82905124c70e40c7d7e9ecbdb855c1da2a7005"
+    },
+    "demo/gbyz-w3-demo-cover.png": {
+      "bytes": 82705,
+      "sha256": "1a0d80131d76294ceafb2d1769282e4d5e5b4bd1e64885fae6df7fc295906c02"
+    },
+    "demo/gbyz-w3-demo.mp4": {
+      "bytes": 543040,
+      "sha256": "ee29b7895f158b79db9e44cc42a832c4eca727e808aa5faeb38e622d6472a50c"
+    },
+    "docs/w3-delivery-2026-12-25.md": {
+      "bytes": 5321,
+      "sha256": "e584acd5ffcb0ab9c4dd0053d2d95dbebb9b095db0295cbcdaee399e5f72d3cf"
+    },
+    "examples/run_demo.py": {
+      "bytes": 3555,
+      "sha256": "e4779521dd052280ea9df9d1f379cb4e710b091f05efbe1f32cb40eb376ec4d3"
+    },
+    "examples/run_mcp_smoke.py": {
+      "bytes": 2945,
+      "sha256": "d8a7e2982e90a82acd130d5714b1898e4493e4aef889fa793266f6e29aead5e6"
+    },
+    "gate0/evidence/w3-demo-stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "gate0/evidence/w3-demo-transcript.txt": {
+      "bytes": 5239,
+      "sha256": "45a8b47f657212cbd53310c1d148d3e695e35a1c66b6ea176deb5d3061488fc7"
+    },
+    "gate0/evidence/w3-mcp-smoke.txt": {
+      "bytes": 383,
+      "sha256": "752da70c442769251ddbd8b4e9bd6eefd17f9bc996ea57992c2a72508bfb3011"
+    },
+    "gate0/evidence/w3-unittest.txt": {
+      "bytes": 4218,
+      "sha256": "413453087183079dc3d0c0cb435fe27af5f5def24c086ae1e54e21d18cb6ea5a"
+    },
+    "src/gbyz/mcp_server.py": {
+      "bytes": 8056,
+      "sha256": "e941d0fc1c24db53c7c14b12c293257005e1adf794422fd2bc409fbedf1df88a"
+    },
+    "tests/test_mcp.py": {
+      "bytes": 5964,
+      "sha256": "1e17a6f0e87d946cee5c821fa91024be77226cc139de5d197c6af1ec0402401a"
+    }
+  },
+  "schema": "gbyz.w3-manifest.v0",
+  "version": "0.1.0a2",
+  "video": {
+    "codec": "h264",
+    "duration_s": 30.2,
+    "fps": 15,
+    "height": 720,
+    "kind": "deterministic replay of real command transcripts; not live screen recording",
+    "path": "demo/gbyz-w3-demo.mp4",
+    "pix_fmt": "yuv420p",
+    "width": 1280
+  }
+}
