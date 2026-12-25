@@ -1,0 +1,72 @@
+{
+  "schema": "gbyz.w9.acceptance-matrix-manifest.v0",
+  "date": "2026-12-25",
+  "version": "0.1.0a4",
+  "baseline_commit": "bbaa6e7",
+  "scope": "Executable acceptance matrix: single read-only command replays 14 existing CLI verification cases across PASS/FAIL/UNVERIFIED/ERROR; no src/core changes.",
+  "matrix": {
+    "schema": "gbyz.acceptance-matrix.result.v1",
+    "total": 14,
+    "passed": 14,
+    "failed": 0,
+    "by_outcome": {
+      "PASS": 3,
+      "FAIL": 3,
+      "UNVERIFIED": 2,
+      "ERROR": 6
+    }
+  },
+  "unit_tests": {
+    "exit": 0,
+    "count": 46,
+    "ok": true,
+    "time_seconds": 3.51
+  },
+  "files": [
+    {
+      "path": "examples/acceptance-matrix.v1.json",
+      "bytes": 7643,
+      "sha256": "5b4e93addbe5b758a494679bbd38386a5572146d211c7d870f36afa927a46389"
+    },
+    {
+      "path": "examples/run_acceptance_matrix.py",
+      "bytes": 7449,
+      "sha256": "2fee074657eb4cffe767b6741f2a8f0c04cfb4eb61d0f27c9bdcd3755b98e7e9"
+    },
+    {
+      "path": "tests/test_acceptance_matrix.py",
+      "bytes": 4195,
+      "sha256": "47a73a1de0065d1a7f4f17aaed5eb4e9de9e63934c0447465f5de8ae45a12e45"
+    },
+    {
+      "path": "docs/w9-acceptance-matrix-2026-12-25.md",
+      "bytes": 5833,
+      "sha256": "a43a55016117a5bfed8b3cfe385cb1677d23a373251680cd0d89c290c95c4946"
+    },
+    {
+      "path": "docs/acceptance.md",
+      "bytes": 25805,
+      "sha256": "35ac93cd8859eb837d0ff17780dd609ffe1d2d5d2d508d3a69df26f2dae18594"
+    },
+    {
+      "path": "README.md",
+      "bytes": 23296,
+      "sha256": "f20424531a7a2b29c9daa45584de85fd787841c49e21e85f572f808a1157a72e"
+    },
+    {
+      "path": "gate0/evidence/w9-acceptance-matrix.txt",
+      "bytes": 2414,
+      "sha256": "c2aac8afef8158c337d5d8b9a70e8a21f28acc2d597e25cda774170952aede88"
+    },
+    {
+      "path": "gate0/evidence/w9-acceptance-matrix.json",
+      "bytes": 6306,
+      "sha256": "ac0742d414e72ca5e7a308935fb68934401f360e50e568ee0c00cfee16c29f96"
+    },
+    {
+      "path": "gate0/evidence/w9-unittest.txt",
+      "bytes": 14366,
+      "sha256": "597133289074e173cce719801c9dd46737cfa91c3b8c4d4e9881f4444f4ce06e"
+    }
+  ]
+}
