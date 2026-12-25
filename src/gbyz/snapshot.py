@@ -60,7 +60,16 @@ def _cli_failure_message(payload: Any) -> str:
     if not isinstance(logs, str):
         logs = str(logs)
     logs = " ".join(logs.split())
-    return logs[:500] if logs else "无错误日志"
+    if logs:
+        return logs[:500]
+    error = payload.get("error") if isinstance(payload, dict) else None
+    if isinstance(error, dict):
+        code = str(error.get("code") or "").strip()
+        message = str(error.get("message") or "").strip()
+        detail = ": ".join(part for part in (code, message) if part)
+        if detail:
+            return detail[:500]
+    return "无错误日志"
 
 
 def normalize_netlist_response(payload: Any) -> dict[str, Any]:
@@ -209,4 +218,3 @@ def load_snapshot(path: str | Path) -> dict[str, Any]:
     if isinstance(payload, dict) and payload.get("schema") == SNAPSHOT_SCHEMA:
         return _validate_normalized(payload)
     return normalize_netlist_response(payload)
-

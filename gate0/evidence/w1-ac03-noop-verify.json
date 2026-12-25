@@ -1,0 +1,83 @@
+{
+  "constraints": [
+    {
+      "expr": "vin * R2 / (R1 + R2)",
+      "id": "vout_nominal",
+      "message": "vout_nominal = 6 V 不在 [3.6, 4.4] V 内（12 * 10000 / (10000 + 10000) = 6 V）",
+      "range": [
+        3.6,
+        4.4
+      ],
+      "status": "FAIL",
+      "substitution": "12 * 10000 / (10000 + 10000) = 6 V",
+      "unit": "V",
+      "value": 6.0,
+      "variables": {
+        "R1": 10000.0,
+        "R2": 10000.0,
+        "vin": 12.0
+      }
+    }
+  ],
+  "contract_id": "gate0-ac01-r1-10k-to-20k",
+  "diff": {
+    "allowed_target_paths": [
+      "components.R1.props.Name"
+    ],
+    "changed": [],
+    "net_membership_changes": [],
+    "unexpected": []
+  },
+  "evidence": {
+    "after": {
+      "documentType": 1,
+      "parentProjectUuid": "a4a1b6d70ba7c8e2c37335081152401c9ba5b73749595e20f3041e0428ccd1f1",
+      "tabId": "fc92117542867b7a@a4a1b6d70ba7c8e2c37335081152401c9ba5b73749595e20f3041e0428ccd1f1",
+      "uuid": "fc92117542867b7a"
+    },
+    "before": {
+      "documentType": 1,
+      "parentProjectUuid": "a4a1b6d70ba7c8e2c37335081152401c9ba5b73749595e20f3041e0428ccd1f1",
+      "tabId": "fc92117542867b7a@a4a1b6d70ba7c8e2c37335081152401c9ba5b73749595e20f3041e0428ccd1f1",
+      "uuid": "fc92117542867b7a"
+    }
+  },
+  "exit_code": 1,
+  "missing_evidence": [],
+  "schema": "gbyz.result.v0",
+  "summary": {
+    "constraints": 1,
+    "constraints_failed": 1,
+    "missing_evidence": 0,
+    "targets": 1,
+    "targets_failed": 1,
+    "unexpected_changes": 0,
+    "violations": 2
+  },
+  "targets": [
+    {
+      "after": "10k",
+      "before": "10k",
+      "field": "value",
+      "from": "10k",
+      "path": "components.R1.props.Name",
+      "reason": "改后值未达到契约 to",
+      "ref": "R1",
+      "status": "FAIL",
+      "to": "20k"
+    }
+  ],
+  "verdict": "FAIL",
+  "violations": [
+    {
+      "code": "target_not_met",
+      "message": "R1.value 改后值 \"10k\" 未达到契约 to \"20k\"",
+      "path": "components.R1.props.Name"
+    },
+    {
+      "code": "constraint_failed",
+      "message": "vout_nominal = 6 V 不在 [3.6, 4.4] V 内（12 * 10000 / (10000 + 10000) = 6 V）",
+      "path": "constraint.vout_nominal"
+    }
+  ]
+}

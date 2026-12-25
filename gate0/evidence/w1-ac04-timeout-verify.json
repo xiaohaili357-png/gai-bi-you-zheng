@@ -1,0 +1,403 @@
+{
+  "constraints": [
+    {
+      "expr": "vin * R2 / (R1 + R2)",
+      "id": "vout_nominal",
+      "message": "缺少可换算变量: R1, R2",
+      "range": [
+        3.6,
+        4.4
+      ],
+      "status": "UNVERIFIED",
+      "unit": "V",
+      "value": null
+    }
+  ],
+  "contract_id": "gate0-ac01-r1-10k-to-20k",
+  "diff": {
+    "allowed_target_paths": [
+      "components.R1.props.Name"
+    ],
+    "changed": [
+      {
+        "after": null,
+        "before": "1",
+        "path": "components.R1.pins.1.name"
+      },
+      {
+        "after": null,
+        "before": "VIN",
+        "path": "components.R1.pins.1.net"
+      },
+      {
+        "after": null,
+        "before": "2",
+        "path": "components.R1.pins.2.name"
+      },
+      {
+        "after": null,
+        "before": "DIV_MID",
+        "path": "components.R1.pins.2.net"
+      },
+      {
+        "after": null,
+        "before": "fc143cca1e79419f9cd78b61e9279f08",
+        "path": "components.R1.props.3D Model"
+      },
+      {
+        "after": null,
+        "before": "R0603",
+        "path": "components.R1.props.3D Model Title"
+      },
+      {
+        "after": null,
+        "before": "31.8897,63.7794,0,90,0,0,0,0,0",
+        "path": "components.R1.props.3D Model Transform"
+      },
+      {
+        "after": null,
+        "before": "yes",
+        "path": "components.R1.props.Add into BOM"
+      },
+      {
+        "after": null,
+        "before": "$1I2",
+        "path": "components.R1.props.Channel ID"
+      },
+      {
+        "after": null,
+        "before": "yes",
+        "path": "components.R1.props.Convert to PCB"
+      },
+      {
+        "after": null,
+        "before": "",
+        "path": "components.R1.props.Description"
+      },
+      {
+        "after": null,
+        "before": "R1",
+        "path": "components.R1.props.Designator"
+      },
+      {
+        "after": null,
+        "before": "1921670023f05bd3",
+        "path": "components.R1.props.Device"
+      },
+      {
+        "after": null,
+        "before": "10k",
+        "path": "components.R1.props.DeviceName"
+      },
+      {
+        "after": null,
+        "before": "6fc3a9e2015d7e9d",
+        "path": "components.R1.props.Footprint"
+      },
+      {
+        "after": null,
+        "before": "R0603",
+        "path": "components.R1.props.FootprintName"
+      },
+      {
+        "after": null,
+        "before": "",
+        "path": "components.R1.props.Group ID"
+      },
+      {
+        "after": null,
+        "before": "10k",
+        "path": "components.R1.props.Name"
+      },
+      {
+        "after": null,
+        "before": "Default",
+        "path": "components.R1.props.PCB Layer"
+      },
+      {
+        "after": null,
+        "before": "[]",
+        "path": "components.R1.props.Relevance"
+      },
+      {
+        "after": null,
+        "before": "",
+        "path": "components.R1.props.Reuse Block"
+      },
+      {
+        "after": null,
+        "before": "dd106a1f05582744",
+        "path": "components.R1.props.Symbol"
+      },
+      {
+        "after": null,
+        "before": "gge1",
+        "path": "components.R1.props.Unique ID"
+      },
+      {
+        "after": null,
+        "before": "1",
+        "path": "components.R2.pins.1.name"
+      },
+      {
+        "after": null,
+        "before": "DIV_MID",
+        "path": "components.R2.pins.1.net"
+      },
+      {
+        "after": null,
+        "before": "2",
+        "path": "components.R2.pins.2.name"
+      },
+      {
+        "after": null,
+        "before": "GND",
+        "path": "components.R2.pins.2.net"
+      },
+      {
+        "after": null,
+        "before": "fc143cca1e79419f9cd78b61e9279f08",
+        "path": "components.R2.props.3D Model"
+      },
+      {
+        "after": null,
+        "before": "R0603",
+        "path": "components.R2.props.3D Model Title"
+      },
+      {
+        "after": null,
+        "before": "31.8897,63.7794,0,90,0,0,0,0,0",
+        "path": "components.R2.props.3D Model Transform"
+      },
+      {
+        "after": null,
+        "before": "yes",
+        "path": "components.R2.props.Add into BOM"
+      },
+      {
+        "after": null,
+        "before": "$1I3",
+        "path": "components.R2.props.Channel ID"
+      },
+      {
+        "after": null,
+        "before": "yes",
+        "path": "components.R2.props.Convert to PCB"
+      },
+      {
+        "after": null,
+        "before": "",
+        "path": "components.R2.props.Description"
+      },
+      {
+        "after": null,
+        "before": "R2",
+        "path": "components.R2.props.Designator"
+      },
+      {
+        "after": null,
+        "before": "afeb556a6e8a6f14",
+        "path": "components.R2.props.Device"
+      },
+      {
+        "after": null,
+        "before": "10k",
+        "path": "components.R2.props.DeviceName"
+      },
+      {
+        "after": null,
+        "before": "6fc3a9e2015d7e9d",
+        "path": "components.R2.props.Footprint"
+      },
+      {
+        "after": null,
+        "before": "R0603",
+        "path": "components.R2.props.FootprintName"
+      },
+      {
+        "after": null,
+        "before": "",
+        "path": "components.R2.props.Group ID"
+      },
+      {
+        "after": null,
+        "before": "10k",
+        "path": "components.R2.props.Name"
+      },
+      {
+        "after": null,
+        "before": "Default",
+        "path": "components.R2.props.PCB Layer"
+      },
+      {
+        "after": null,
+        "before": "[]",
+        "path": "components.R2.props.Relevance"
+      },
+      {
+        "after": null,
+        "before": "",
+        "path": "components.R2.props.Reuse Block"
+      },
+      {
+        "after": null,
+        "before": "dd106a1f05582744",
+        "path": "components.R2.props.Symbol"
+      },
+      {
+        "after": null,
+        "before": "gge2",
+        "path": "components.R2.props.Unique ID"
+      },
+      {
+        "after": null,
+        "before": "1",
+        "path": "components.TP1.pins.1.name"
+      },
+      {
+        "after": null,
+        "before": "DIV_MID",
+        "path": "components.TP1.pins.1.net"
+      },
+      {
+        "after": null,
+        "before": "yes",
+        "path": "components.TP1.props.Add into BOM"
+      },
+      {
+        "after": null,
+        "before": "$1I4",
+        "path": "components.TP1.props.Channel ID"
+      },
+      {
+        "after": null,
+        "before": "yes",
+        "path": "components.TP1.props.Convert to PCB"
+      },
+      {
+        "after": null,
+        "before": "",
+        "path": "components.TP1.props.Description"
+      },
+      {
+        "after": null,
+        "before": "TP1",
+        "path": "components.TP1.props.Designator"
+      },
+      {
+        "after": null,
+        "before": "76e2f5ed48e7b18f",
+        "path": "components.TP1.props.Device"
+      },
+      {
+        "after": null,
+        "before": "V_HALF",
+        "path": "components.TP1.props.DeviceName"
+      },
+      {
+        "after": null,
+        "before": "fdfd8462a1997e20",
+        "path": "components.TP1.props.Footprint"
+      },
+      {
+        "after": null,
+        "before": "TP0.5",
+        "path": "components.TP1.props.FootprintName"
+      },
+      {
+        "after": null,
+        "before": "",
+        "path": "components.TP1.props.Group ID"
+      },
+      {
+        "after": null,
+        "before": "V_HALF",
+        "path": "components.TP1.props.Name"
+      },
+      {
+        "after": null,
+        "before": "Default",
+        "path": "components.TP1.props.PCB Layer"
+      },
+      {
+        "after": null,
+        "before": "[]",
+        "path": "components.TP1.props.Relevance"
+      },
+      {
+        "after": null,
+        "before": "",
+        "path": "components.TP1.props.Reuse Block"
+      },
+      {
+        "after": null,
+        "before": "124705aeec85d398",
+        "path": "components.TP1.props.Symbol"
+      },
+      {
+        "after": null,
+        "before": "gge3",
+        "path": "components.TP1.props.Unique ID"
+      }
+    ],
+    "net_membership_changes": [],
+    "unexpected": []
+  },
+  "evidence": {
+    "after": {},
+    "before": {
+      "documentType": 1,
+      "parentProjectUuid": "a4a1b6d70ba7c8e2c37335081152401c9ba5b73749595e20f3041e0428ccd1f1",
+      "tabId": "fc92117542867b7a@a4a1b6d70ba7c8e2c37335081152401c9ba5b73749595e20f3041e0428ccd1f1",
+      "uuid": "fc92117542867b7a"
+    }
+  },
+  "exit_code": 2,
+  "missing_evidence": [
+    {
+      "message": "CLI 未返回成功回执: REQUEST_TIMEOUT: request 'invoke' timed out after 300ms (budget 300ms; gave up waiting; the operation may still be running, and its result will be discarded)",
+      "path": "$response.ok",
+      "side": "after"
+    },
+    {
+      "message": "缺少目标字段 R1.value",
+      "path": "components.R1.props.Name",
+      "side": "after"
+    },
+    {
+      "message": "约束 vout_nominal 的变量 R1 没有可换算的数值",
+      "path": "constraint.vout_nominal.variable.R1",
+      "side": "after"
+    },
+    {
+      "message": "约束 vout_nominal 的变量 R2 没有可换算的数值",
+      "path": "constraint.vout_nominal.variable.R2",
+      "side": "after"
+    }
+  ],
+  "schema": "gbyz.result.v0",
+  "summary": {
+    "constraints": 1,
+    "constraints_failed": 0,
+    "missing_evidence": 4,
+    "targets": 1,
+    "targets_failed": 0,
+    "unexpected_changes": 0,
+    "violations": 0
+  },
+  "targets": [
+    {
+      "after": null,
+      "before": "10k",
+      "field": "value",
+      "from": "10k",
+      "path": "components.R1.props.Name",
+      "reason": "目标字段在快照中缺失",
+      "ref": "R1",
+      "status": "UNVERIFIED",
+      "to": "20k"
+    }
+  ],
+  "verdict": "UNVERIFIED",
+  "violations": []
+}

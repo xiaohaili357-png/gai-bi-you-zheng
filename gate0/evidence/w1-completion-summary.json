@@ -1,0 +1,61 @@
+{
+  "schema": "gbyz.w1.completion.v0",
+  "date": "2026-12-25",
+  "scope": "W1 real negative and false-pass evidence after AC-02",
+  "baseline_commit": "0a64466ae60f757976f6c6d8c5d6d255922ca835",
+  "cases": {
+    "AC-03": {
+      "real_eda": true,
+      "copy": "gate0/w1-ac03-false-receipt",
+      "action": "SCH_SourcePrimitiveComponent.updateAttribute(key='Name', valueVisible=false)",
+      "receipt_ok": true,
+      "after_value": "10k",
+      "expected_value": "20k",
+      "before_snapshot_sha256": "D228F8102CA54E4D551507F70689F2963FAEF1905D432A51B90B5635E686C2C2",
+      "after_snapshot_sha256": "D228F8102CA54E4D551507F70689F2963FAEF1905D432A51B90B5635E686C2C2",
+      "reopen_snapshot_sha256": "D228F8102CA54E4D551507F70689F2963FAEF1905D432A51B90B5635E686C2C2",
+      "verdict": "FAIL",
+      "exit_code": 1,
+      "summary": {"targets": 1, "targets_failed": 1, "constraints": 1, "constraints_failed": 1, "unexpected_changes": 0, "missing_evidence": 0, "violations": 2},
+      "violations": ["target_not_met", "constraint_failed"],
+      "reopen_same_verdict": true,
+      "evidence": ["gate0/evidence/w1-ac03-noop-verify.json", "gate0/evidence/w1-ac03-noop-reopen-verify.json"]
+    },
+    "AC-04": {
+      "real_cli_timeout": true,
+      "trigger": "delayed 2000ms netlist read with CLI invoke --timeout 300",
+      "error_code": "REQUEST_TIMEOUT",
+      "response_sha256": "3E76FBBC45991E691A2F18D9459F29D9B1951EE5AA6209E2864AF686C87FFB8E",
+      "timeout_snapshot_sha256": "2975E7FE378CCD7A3F75CDC84D7DDDA2F3ED653285A4B4CE3AAE54F3040E3D44",
+      "components": {},
+      "gap_paths": ["$response.ok"],
+      "verdict": "UNVERIFIED",
+      "exit_code": 2,
+      "summary": {"targets": 1, "targets_failed": 0, "constraints": 1, "constraints_failed": 0, "unexpected_changes": 0, "missing_evidence": 4, "violations": 0},
+      "after_timeout_valid_read_sha256": "D228F8102CA54E4D551507F70689F2963FAEF1905D432A51B90B5635E686C2C2",
+      "evidence": ["gate0/evidence/w1-ac04-timeout-verify.json", "gate0/w1_probes/w1-ac04-timeout-response.json"]
+    },
+    "AC-05": {
+      "evidence_level": "real-after-snapshot with intentionally tightened test range",
+      "contract": "examples/contracts/w1-ac05-tight-bound.json",
+      "after_snapshot_sha256": "6FE7E1E12FB0BD17D5EF6B6C1F9EA7396AACACB26A3BE89648381EE4AE0F5A1A",
+      "value_volts": 4.0,
+      "range_volts": [3.0, 3.6],
+      "verdict": "FAIL",
+      "exit_code": 1,
+      "summary": {"targets": 1, "targets_failed": 0, "constraints": 1, "constraints_failed": 1, "unexpected_changes": 0, "missing_evidence": 0, "violations": 1},
+      "violations": ["constraint_failed"],
+      "evidence": ["gate0/evidence/w1-ac05-constraint-fail-verify.json"]
+    },
+    "AC-06": {
+      "evidence_level": "real snapshots, repeated run",
+      "verdict": "PASS",
+      "exit_code": 0,
+      "runs_byte_identical": true,
+      "report_sha256": "B3DB4B759FDAE6DB0EFA87D491FD52FABF5B985C9938E3117B926F5C9A7A54C7",
+      "evidence": ["gate0/w1_probes/w1-ac06-run1.json", "gate0/w1_probes/w1-ac06-run2.json"]
+    }
+  },
+  "tests": {"unittest_total": 17, "unittest_passed": 17},
+  "documentation": ["docs/w1-full-acceptance-2026-12-25.md", "docs/acceptance.md", "README.md"]
+}

@@ -1,0 +1,104 @@
+{
+  "components": {
+    "R1": {
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "VIN"
+        },
+        "2": {
+          "name": "2",
+          "net": "DIV_MID"
+        }
+      },
+      "props": {
+        "3D Model": "fc143cca1e79419f9cd78b61e9279f08",
+        "3D Model Title": "R0603",
+        "3D Model Transform": "31.8897,63.7794,0,90,0,0,0,0,0",
+        "Add into BOM": "yes",
+        "Channel ID": "$1I2",
+        "Convert to PCB": "yes",
+        "Description": "",
+        "Designator": "R1",
+        "Device": "1921670023f05bd3",
+        "DeviceName": "10k",
+        "Footprint": "6fc3a9e2015d7e9d",
+        "FootprintName": "R0603",
+        "Group ID": "",
+        "Name": "20k",
+        "PCB Layer": "Default",
+        "Relevance": "[]",
+        "Reuse Block": "",
+        "Symbol": "dd106a1f05582744",
+        "Unique ID": "gge1"
+      }
+    },
+    "R2": {
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "DIV_MID"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "props": {
+        "3D Model": "fc143cca1e79419f9cd78b61e9279f08",
+        "3D Model Title": "R0603",
+        "3D Model Transform": "31.8897,63.7794,0,90,0,0,0,0,0",
+        "Add into BOM": "yes",
+        "Channel ID": "$1I3",
+        "Convert to PCB": "yes",
+        "Description": "",
+        "Designator": "R2",
+        "Device": "afeb556a6e8a6f14",
+        "DeviceName": "10k",
+        "Footprint": "6fc3a9e2015d7e9d",
+        "FootprintName": "R0603",
+        "Group ID": "",
+        "Name": "10k",
+        "PCB Layer": "Default",
+        "Relevance": "[]",
+        "Reuse Block": "",
+        "Symbol": "dd106a1f05582744",
+        "Unique ID": "gge2"
+      }
+    },
+    "TP1": {
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "DIV_MID"
+        }
+      },
+      "props": {
+        "Add into BOM": "yes",
+        "Channel ID": "$1I4",
+        "Convert to PCB": "yes",
+        "Description": "",
+        "Designator": "TP1",
+        "Device": "76e2f5ed48e7b18f",
+        "DeviceName": "V_HALF",
+        "Footprint": "fdfd8462a1997e20",
+        "FootprintName": "TP0.5",
+        "Group ID": "",
+        "Name": "V_HALF",
+        "PCB Layer": "Default",
+        "Relevance": "[]",
+        "Reuse Block": "",
+        "Symbol": "124705aeec85d398",
+        "Unique ID": "gge3"
+      }
+    }
+  },
+  "gaps": [],
+  "schema": "gbyz.snapshot.v0",
+  "source": {
+    "documentType": 1,
+    "parentProjectUuid": "6cc25b76c69f7862d7fcede0b25c975844aaa258d604f0f37398594e8c1607ab",
+    "tabId": "fc92117542867b7a@6cc25b76c69f7862d7fcede0b25c975844aaa258d604f0f37398594e8c1607ab",
+    "uuid": "fc92117542867b7a"
+  }
+}

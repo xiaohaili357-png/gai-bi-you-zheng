@@ -1,0 +1,11 @@
+{
+  "components": {},
+  "gaps": [
+    {
+      "message": "CLI 未返回成功回执: REQUEST_TIMEOUT: request 'invoke' timed out after 300ms (budget 300ms; gave up waiting; the operation may still be running, and its result will be discarded)",
+      "path": "$response.ok"
+    }
+  ],
+  "schema": "gbyz.snapshot.v0",
+  "source": {}
+}

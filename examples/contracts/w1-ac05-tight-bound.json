@@ -1,0 +1,27 @@
+{
+  "schema": "gbyz.contract.v0",
+  "id": "w1-ac05-r1-20k-tight-vout-bound",
+  "description": "W1 AC-05 约束失败夹具：改值目标仍为 R1 10k→20k；输入仍为 12 V，但把输出验收范围人为收紧为 [3.0, 3.6] V，使真实改后值 4 V 超界。此范围仅用于测试 FAIL 路径，不是工程规格。",
+  "targets": [
+    {
+      "ref": "R1",
+      "field": "value",
+      "from": "10k",
+      "to": "20k"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "vout_tight_acceptance_window",
+      "expr": "vin * R2 / (R1 + R2)",
+      "inputs": {
+        "vin": "12 V"
+      },
+      "range": [
+        "3.0 V",
+        "3.6 V"
+      ],
+      "description": "故意收紧的验收带：12 V 仍是契约给定标称值，不用作仪器实测证据；[3.0, 3.6] V 只为验证目标达成但约束不满足时必须整体判 FAIL。"
+    }
+  ]
+}

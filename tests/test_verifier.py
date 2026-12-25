@@ -147,6 +147,23 @@ class Gate0AcceptanceTests(unittest.TestCase):
         self.assertEqual(result["violations"], [])
         self.assertEqual(result["targets"][0]["status"], "UNVERIFIED")
 
+    def test_ac04_timeout_without_logs_keeps_cli_error_code(self):
+        response = {
+            "ok": False,
+            "error": {
+                "code": "REQUEST_TIMEOUT",
+                "message": "request 'invoke' timed out after 300ms",
+            },
+        }
+        unavailable = normalize_netlist_response(response)
+        self.assertEqual(unavailable["components"], {})
+        self.assertEqual(unavailable["gaps"][0]["path"], "$response.ok")
+        self.assertIn("REQUEST_TIMEOUT", unavailable["gaps"][0]["message"])
+        result = verify_snapshots(_before(), unavailable, _contract())
+        self.assertEqual(result["verdict"], "UNVERIFIED")
+        self.assertEqual(result["exit_code"], 2)
+        self.assertEqual(result["violations"], [])
+
     def test_ac05_target_met_but_constraint_fails(self):
         contract = copy.deepcopy(_contract())
         contract["constraints"][0]["range"] = ["4.5 V", "5.5 V"]
