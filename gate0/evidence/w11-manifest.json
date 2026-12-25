@@ -1,0 +1,67 @@
+{
+  "schema": "gbyz.w11.manifest.v1",
+  "date": "2026-12-25",
+  "version": "0.1.0a5",
+  "verification_target_commit": "6d7dd3e4c071a96bbdd057daeabd4a4d2f03cb59",
+  "clean_clone": {
+    "unittest_passed": 49,
+    "unittest_seconds": 3.301,
+    "acceptance_matrix": "14/14 passed; 0 mismatch",
+    "run_demo_exit": 0,
+    "run_mcp_smoke_exit": 0,
+    "gbyz_version": "0.1.0a5",
+    "clone_status_after": "## main...origin/main"
+  },
+  "link_audit": {
+    "checked": 126,
+    "missing": 0
+  },
+  "file_count": 9,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 25049,
+      "sha256": "017aecedf32cdb40d2b3c4ab2c93e1a0b271923687a2a530cc0b2cf16684d667"
+    },
+    {
+      "path": "docs/acceptance.md",
+      "bytes": 31047,
+      "sha256": "ff2267f1ccfdacc1eb77d9a637d5a8ca13f9c5d1acee2e0cb27c505fa4e7640c"
+    },
+    {
+      "path": "SUBMISSION_CHECKLIST.md",
+      "bytes": 5918,
+      "sha256": "bedec331cba349ee379fb100efd95032ed28893b0b36f62d5e18a24e12421dfb"
+    },
+    {
+      "path": "gate0/evidence/w11-cleanclone.txt",
+      "bytes": 12135,
+      "sha256": "3aad99916db23423beda44311483412ae2baab9b5d003ab4afaf0a969b01018a"
+    },
+    {
+      "path": "gate0/evidence/w11-cleanclone.json",
+      "bytes": 15012,
+      "sha256": "2e13cdd8c52674c50a1b96816b1b70eb2e84f897031d055320e62e1804b9150a"
+    },
+    {
+      "path": "gate0/evidence/w11-local-restore.txt",
+      "bytes": 238,
+      "sha256": "ad7367d375d515549b6068de590f3367124fd7f8fdd64aba67a9c642f8d0cb3b"
+    },
+    {
+      "path": "gate0/evidence/w11-link-audit.txt",
+      "bytes": 400,
+      "sha256": "8afc21363cc45dc223612411cbe4ed1d32616c224787b1cda28a6559ee6bf9d6"
+    },
+    {
+      "path": "gate0/w11_probes/capture_w11_cleanclone.py",
+      "bytes": 6117,
+      "sha256": "a9515339706a7fd01d1cfe58ab048f9752f0917e36e81724851e8f959d8cac66"
+    },
+    {
+      "path": "gate0/w11_probes/audit_markdown_links.py",
+      "bytes": 1759,
+      "sha256": "c28722dd860aaf055954d7160fa16fa79e8228e84786aa2086dd59ae2228dce7"
+    }
+  ]
+}

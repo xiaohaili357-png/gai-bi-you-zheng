@@ -1,0 +1,6 @@
+W11 Markdown link audit | 2026-12-25 | read-only
+README.md: relative_links_checked=50 missing=0 all_markdown_links=50
+docs/acceptance.md: relative_links_checked=49 missing=0 all_markdown_links=49
+SUBMISSION_CHECKLIST.md: relative_links_checked=22 missing=0 all_markdown_links=22
+demo/README.md: relative_links_checked=5 missing=0 all_markdown_links=5
+W11 LINK AUDIT: OK | checked=126 missing=0

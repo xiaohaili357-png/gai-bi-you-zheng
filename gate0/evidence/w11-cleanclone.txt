@@ -1,0 +1,186 @@
+W11 final clean-clone check | 2026-12-25 | from public GitHub via proxy
+clone=C:\Users\31858\AppData\Local\Temp\gbyz-w11-cleanclone-6d7dd3e
+python=C:\Users\31858\AppData\Local\Programs\Python\Python311\python.exe
+captured_at=2026-12-25T14:29:23+08:00
+
+$ git rev-parse HEAD
+6d7dd3e4c071a96bbdd057daeabd4a4d2f03cb59
+[exit 0]
+
+$ git status --short --branch
+## main...origin/main
+[exit 0]
+
+$ git log -1 --format=%H%n%cI%n%s
+6d7dd3e4c071a96bbdd057daeabd4a4d2f03cb59
+2026-12-25T14:23:55+08:00
+fix: classify non-real constraint result as unverified gap
+[exit 0]
+
+$ C:\Users\31858\AppData\Local\Programs\Python\Python311\python.exe --version
+Python 3.11.2
+[exit 0]
+
+$ C:\Users\31858\AppData\Local\Programs\Python\Python311\python.exe -m pip --version
+pip 22.3.1 from C:\Users\31858\AppData\Local\Programs\Python\Python311\Lib\site-packages\pip (python 3.11)
+[exit 0]
+
+$ C:\Users\31858\AppData\Local\Programs\Python\Python311\python.exe -c import gbyz; print(gbyz.__file__); print(gbyz.__version__)
+C:\Users\31858\AppData\Local\Temp\gbyz-w6-cleanclone-e40371c\src\gbyz\__init__.py
+0.1.0a3
+[exit 0]
+
+$ C:\Users\31858\AppData\Local\Programs\Python\Python311\python.exe -m pip install -e . --no-build-isolation
+[stderr]
+[notice] A new release of pip available: 22.3.1 -> 26.3.1
+[notice] To update, run: python.exe -m pip install --upgrade pip
+Obtaining file:///C:/Users/31858/AppData/Local/Temp/gbyz-w11-cleanclone-6d7dd3e
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: gai-bi-you-zheng
+  Building editable for gai-bi-you-zheng (pyproject.toml): started
+  Building editable for gai-bi-you-zheng (pyproject.toml): finished with status 'done'
+  Created wheel for gai-bi-you-zheng: filename=gai_bi_you_zheng-0.1.0a5-0.editable-py3-none-any.whl size=15954 sha256=23c690777d7f72abe13f371dca0bb43e868c083e1a48f217bbf9a9d09898c64f
+  Stored in directory: C:\Users\31858\AppData\Local\Temp\pip-ephem-wheel-cache-x94nrw5a\wheels\da\00\40\f33961b48ec2bfc0b5da845d7a41d4973254659269268b118b
+Successfully built gai-bi-you-zheng
+Installing collected packages: gai-bi-you-zheng
+  Attempting uninstall: gai-bi-you-zheng
+    Found existing installation: gai-bi-you-zheng 0.1.0a3
+    Uninstalling gai-bi-you-zheng-0.1.0a3:
+      Successfully uninstalled gai-bi-you-zheng-0.1.0a3
+Successfully installed gai-bi-you-zheng-0.1.0a5
+[exit 0]
+
+$ C:\Users\31858\AppData\Local\Programs\Python\Python311\python.exe -c import gbyz; print(gbyz.__file__); print(gbyz.__version__)
+C:\Users\31858\AppData\Local\Temp\gbyz-w11-cleanclone-6d7dd3e\src\gbyz\__init__.py
+0.1.0a5
+[exit 0]
+
+$ C:\Users\31858\AppData\Local\Programs\Python\Python311\python.exe -m unittest discover -s tests
+[stderr]
+.................................................
+----------------------------------------------------------------------
+Ran 49 tests in 3.301s
+
+OK
+[exit 0]
+
+$ C:\Users\31858\AppData\Local\Programs\Python\Python311\python.exe examples/run_acceptance_matrix.py
+改必有证 · 验收矩阵 | 版本 0.1.0a4 | 14 例
+[OK] M01 exit=0  verdict=PASS       | AC-01 真实改值 → PASS / 0
+[OK] M02 exit=1  verdict=FAIL       | AC-02 真实误接线 → FAIL / 1（12 条违例）
+[OK] M03 exit=1  verdict=FAIL       | W4 真实多余导线（四个引脚网不变）→ FAIL / 1（2 条违例）
+[OK] M04 exit=0  verdict=PASS       | AC-01 关闭重开后快照 → PASS / 0
+[OK] M05 exit=1  verdict=FAIL       | W5 真实错单位 20 kF → FAIL / 1（1 违例、1 缺证）
+[OK] M06 exit=2  verdict=UNVERIFIED | W5 真实缺目标字段（官方移除 R1）→ UNVERIFIED / 2
+[OK] M07 exit=2  verdict=UNVERIFIED | AC-04 真实 CLI 超时旧快照 → UNVERIFIED / 2（缺证 5，含缺 wires）
+[OK] M08 exit=3  ERROR(contract)    | W8 顶层 constrains 拼写错误 → ERROR / 3，无 verdict
+[OK] M09 exit=3  ERROR(contract)    | W8 target 未知字段 ref_typo → ERROR / 3，无 verdict
+[OK] M10 exit=3  ERROR(contract)    | W8 constraint 未知字段 range_typo → ERROR / 3，无 verdict
+[OK] M11 exit=3  ERROR(contract)    | W8 缺少 constraints 键 → ERROR / 3，无 verdict
+[OK] M12 exit=3  ERROR(contract)    | W8 description 不是字符串 → ERROR / 3，无 verdict
+[OK] M13 exit=0  verdict=PASS       | W8 显式空约束 constraints: [] → PASS / 0（约束数 0）
+[OK] M14 exit=3  ERROR(contract)    | 契约文件不存在 → ERROR / 3（输入/契约错误独立路径）
+MATRIX OK: 14/14 passed; 0 mismatch
+[exit 0]
+
+$ C:\Users\31858\AppData\Local\Programs\Python\Python311\python.exe examples/run_demo.py
+改必有证 · 可重复演示（真实取证快照，只读）
+仓库根：C:\Users\31858\AppData\Local\Temp\gbyz-w11-cleanclone-6d7dd3e
+判定边界：exit 0=PASS, 1=FAIL, 2=UNVERIFIED, 3=ERROR
+
+==============================================================================
+AC-01 · 真实改值：R1 10k -> 20k，改前/改后已重开取证
+$ gbyz verify --before gate0/w4_probes/snapshots/before.snapshot.json --after gate0/w4_probes/snapshots/after.snapshot.json --contract examples/contracts/gate0-ac01.json --format text
+判定: PASS (exit 0)
+契约: gate0-ac01-r1-10k-to-20k
+诊断: 全部契约检查通过：无违例且无证据缺口。
+[PASS] target R1.value: '10k' -> '20k' (期望 '10k' -> '20k')
+    目标变化符合契约
+[PASS] constraint vout_nominal: vout_nominal = 4 V 在 [3.6, 4.4] V 内（12 * 10000 / (20000 + 10000) = 4 V）
+汇总: targets=1, targets_failed=0, constraints=1, constraints_failed=0, unexpected_changes=0, missing_evidence=0, violations=0
+下一步核对:
+  - 保留 before、after、契约文件和本次输出；本次 PASS 仅对这份契约的检查范围成立。
+[DEMO OK] expected exit 0
+
+==============================================================================
+AC-02 · 真实误接线：DIV_MID 被并入 VIN（目标/约束都 PASS，保护项仍拦下）
+$ gbyz verify --before gate0/w4_probes/snapshots/before.snapshot.json --after gate0/w4_probes/snapshots/merge2-after.snapshot.json --contract examples/contracts/gate0-ac01.json --format text
+判定: FAIL (exit 1)
+契约: gate0-ac01-r1-10k-to-20k
+诊断: 已确认 12 条违例：存在违例即判 FAIL，其他检查 PASS 不能覆盖。
+[PASS] target R1.value: '10k' -> '20k' (期望 '10k' -> '20k')
+    目标变化符合契约
+[PASS] constraint vout_nominal: vout_nominal = 4 V 在 [3.6, 4.4] V 内（12 * 10000 / (20000 + 10000) = 4 V）
+    网络 DIV_MID: 新增 []; 移除 ['R1.2', 'R2.1', 'TP1.1']
+    网络 VIN: 新增 ['R1.2', 'R2.1', 'TP1.1']; 移除 []
+违反 [unexpected_change]: 契约未允许的字段变化: components.R1.pins.2.net: "DIV_MID" -> "VIN"
+违反 [unexpected_change]: 契约未允许的字段变化: components.R2.pins.1.net: "DIV_MID" -> "VIN"
+违反 [unexpected_change]: 契约未允许的字段变化: components.TP1.pins.1.net: "DIV_MID" -> "VIN"
+违反 [unexpected_change]: 契约未允许的字段变化: wires.0aad89813ca60f98.net: "DIV_MID" -> <缺失>
+违反 [unexpected_change]: 契约未允许的字段变化: wires.0aad89813ca60f98.points: [[280, 180], [280, 220], [400, 220], [400, 270]] -> <缺失>
+违反 [unexpected_change]: 契约未允许的字段变化: wires.265fdc6d1f17b3dd.points: [[280, 360], [280, 440]] -> [[280, 360], [280, 440], [280, 500], [620, 500], [620, 270], [560, 270], [400, 270], [560, 270], [320, 270], [400, 270], [320, 360], [320, 270], [400, 220], [400, 270], [280, 220], [400, 220], [280, 180], [280, 220]]
+违反 [unexpected_change]: 契约未允许的字段变化: wires.281d9fdc961eddfc.net: "DIV_MID" -> <缺失>
+违反 [unexpected_change]: 契约未允许的字段变化: wires.281d9fdc961eddfc.points: [[400, 270], [560, 270]] -> <缺失>
+违反 [unexpected_change]: 契约未允许的字段变化: wires.4da33ca0d1befc48.net: "DIV_MID" -> <缺失>
+违反 [unexpected_change]: 契约未允许的字段变化: wires.4da33ca0d1befc48.points: [[320, 360], [320, 270], [400, 270]] -> <缺失>
+违反 [net_membership_changed]: 网络 DIV_MID 成员变化: 新增 无; 移除 ['R1.2', 'R2.1', 'TP1.1']
+违反 [net_membership_changed]: 网络 VIN 成员变化: 新增 ['R1.2', 'R2.1', 'TP1.1']; 移除 无
+汇总: targets=1, targets_failed=0, constraints=1, constraints_failed=0, unexpected_changes=10, missing_evidence=0, violations=12
+下一步核对:
+  - 按 diff.unexpected 的 path 逐条核对未允许的变化并回退；目标 PASS 不代表保护项通过。
+  - 按 net_membership_changes 核对受影响网络的 added/removed 成员，定位误接或断接。
+[DEMO OK] expected exit 1
+
+==============================================================================
+AC-04 · 真实 CLI 超时：REQUEST_TIMEOUT，没有足够证据就不能判通过
+$ gbyz verify --before gate0/w4_probes/snapshots/before.snapshot.json --after gate0/w1_probes/w1-ac04-timeout.snapshot.json --contract examples/contracts/gate0-ac01.json --format text
+判定: UNVERIFIED (exit 2)
+契约: gate0-ac01-r1-10k-to-20k
+诊断: 没有确认的违例，但缺少 5 项证据：只能判 UNVERIFIED，不能判 PASS。
+[UNVERIFIED] target R1.value: '10k' -> None (期望 '10k' -> '20k')
+    目标字段在快照中缺失
+[UNVERIFIED] constraint vout_nominal: 缺少可换算变量: R1, R2
+缺证据 [after $wires]: 快照缺少导线证据（wires），无法确认是否存在未授权走线
+缺证据 [after $response.ok]: CLI 未返回成功回执: REQUEST_TIMEOUT: request 'invoke' timed out after 300ms (budget 300ms; gave up waiting; the operation may still be running, and its result will be discarded)
+缺证据 [after components.R1.props.Name]: 缺少目标字段 R1.value
+缺证据 [after constraint.vout_nominal.variable.R1]: 约束 vout_nominal 的变量 R1 没有可换算的数值
+缺证据 [after constraint.vout_nominal.variable.R2]: 约束 vout_nominal 的变量 R2 没有可换算的数值
+汇总: targets=1, targets_failed=0, constraints=1, constraints_failed=0, unexpected_changes=0, missing_evidence=5, violations=0
+下一步核对:
+  - 按 missing_evidence 的 path 补齐字段或输入后重跑；缺证不得判 PASS。
+[DEMO OK] expected exit 2
+
+==============================================================================
+ERROR · 输入/契约错误独立报告为退出码 3，不混同为设计 FAIL
+$ gbyz verify --before gate0/w4_probes/snapshots/before.snapshot.json --after gate0/w4_probes/snapshots/merge2-after.snapshot.json --contract examples/contracts/does-not-exist.json --format json
+{"error": {"kind": "contract", "message": "无法读取契约 examples\\contracts\\does-not-exist.json: [Errno 2] No such file or directory: 'examples\\\\contracts\\\\does-not-exist.json'"}, "exit_code": 3, "ok": false, "schema": "gbyz.error.v0"}
+[DEMO OK] expected exit 3
+
+==============================================================================
+DEMO OK: 3 个真实工程判定 + 1 个契约错误路径均符合预期。
+下一步：gbyz verify --help；正式输出可用 --format md 或 json 并保存。
+[exit 0]
+
+$ C:\Users\31858\AppData\Local\Programs\Python\Python311\python.exe examples/run_mcp_smoke.py
+[MCP] server: {'name': 'gbyz-verify', 'version': '0.1.0a5'}
+[MCP] protocol: 2024-11-05
+[MCP] tool: gbyz_verify readOnlyHint= True
+[MCP] isError: False
+[MCP] verdict: FAIL exit_code: 1
+[MCP] violations: 12 missing: 0
+[MCP] primary: components.R1.pins.2.net | code: unexpected_change
+[MCP OK] FAIL is a valid tool result (isError=false); read-only handshake and call succeeded.
+[exit 0]
+
+$ C:\Users\31858\AppData\Local\Programs\Python\Python311\Scripts\gbyz.exe --version
+0.1.0a5
+[exit 0]
+
+$ git status --short --branch
+## main...origin/main
+[exit 0]
+
+W11 CHECK OK: clone 6d7dd3e4c071a96bbdd057daeabd4a4d2f03cb59 | version 0.1.0a5 | unittest 49 OK | MATRIX 14/14 | DEMO OK | MCP OK

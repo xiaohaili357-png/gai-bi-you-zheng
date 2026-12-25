@@ -1,6 +1,6 @@
-# v0.1 验收表（2026-12-25，W10 契约算术边界）
+# v0.1 验收表（2026-12-25，W11 提交前最终复验）
 
-> **当前版本 0.1.0a5（W10 契约算术边界、W9 可执行验收矩阵、W8 契约护栏；判定规则不变）**：W4 补上 W1 暴露的导线盲区；W5 用真实官方 API 响应补齐错单位与目标字段缺失两类异常输入；W6 只补许可、演示说明与最终干净克隆复验；W7 只刷新最终演示回放（录制版本为 a3）；W8 收紧契约作者输入校验：未知字段、缺少 `constraints`、非文本 `description` 一律结构化 ERROR/3，不再静默忽略，版本升到 a4；W9 把既有真实快照、W8 契约负例与输入错误收拢为 14 条一键复跑的验收矩阵；W10 修正约束算术求值边界：语法合法但代入后得非实数（`(-1) ** 0.5`）时旧 a4 冒泡为 `error.kind=internal`，现在判 **UNVERIFIED / 2**，`missing_evidence=1, violations=0`，非负底数 `4 ** 0.5 = 2 V` 的合法控制例仍 PASS / 0，版本升到 a5。W0–W3 的记录与原始快照按当时版本保留；旧快照没有 `wires`，当前 a5 下会缺证判 UNVERIFIED，不作为当前 PASS 证据。W5–W10 验收见文末。
+> **当前版本 0.1.0a5（W10 契约算术边界、W9 可执行验收矩阵、W8 契约护栏；判定规则不变）**：W4 补上 W1 暴露的导线盲区；W5 用真实官方 API 响应补齐错单位与目标字段缺失两类异常输入；W6 只补许可、演示说明与最终干净克隆复验；W7 只刷新最终演示回放（录制版本为 a3）；W8 收紧契约作者输入校验：未知字段、缺少 `constraints`、非文本 `description` 一律结构化 ERROR/3，不再静默忽略，版本升到 a4；W9 把既有真实快照、W8 契约负例与输入错误收拢为 14 条一键复跑的验收矩阵；W10 修正约束算术求值边界：语法合法但代入后得非实数（`(-1) ** 0.5`）时旧 a4 冒泡为 `error.kind=internal`，现在判 **UNVERIFIED / 2**，`missing_evidence=1, violations=0`，非负底数 `4 ** 0.5 = 2 V` 的合法控制例仍 PASS / 0，版本升到 a5。W0–W3 的记录与原始快照按当时版本保留；旧快照没有 `wires`，当前 a5 下会缺证判 UNVERIFIED，不作为当前 PASS 证据。W11 为提交前的干净克隆最终复验与提交清单，不改代码、判定或版本。W5–W11 验收见文末。
 
 > 更新：2026-12-25（W5）。**真实证据闭环：AC-01 改值 PASS、AC-02 误接线 FAIL、AC-03 假回执 FAIL、AC-04 CLI 超时 UNVERIFIED；W5 再补真实错单位 FAIL 与真实目标字段缺失 UNVERIFIED。** AC-05 用真实改后快照 + 故意收紧的测试验收带（非工程规格）；AC-06 用真实快照重复运行一致；合成单测仍保留并明确标注，不冒充真实 EDA 响应。
 >
@@ -176,3 +176,16 @@ W10 针对约束表达式的一个求值缺口：`expr: "vin ** 0.5"` 配 `input
 | W10-A4 | 全量回归 | **49 个 unittest OK**（3.376 s，[`w10-unittest.txt`](../gate0/evidence/w10-unittest.txt)）；`run_demo.py` exit 0（`DEMO OK`）；`run_mcp_smoke.py` exit 0（`isError=false`）；W9 14 条验收矩阵重跑 **14/14 passed, 0 mismatch**（[`w10-acceptance-matrix.txt`](../gate0/evidence/w10-acceptance-matrix.txt)）；`gbyz --version` 输出 `0.1.0a5`。 |
 
 W10 的边界：只处理此类“结果非实数”的约束求值缺口；不扩大算术语法，不改 `bad/unknown unit → UNVERIFIED`、W8 未知字段/缺 constraints → ERROR / 3 的护栏，不改合法 W4 PASS/FAIL 结果、快照 schema 或 MCP 协议。W9 的 `acceptance-matrix.v1.json` / `w9-manifest.json` 与 `version_tested=a4` 原样保留，W10 用新证据回归；没有新 EDA 写入或电气结论，W7 视频仍是 a3 录制而非 a5 新录。汇总与哈希见 [`w10-manifest.json`](../gate0/evidence/w10-manifest.json)。
+
+## W11 提交前最终复验（2026-12-25，v0.1.0a5，仅核对不改代码）
+
+W11 以公开 GitHub `main` 的 `6d7dd3e` 为代码验收对象，克隆到空的独立临时目录（`%TEMP%\gbyz-w11-cleanclone-6d7dd3e`），核对 HEAD 后在克隆里重新 editable 安装并运行。安装前全局环境仍指向旧 W6 临时克隆 `0.1.0a3`，不把该导入当证据；安装克隆后 import 才指向克隆内的 `src/gbyz/__init__.py` 与 `0.1.0a5`。验完克隆 `git status` 仍干净，本机全局安装已恢复到主工作区的 `0.1.0a5`。完整清单与官方要求对照见 [`SUBMISSION_CHECKLIST.md`](../SUBMISSION_CHECKLIST.md)。
+
+| 编号 | 核对项 | 实测结果 |
+|---|---|---|
+| W11-A1 | 远端 `main` 与克隆 HEAD | 均为 `6d7dd3e4c071a96bbdd057daeabd4a4d2f03cb59`；`git status --short --branch` = `## main...origin/main` |
+| W11-A2 | 干净克隆按 README editable 安装 | Python 3.11.2 / pip 22.3.1，`pip install -e . --no-build-isolation` 退出 0；import 指向克隆内 0.1.0a5 |
+| W11-A3 | 全量回归 | **49 个 unittest OK（3.301 s）**；验收矩阵 **14/14**；`run_demo.py` exit 0 `[DEMO OK]`；`run_mcp_smoke.py` exit 0 `[MCP OK]`、`isError=false`；`gbyz --version` = `0.1.0a5`；验证后克隆工作区仍干净 |
+| W11-A4 | 提交材料与链接 | README 与 demo/README 的统一话题各 1 次；Apache-2.0 LICENSE 存在；主审文档内部链接审计 missing=0；官方页面最终提交、站外视频发布/话题、报名审核与账户付款仍由本人确认，本轮未做 |
+
+证据：[`w11-cleanclone.txt`](../gate0/evidence/w11-cleanclone.txt)、[`w11-cleanclone.json`](../gate0/evidence/w11-cleanclone.json)、[`w11-local-restore.txt`](../gate0/evidence/w11-local-restore.txt)、[`w11-link-audit.txt`](../gate0/evidence/w11-link-audit.txt)、[`w11-manifest.json`](../gate0/evidence/w11-manifest.json)。复验脚本是 [`capture_w11_cleanclone.py`](../gate0/w11_probes/capture_w11_cleanclone.py)。W11 只补复验证据与清单，没有新 EDA 写入、没有新电气结论、未改 `src/`、`tests/`、契约 schema、版本号或行为；W7 视频仍是 a3 录制，未冒充 a5 新录。

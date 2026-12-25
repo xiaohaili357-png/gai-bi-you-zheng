@@ -1,0 +1,6 @@
+W11 local env restore after clean-clone test
+$ python311 -m pip install -e . --no-build-isolation -> exit 0
+import gbyz:
+C:\Users\31858\Desktop\jialichuangdasai\gai-bi-you-zheng\src\gbyz\__init__.py 0.1.0a5
+$ gbyz --version
+0.1.0a5
