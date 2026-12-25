@@ -1,0 +1,39 @@
+{
+  "schema": "gbyz.w2.evidence-manifest.v0",
+  "version": "0.1.0a1",
+  "scope": "W2 usability: additive diagnosis/provenance and markdown report over existing W1 real data; no verdict rule changed",
+  "evidence": {
+    "w2-ac01-result.json": {
+      "bytes": 3651,
+      "sha256": "70f1bc68b6cd3b479c452a3afe6058bf9bf5eff1626b79847b68b48708422b46"
+    },
+    "w2-ac01-report.md": {
+      "bytes": 1440,
+      "sha256": "dddc966da5b04dbfd5876b69edac48a4465935d203f0e6ef401e0d2e936b4511"
+    },
+    "w2-ac02-diagnosis.json": {
+      "bytes": 6150,
+      "sha256": "261fb508926e6f570f4cdac2bdcf8779235abb639ecb330d46d9530a1503e8ce"
+    },
+    "w2-ac02-report.md": {
+      "bytes": 2204,
+      "sha256": "75d123e12cd35be2641344d7da4687befa30fe9c0dff849d7079a40ba814a22a"
+    },
+    "w2-ac04-report.md": {
+      "bytes": 1991,
+      "sha256": "caabbb9ff83fd7b12280bb09ed919ef77403aa1e6e09893fb22b80ca6123a6f1"
+    }
+  },
+  "exit_codes": {
+    "AC-01 PASS": 0,
+    "AC-02 FAIL": 1,
+    "AC-04 UNVERIFIED": 2
+  },
+  "determinism": {
+    "repeated_ac01_json_equal": true,
+    "repeated_ac01_markdown_equal": true
+  },
+  "unittest_total": 22,
+  "unittest_passed": 22,
+  "note": "The 12 V and [3.6,4.4] V values are contract test inputs, not measurement or device ratings."
+}

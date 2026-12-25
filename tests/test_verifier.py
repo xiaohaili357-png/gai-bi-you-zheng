@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import os
 import subprocess
@@ -22,6 +23,7 @@ from gbyz.snapshot import (  # noqa: E402
 from gbyz.verify import verify_snapshots  # noqa: E402
 
 PROBES = ROOT / "gate0" / "probes"
+W1_PROBES = ROOT / "gate0" / "w1_probes"
 CONTRACT = ROOT / "examples" / "contracts" / "gate0-ac01.json"
 
 
@@ -333,6 +335,126 @@ class CliExitCodeTests(unittest.TestCase):
             self.assertEqual(snap["schema"], "gbyz.snapshot.v0")
             self.assertEqual(list(snap["components"]), ["R1", "R2", "TP1"])
             self.assertEqual(snap["gaps"], [])
+
+    def test_cli_json_includes_diagnosis_and_file_provenance(self):
+        run = self._run(
+            [
+                "verify",
+                "--before", str(PROBES / "netlist-v1-before.json"),
+                "--after", str(PROBES / "netlist-v1-after.json"),
+                "--contract", str(CONTRACT),
+                "--format", "json",
+            ]
+        )
+        self.assertEqual(run.returncode, 0, run.stderr)
+        data = json.loads(run.stdout)
+        self.assertEqual(data["verdict"], "PASS")  # reporting fields are additive
+        self.assertEqual(data["diagnosis"]["schema"], "gbyz.diagnosis.v0")
+        self.assertEqual(data["diagnosis"]["basis"], "all_checks_passed")
+        self.assertIsNone(data["diagnosis"]["primary"])
+        self.assertEqual(data["provenance"]["tool"], "gbyz")
+        for name in ("before", "after", "contract"):
+            info = data["provenance"]["inputs"][name]
+            path = Path(info["path"])
+            if not path.is_absolute():
+                path = ROOT / path
+            raw = path.read_bytes()
+            self.assertEqual(info["bytes"], len(raw))
+            self.assertEqual(info["sha256"], hashlib.sha256(raw).hexdigest())
+        self.assertEqual(data["provenance"]["reproduce"]["argv"][0], "gbyz")
+
+    def test_cli_markdown_is_actionable_deterministic_and_records_argv(self):
+        args = [
+            "verify",
+            "--before", str(W1_PROBES / "v1-before.snapshot.json"),
+            "--after", str(W1_PROBES / "w1-merge2-reopen.snapshot.json"),
+            "--contract", str(CONTRACT),
+            "--format", "md",
+        ]
+        with tempfile.TemporaryDirectory() as td:
+            p1 = Path(td) / "run1.md"
+            p2 = Path(td) / "run2.md"
+            r1 = self._run([*args, "--out", str(p1)])
+            r2 = self._run([*args, "--out", str(p2)])
+            self.assertEqual(r1.returncode, 1, r1.stderr)
+            self.assertEqual(r1.stdout, p1.read_text(encoding="utf-8"))
+            self.assertEqual(p1.read_bytes(), p2.read_bytes())
+            self.assertIn("**判定：FAIL**", r1.stdout)
+            self.assertIn("unexpected_change", r1.stdout)
+            self.assertIn("net_membership_changed", r1.stdout)
+            self.assertIn("## 下一步核对", r1.stdout)
+            self.assertIn("SHA-256", r1.stdout)
+            self.assertIn("gbyz verify --before", r1.stdout)
+            self.assertIn("--format md", r1.stdout)
+            # The canonical reproduction command must not contain a temporary --out path.
+            self.assertNotIn(str(p1), r1.stdout)
+
+    def test_cli_unverified_diagnosis_keeps_missing_evidence_upfront(self):
+        run = self._run(
+            [
+                "verify",
+                "--before", str(PROBES / "netlist-v1-before.json"),
+                "--after", str(W1_PROBES / "w1-ac04-timeout.snapshot.json"),
+                "--contract", str(CONTRACT),
+                "--format", "json",
+            ]
+        )
+        self.assertEqual(run.returncode, 2, run.stderr)
+        data = json.loads(run.stdout)
+        self.assertEqual(data["verdict"], "UNVERIFIED")
+        self.assertEqual(data["diagnosis"]["basis"], "missing_evidence")
+        self.assertIsNotNone(data["diagnosis"]["primary"])
+        self.assertEqual(data["diagnosis"]["violations_by_code"], {})
+        self.assertEqual(data["summary"]["violations"], 0)
+
+    def test_cli_json_errors_are_structured_and_debug_is_opt_in(self):
+        with tempfile.TemporaryDirectory() as td:
+            bad = Path(td) / "bad-contract.json"
+            bad.write_text('{"schema": "not-gbyz"}', encoding="utf-8")
+            args = [
+                "verify",
+                "--before", str(PROBES / "netlist-v1-before.json"),
+                "--after", str(PROBES / "netlist-v1-after.json"),
+                "--contract", str(bad),
+                "--format", "json",
+            ]
+            run = self._run(args)
+            self.assertEqual(run.returncode, 3)
+            self.assertEqual(run.stderr, "")
+            err = json.loads(run.stdout)
+            self.assertEqual(err["schema"], "gbyz.error.v0")
+            self.assertFalse(err["ok"])
+            self.assertEqual(err["exit_code"], 3)
+            self.assertEqual(err["error"]["kind"], "contract")
+            self.assertTrue(err["error"]["message"])
+            debug_run = self._run([*args, "--debug"])
+            self.assertEqual(debug_run.returncode, 3)
+            self.assertIn("Traceback", debug_run.stderr)
+            bad_snapshot = self._run(
+                [
+                    "verify",
+                    "--before", str(Path(td) / "does-not-exist.json"),
+                    "--after", str(PROBES / "netlist-v1-after.json"),
+                    "--contract", str(CONTRACT),
+                    "--format", "json",
+                ]
+            )
+            self.assertEqual(json.loads(bad_snapshot.stdout)["error"]["kind"], "snapshot")
+
+    def test_diagnosis_violation_counts_match_real_w1_fail(self):
+        from gbyz.verify import verify_snapshots
+
+        before = load_snapshot(W1_PROBES / "v1-before.snapshot.json")
+        after = load_snapshot(W1_PROBES / "w1-merge2-reopen.snapshot.json")
+        result = verify_snapshots(before, after, _contract())
+        self.assertEqual(result["verdict"], "FAIL")
+        self.assertEqual(result["diagnosis"]["basis"], "violation")
+        self.assertEqual(
+            result["diagnosis"]["violations_by_code"],
+            {"unexpected_change": 3, "net_membership_changed": 2},
+        )
+        self.assertEqual(result["diagnosis"]["primary"]["code"], "unexpected_change")
+        self.assertEqual(result["summary"]["violations"], 5)
 
 
 if __name__ == "__main__":

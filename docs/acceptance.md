@@ -1,4 +1,4 @@
-# v0.1 验收表（2026-12-25 W1 完成：真实改值、误接线、假回执与超时）
+# v0.1 验收表（2026-12-25 W2 补充易用性验收）
 
 > 更新：2026-12-25（W1）。**真实证据闭环：AC-01 改值 PASS、AC-02 误接线 FAIL、AC-03 假回执 FAIL、AC-04 CLI 超时 UNVERIFIED。** AC-05 用真实改后快照 + 故意收紧的测试验收带（非工程规格）；AC-06 用真实快照重复运行一致；缺字段/错单位的合成单测仍保留并明确标注，不冒充真实 EDA 响应。
 >
@@ -21,7 +21,7 @@
 | AC-05 | R1 目标值确实改对了，但按契约公式复算，分压输出超出给定范围 | `FAIL` / 退出 1 | 目标改变项存在，但约束不满足；整体仍为 FAIL，并展示代入值与计算过程 | **真实改后快照 + 测试夹具**：`examples/contracts/w1-ac05-tight-bound.json` 故意把范围收紧为 [3.0,3.6] V（非工程规格）；target PASS、constraint FAIL（4 V 超界）、unexpected=0、violations=1、退出1；报告含 substitution。 |
 | AC-06 | 将同样的输入重新排序或重复运行两次 | 判定一致 | 规范化差异与判定相同；只有时间、耗时等运行信息可变 | **真实快照重复运行通过**：同一 before/after/contract 连续 `--format json` 两次，均退出0、报告字节一致（SHA-256 `B3DB4B75…54C7`）。合成重排单测仍通过。 |
 
-活动规则至少要求 3 个可运行测试案例。当前可重复运行的自动测试共 **17 个**通过（见 `python -m unittest discover -s tests -v`）；AC-01～AC-04 另有真实 EDA/CLI 证据，AC-05/AC-06 分别使用真实快照+测试验收带与真实快照重复运行。合成单测仍是护栏，不作为真实 EDA 证据。
+活动规则至少要求 3 个可运行测试案例。当前可重复运行的自动测试共 **22 个**通过（见 `python -m unittest discover -s tests -v`）；AC-01～AC-04 另有真实 EDA/CLI 证据，AC-05/AC-06 分别使用真实快照+测试验收带与真实快照重复运行。合成单测仍是护栏，不作为真实 EDA 证据。
 
 ## v0.1 完成定义（DoD）
 
@@ -37,3 +37,15 @@
 1. 客户端 `format validate` 对 v1 的原始输出曾报 `REF_DANGLING`、`COMPANION_MISSING`、`REF_UNVERIFIABLE`；已由候选 v2 解除（1 info `REF_UNVERIFIABLE` 仍为跨文件提示），上游生成器缺陷未修，v1 保留作失败基线；见 [格式修补记录](gate0-format-remediation-2026-12-24.md)。
 2. W1 约定范围已补齐：AC-01～AC-04 真实闭环；AC-05 是真实快照上的测试约束失败；AC-06 真实快照重复运行一致（见 [W1 全量补全记录](w1-full-acceptance-2026-12-25.md)）。未单独实测“真实 EDA 返回的缺字段/错单位响应”，该部分仍只由合成单测覆盖。
 3. 干净目录重新克隆→安装→运行、演示视频、MCP/Agent Skill 封装、可选模型接入均未作为本阶段产物；当前核心验收仍是单页 JLCEDA 网表。
+
+## W2 易用性验收（2026-12-25，0.1.0a1）
+
+W2 只追加解释、渲染、来源与错误表示，不改变判定算法或退出码，也不产生新的 EDA/硬件实测结论。以下是本阶段可复现的验收点，输入仍是 W1 真实证据；详见 [W2 易用性记录](w2-usability-2026-12-25.md)。
+
+| 编号 | 能力 | 验收结果 |
+|---|---|---|
+| W2-D1 | 判定解释 | AC-01/AC-02/AC-04 的 JSON 结果均含 `diagnosis`（`gbyz.diagnosis.v0`）；FAIL 报告能定位首个违例路径并列出五条违例的分组计数；UNVERIFIED 只列四条缺证与核对建议，不暗示通过。 |
+| W2-D2 | Markdown 报告 | `--format md` 对 AC-01/AC-02/AC-04 输出可读报告；含判定、目标/约束、违例路径、缺失证据、来源哈希与复现命令；证据在 `gate0/evidence/w2-*.md`。 |
+| W2-D3 | 来源与复现 | JSON `provenance` 含 before/after/contract 的路径、字节数、SHA-256 与工具版本；`reproduce.argv` 不包含 `--out`。输入不存在时 `--format json` 返回一行 `gbyz.error.v0`，退出 3。 |
+| W2-D4 | 回归与确定性 | 22/22 unittest 通过（原 17 + 新 5）；同一 AC-01 输入重复运行的 JSON 与 Markdown 报告均字节一致；W1 AC-01～AC-04 原判与退出码不变。 |
+| W2-D5 | 边界清楚 | 文档明确：`next_checks` 只是核对建议，不参与判定、不自动修复；本阶段没有新的真实 EDA 响应、没有扩大功能范围。 |

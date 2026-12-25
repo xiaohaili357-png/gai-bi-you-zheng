@@ -1,0 +1,125 @@
+{
+  "constraints": [
+    {
+      "expr": "vin * R2 / (R1 + R2)",
+      "id": "vout_nominal",
+      "message": "vout_nominal = 4 V 在 [3.6, 4.4] V 内（12 * 10000 / (20000 + 10000) = 4 V）",
+      "range": [
+        3.6,
+        4.4
+      ],
+      "status": "PASS",
+      "substitution": "12 * 10000 / (20000 + 10000) = 4 V",
+      "unit": "V",
+      "value": 4.0,
+      "variables": {
+        "R1": 20000.0,
+        "R2": 10000.0,
+        "vin": 12.0
+      }
+    }
+  ],
+  "contract_id": "gate0-ac01-r1-10k-to-20k",
+  "diagnosis": {
+    "basis": "all_checks_passed",
+    "headline": "全部契约检查通过：无违例且无证据缺口。",
+    "missing_by_side": {},
+    "next_checks": [
+      "保留 before、after、契约文件和本次输出；本次 PASS 仅对这份契约的检查范围成立。"
+    ],
+    "primary": null,
+    "schema": "gbyz.diagnosis.v0",
+    "violations_by_code": {}
+  },
+  "diff": {
+    "allowed_target_paths": [
+      "components.R1.props.Name"
+    ],
+    "changed": [
+      {
+        "after": "20k",
+        "before": "10k",
+        "path": "components.R1.props.Name"
+      }
+    ],
+    "net_membership_changes": [],
+    "unexpected": []
+  },
+  "evidence": {
+    "after": {
+      "documentType": 1,
+      "parentProjectUuid": "055e4042127e2a8a7c430441386c94de8805c2b2e72b5bc92683c1d83ebbe572",
+      "tabId": "fc92117542867b7a@055e4042127e2a8a7c430441386c94de8805c2b2e72b5bc92683c1d83ebbe572",
+      "uuid": "fc92117542867b7a"
+    },
+    "before": {
+      "documentType": 1,
+      "parentProjectUuid": "055e4042127e2a8a7c430441386c94de8805c2b2e72b5bc92683c1d83ebbe572",
+      "tabId": "fc92117542867b7a@055e4042127e2a8a7c430441386c94de8805c2b2e72b5bc92683c1d83ebbe572",
+      "uuid": "fc92117542867b7a"
+    }
+  },
+  "exit_code": 0,
+  "missing_evidence": [],
+  "provenance": {
+    "inputs": {
+      "after": {
+        "bytes": 10732,
+        "path": "gate0\\probes\\reopen-netlist-v1-after.json",
+        "sha256": "25afbb4a9ce805ac74438470f6e1d9b65d93e1936be5fbd42dcd424a7b7d988b"
+      },
+      "before": {
+        "bytes": 10732,
+        "path": "gate0\\probes\\netlist-v1-before.json",
+        "sha256": "6b1c4428fa02c1492819e21f32d21d0dd88137302539ff8cd1c58c07c4bceff5"
+      },
+      "contract": {
+        "bytes": 799,
+        "path": "examples\\contracts\\gate0-ac01.json",
+        "sha256": "000813da8df01bd9dcbffe5a806e5b0ac2c3b09e9d42f5105d1cbec02e4c575c"
+      }
+    },
+    "reproduce": {
+      "argv": [
+        "gbyz",
+        "verify",
+        "--before",
+        "gate0\\probes\\netlist-v1-before.json",
+        "--after",
+        "gate0\\probes\\reopen-netlist-v1-after.json",
+        "--contract",
+        "examples\\contracts\\gate0-ac01.json",
+        "--format",
+        "json"
+      ],
+      "command": "gbyz verify --before gate0\\probes\\netlist-v1-before.json --after gate0\\probes\\reopen-netlist-v1-after.json --contract examples\\contracts\\gate0-ac01.json --format json"
+    },
+    "tool": "gbyz",
+    "version": "0.1.0a1"
+  },
+  "schema": "gbyz.result.v0",
+  "summary": {
+    "constraints": 1,
+    "constraints_failed": 0,
+    "missing_evidence": 0,
+    "targets": 1,
+    "targets_failed": 0,
+    "unexpected_changes": 0,
+    "violations": 0
+  },
+  "targets": [
+    {
+      "after": "20k",
+      "before": "10k",
+      "field": "value",
+      "from": "10k",
+      "path": "components.R1.props.Name",
+      "reason": "目标变化符合契约",
+      "ref": "R1",
+      "status": "PASS",
+      "to": "20k"
+    }
+  ],
+  "verdict": "PASS",
+  "violations": []
+}

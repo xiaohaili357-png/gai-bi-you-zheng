@@ -9,6 +9,7 @@ import re
 from typing import Any, Callable
 
 from .contract import validate_contract, validate_expression
+from .report import build_diagnosis
 from .snapshot import FIELD_ALIASES, SNAPSHOT_SCHEMA
 from .units import parse_quantity, parse_resistance
 
@@ -378,7 +379,7 @@ def verify_snapshots(
     else:
         verdict = "PASS"
 
-    return {
+    result = {
         "schema": RESULT_SCHEMA,
         "contract_id": contract["id"],
         "verdict": verdict,
@@ -407,3 +408,5 @@ def verify_snapshots(
             "after": after.get("source", {}),
         },
     }
+    result["diagnosis"] = build_diagnosis(result)
+    return result
