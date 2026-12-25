@@ -319,6 +319,10 @@ def verify_snapshots(
         expr = constraint["expr"]
         validate_expression(expr)
         names = _input_names(expr)
+        # Parsed numeric bounds are derived, not persisted into the contract.
+        # Keeping the validated contract raw-shaped makes validation idempotent.
+        low, unit = parse_quantity(constraint["range"][0], f"constraint.{constraint['id']}.range[0]")
+        high, _ = parse_quantity(constraint["range"][1], f"constraint.{constraint['id']}.range[1]")
 
         def add_gap(path: str, message: str) -> None:
             missing.append(
@@ -329,8 +333,8 @@ def verify_snapshots(
         result_item: dict[str, Any] = {
             "id": constraint["id"],
             "expr": expr,
-            "range": [constraint["min"], constraint["max"]],
-            "unit": constraint["unit"],
+            "range": [low, high],
+            "unit": unit,
             "value": None,
             "status": "UNVERIFIED",
         }
@@ -361,13 +365,13 @@ def verify_snapshots(
                 rf"\b{re.escape(name)}\b", f"{env[name]:.12g}", substitution
             )
         result_item["substitution"] = (
-            f"{substitution} = {value:.12g} {constraint['unit']}"
+            f"{substitution} = {value:.12g} {unit}"
         )
-        if value < constraint["min"] - 1e-12 or value > constraint["max"] + 1e-12:
+        if value < low - 1e-12 or value > high + 1e-12:
             result_item["status"] = "FAIL"
             result_item["message"] = (
-                f"{constraint['id']} = {value:.12g} {constraint['unit']} 不在 "
-                f"[{constraint['min']:.12g}, {constraint['max']:.12g}] {constraint['unit']} 内"
+                f"{constraint['id']} = {value:.12g} {unit} 不在 "
+                f"[{low:.12g}, {high:.12g}] {unit} 内"
                 f"（{result_item['substitution']}）"
             )
             violations.append(
@@ -380,8 +384,8 @@ def verify_snapshots(
         else:
             result_item["status"] = "PASS"
             result_item["message"] = (
-                f"{constraint['id']} = {value:.12g} {constraint['unit']} 在 "
-                f"[{constraint['min']:.12g}, {constraint['max']:.12g}] {constraint['unit']} 内"
+                f"{constraint['id']} = {value:.12g} {unit} 在 "
+                f"[{low:.12g}, {high:.12g}] {unit} 内"
                 f"（{result_item['substitution']}）"
             )
         constraints_result.append(result_item)

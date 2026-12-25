@@ -1,6 +1,6 @@
-# v0.1 验收表（2026-12-25，W7 最终演示刷新）
+# v0.1 验收表（2026-12-25，W8 契约护栏收紧）
 
-> **当前版本 0.1.0a3（W5 判定能力 + W6 公开交付验收 + W7 最终演示刷新）**：W4 补上 W1 暴露的导线盲区；W5 又用真实官方 API 响应补齐错单位与目标字段缺失两类异常输入，判定代码与退出码不变；W6 只补许可、演示说明与最终干净克隆复验，不再改判定；W7 只刷新最终演示回放，不改判定、快照 schema、测试逻辑或版本号。W0–W3 的记录与原始快照按当时版本保留；旧快照没有 `wires`，a3 下会缺证判 UNVERIFIED，不作为当前 PASS 证据。W5、W6、W7 验收见文末。
+> **当前版本 0.1.0a4（W8 契约护栏收紧；判定规则不变）**：W4 补上 W1 暴露的导线盲区；W5 用真实官方 API 响应补齐错单位与目标字段缺失两类异常输入，判定代码与退出码不变；W6 只补许可、演示说明与最终干净克隆复验；W7 只刷新最终演示回放（录制版本为 a3）；W8 收紧契约作者输入校验：未知字段、缺少 `constraints`、非文本 `description` 一律结构化 ERROR/3，不再静默忽略，正例/负例的 PASS/FAIL 结论不变，版本升到 a4。W0–W3 的记录与原始快照按当时版本保留；旧快照没有 `wires`，当前 a4 下会缺证判 UNVERIFIED，不作为当前 PASS 证据。W5、W6、W7、W8 验收见文末。
 
 > 更新：2026-12-25（W5）。**真实证据闭环：AC-01 改值 PASS、AC-02 误接线 FAIL、AC-03 假回执 FAIL、AC-04 CLI 超时 UNVERIFIED；W5 再补真实错单位 FAIL 与真实目标字段缺失 UNVERIFIED。** AC-05 用真实改后快照 + 故意收紧的测试验收带（非工程规格）；AC-06 用真实快照重复运行一致；合成单测仍保留并明确标注，不冒充真实 EDA 响应。
 >
@@ -23,7 +23,7 @@
 | AC-05 | R1 目标值确实改对了，但按契约公式复算，分压输出超出给定范围 | `FAIL` / 退出 1 | 目标改变项存在，但约束不满足；整体仍为 FAIL，并展示代入值与计算过程 | **真实改后快照 + 测试夹具**：`examples/contracts/w1-ac05-tight-bound.json` 故意把范围收紧为 [3.0,3.6] V（非工程规格）；target PASS、constraint FAIL（4 V 超界）、unexpected=0、violations=1、退出1；报告含 substitution。 |
 | AC-06 | 将同样的输入重新排序或重复运行两次 | 判定一致 | 规范化差异与判定相同；只有时间、耗时等运行信息可变 | **真实快照重复运行通过**：同一 before/after/contract 连续 `--format json` 两次，均退出0、报告字节一致（SHA-256 `B3DB4B75…54C7`）。合成重排单测仍通过。 |
 
-活动规则至少要求 3 个可运行测试案例。W5 后当前可重复运行的自动测试共 **39 个**通过（W5 新增 3 项真实异常回归；见 `python -m unittest discover -s tests -v`）；AC-01～AC-04 另有真实 EDA/CLI 证据，W5 另补真实错单位/缺目标字段两类异常响应，AC-05/AC-06 分别使用真实快照+测试验收带与真实快照重复运行。合成单测仍是护栏，不作为真实 EDA 证据。
+活动规则至少要求 3 个可运行测试案例。W8 后当前可重复运行的自动测试共 **43 个**通过（W8 新增 4 项契约护栏回归；W5 当时 39 个；见 `python -m unittest discover -s tests -v`）；AC-01～AC-04 另有真实 EDA/CLI 证据，W5 另补真实错单位/缺目标字段两类异常响应，AC-05/AC-06 分别使用真实快照+测试验收带与真实快照重复运行。合成单测仍是护栏，不作为真实 EDA 证据。
 
 ## v0.1 完成定义（DoD）
 
@@ -121,3 +121,22 @@ W7 只将当前演示材料从历史 `v0.1.0a2` 刷新到 `v0.1.0a3`；W3 的 30
 | W7-A5 | 文档与统一话题 | 新增 [`docs/w7-final-demo-2026-12-25.md`](w7-final-demo-2026-12-25.md)，重写 [`demo/README.md`](../demo/README.md) 为 W7 当前视频说明并保留 `#嘉立创EDA AI生态热身赛`；根 README、验收表同步 W7 状态；视频未上传到站外，未宣称最终官网提交完成。 |
 
 W7 的边界：视频是真实输出回放，不是实时录屏，也没有新 EDA 写入或新电气结论；仍只覆盖单页 JLCEDA 网表 + 官方 WIRE 组的最小垂直切片，不含 PCB/DRC、SPICE、BOM 制造、真实器件签核或多模型/多厂商实测。W4 的 12 条 AC-02 违例仍为实测，W5 的错单位与缺目标字段仍是独立真实异常证据；本阶段不更改 W0–W6 的结论。
+
+## W8 契约护栏验收（2026-12-25，v0.1.0a4，判定语义不变）
+
+W8 修复 `0.1.0a3` 的契约校验缺口：未知字段此前被静默忽略，`constraints` 缺省为 `[]`，因此顶层或约束内拼错一个字段名就可能少跑约束却仍给 PASS。先用隔离 detached worktree（`b1d6e8f`）重现旧行为：同组 W4 真实快照配 `constrains` 拼写错误契约，旧 a3 **PASS / 0、constraints=0**（[`w8-baseline-a3-typo-accepted.json`](../gate0/evidence/w8-baseline-a3-typo-accepted.json)）；当前 a4 同一 fixture 为 **ERROR / 3，无 verdict**。详见 [`W8 契约护栏记录`](w8-contract-guard-2026-12-25.md)。
+
+| 编号 | 输入 / 场景 | 当前 a4 实测结果 |
+|---|---|---|
+| W8-A1 | 合法样例契约 + 真实 W4 改后快照 | **PASS / 0**，violations=0、missing_evidence=0；[`w8-golden-ac01-pass.json`](../gate0/evidence/w8-golden-ac01-pass.json) |
+| W8-A2 | 合法样例契约 + 真实 W1/W4 误接线快照 | **FAIL / 1**，violations=12、missing=0，与原判定一致；[`w8-golden-ac02-fail.json`](../gate0/evidence/w8-golden-ac02-fail.json) |
+| W8-A3 | 顶层 `constrains`（拼写错误，原 constraints 消失） | **ERROR / 3**，`gbyz.error.v0`、error.kind=contract，错误消息点名 `constrains`，stdout 无 verdict；旧 a3 同 fixture 误给 PASS（W8-A10）。 |
+| W8-A4 | target 内未知键 `ref_typo` | **ERROR / 3**，点名 `targets[0] ... ref_typo`，无 verdict。 |
+| W8-A5 | constraint 内未知键 `range_typo` | **ERROR / 3**，点名 `constraints[0] ... range_typo`，无 verdict。 |
+| W8-A6 | 删除 `constraints` 键 | **ERROR / 3**，提示「契约缺少 constraints；没有约束也必须显式写 []」，无 verdict。 |
+| W8-A7 | `description` 非字符串（数组） | **ERROR / 3**，提示「契约 description 必须是字符串」，无 verdict。 |
+| W8-A8 | 显式 `constraints: []` 的合法最小契约 | **PASS / 0**，constraints=0 条；不把显式空约束误判成笔误。 |
+| W8-A9 | 合约规范化后再次校验 | `validate_contract(validate_contract(raw)) == validate_contract(raw)`；不再把派生 min/max/unit 写回规范化契约。 |
+| W8-A10 | 历史基线：隔离 worktree a3 + typo 契约 | 旧行为 **PASS / 0、constraints=0**，仅作反证归档。 |
+
+W8 的边界：这是对契约作者输入的 fail-closed 收紧，不改变合法样例的 verdict；不检查契约引用的位号/字段是否存在、数值是否符合器件规格或物理意义（仍由原证据/缺证与判定规则处理）。未改快照 schema、CLI verdict/退出码语义、MCP 或演示视频，无新增 EDA 写入或电气结论。W7 视频是 a3 录制，W8 未重录，不把视频说成 a4。汇总与哈希见 [`w8-manifest.json`](../gate0/evidence/w8-manifest.json)，43 个通过日志见 [`w8-unittest.txt`](../gate0/evidence/w8-unittest.txt)；文件均在 `gate0/w8_probes/` 与 `gate0/evidence/w8-*`。

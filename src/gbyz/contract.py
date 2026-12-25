@@ -16,9 +16,23 @@ CONTRACT_SCHEMA = "gbyz.contract.v0"
 _BIN_OPS = (ast.Add, ast.Sub, ast.Mult, ast.Div, ast.Pow)
 _UNARY_OPS = (ast.UAdd, ast.USub)
 
+_TOP_LEVEL_KEYS = frozenset({"schema", "id", "description", "targets", "constraints"})
+_TARGET_KEYS = frozenset({"ref", "field", "from", "to"})
+_CONSTRAINT_KEYS = frozenset({"id", "expr", "inputs", "range", "description"})
+
 
 def _is_scalar(value: Any) -> bool:
     return isinstance(value, (str, int, float, bool)) and value is not None
+
+
+def _reject_unknown_fields(obj: dict[str, Any], allowed: frozenset[str], where: str) -> None:
+    """Fail closed on guesses such as ``constrains`` instead of ignoring them."""
+
+    unknown = sorted(str(key) for key in obj if key not in allowed)
+    if unknown:
+        raise ContractError(
+            f"{where} 含未知字段: {', '.join(unknown)}；允许字段: {', '.join(sorted(allowed))}"
+        )
 
 
 def _text(value: Any, where: str) -> str:
@@ -60,11 +74,14 @@ def validate_expression(expr: str) -> None:
 def validate_contract(data: Any) -> dict[str, Any]:
     if not isinstance(data, dict):
         raise ContractError("契约顶层必须是 JSON 对象")
+    _reject_unknown_fields(data, _TOP_LEVEL_KEYS, "契约顶层")
     if data.get("schema") != CONTRACT_SCHEMA:
         raise ContractError(f"契约 schema 必须是 {CONTRACT_SCHEMA}")
     contract_id = data.get("id")
     if not isinstance(contract_id, str) or not contract_id.strip():
         raise ContractError("契约缺少非空 id")
+    if "description" in data and not isinstance(data["description"], str):
+        raise ContractError("契约 description 必须是字符串")
 
     raw_targets = data.get("targets")
     if not isinstance(raw_targets, list) or not raw_targets:
@@ -74,6 +91,7 @@ def validate_contract(data: Any) -> dict[str, Any]:
         where = f"targets[{index}]"
         if not isinstance(raw, dict):
             raise ContractError(f"{where} 必须是对象")
+        _reject_unknown_fields(raw, _TARGET_KEYS, where)
         for key in ("ref", "field", "from", "to"):
             if key not in raw:
                 raise ContractError(f"{where} 缺少 {key}")
@@ -87,7 +105,9 @@ def validate_contract(data: Any) -> dict[str, Any]:
         )
 
     constraints: list[dict[str, Any]] = []
-    raw_constraints = data.get("constraints", [])
+    if "constraints" not in data:
+        raise ContractError("契约缺少 constraints；没有约束也必须显式写 []")
+    raw_constraints = data["constraints"]
     if not isinstance(raw_constraints, list):
         raise ContractError("契约 constraints 必须是数组")
     seen_ids: set[str] = set()
@@ -95,6 +115,7 @@ def validate_contract(data: Any) -> dict[str, Any]:
         where = f"constraints[{index}]"
         if not isinstance(raw, dict):
             raise ContractError(f"{where} 必须是对象")
+        _reject_unknown_fields(raw, _CONSTRAINT_KEYS, where)
         constraint_id = raw.get("id")
         if not isinstance(constraint_id, str) or not constraint_id.strip():
             raise ContractError(f"{where} 缺少非空 id")
@@ -106,6 +127,8 @@ def validate_contract(data: Any) -> dict[str, Any]:
         inputs = raw.get("inputs", {})
         if not isinstance(inputs, dict):
             raise ContractError(f"{where}.inputs 必须是对象")
+        if "description" in raw and not isinstance(raw["description"], str):
+            raise ContractError(f"{where}.description 必须是字符串")
         for name in inputs:
             if not isinstance(name, str) or not name.isidentifier():
                 raise ContractError(f"{where}.inputs 含非法变量名: {name!r}")
@@ -127,9 +150,6 @@ def validate_contract(data: Any) -> dict[str, Any]:
                 "expr": expr,
                 "inputs": dict(inputs),
                 "range": [bounds[0], bounds[1]],
-                "min": low,
-                "max": high,
-                "unit": unit,
                 **({"description": raw["description"]} if "description" in raw else {}),
             }
         )

@@ -1,0 +1,107 @@
+{
+  "constraints": [],
+  "contract_id": "gate0-ac01-r1-10k-to-20k",
+  "diagnosis": {
+    "basis": "all_checks_passed",
+    "headline": "全部契约检查通过：无违例且无证据缺口。",
+    "missing_by_side": {},
+    "next_checks": [
+      "保留 before、after、契约文件和本次输出；本次 PASS 仅对这份契约的检查范围成立。"
+    ],
+    "primary": null,
+    "schema": "gbyz.diagnosis.v0",
+    "violations_by_code": {}
+  },
+  "diff": {
+    "allowed_target_paths": [
+      "components.R1.props.Name"
+    ],
+    "changed": [
+      {
+        "after": "20k",
+        "before": "10k",
+        "path": "components.R1.props.Name"
+      }
+    ],
+    "net_membership_changes": [],
+    "unexpected": [],
+    "wire_changes": []
+  },
+  "evidence": {
+    "after": {
+      "documentType": 1,
+      "parentProjectUuid": "055e4042127e2a8a7c430441386c94de8805c2b2e72b5bc92683c1d83ebbe572",
+      "tabId": "fc92117542867b7a@055e4042127e2a8a7c430441386c94de8805c2b2e72b5bc92683c1d83ebbe572",
+      "uuid": "fc92117542867b7a"
+    },
+    "before": {
+      "documentType": 1,
+      "parentProjectUuid": "055e4042127e2a8a7c430441386c94de8805c2b2e72b5bc92683c1d83ebbe572",
+      "tabId": "fc92117542867b7a@055e4042127e2a8a7c430441386c94de8805c2b2e72b5bc92683c1d83ebbe572",
+      "uuid": "fc92117542867b7a"
+    }
+  },
+  "exit_code": 0,
+  "missing_evidence": [],
+  "provenance": {
+    "inputs": {
+      "after": {
+        "bytes": 4016,
+        "path": "C:\\Users\\31858\\Desktop\\jialichuangdasai\\gai-bi-you-zheng\\gate0\\w4_probes\\snapshots\\after.snapshot.json",
+        "sha256": "4d47b2955e471fd25331288f74f861c5f2ca830042565cd0e840ca9379e59527"
+      },
+      "before": {
+        "bytes": 4016,
+        "path": "C:\\Users\\31858\\Desktop\\jialichuangdasai\\gai-bi-you-zheng\\gate0\\w4_probes\\snapshots\\before.snapshot.json",
+        "sha256": "b620b36199e3b991f60d5fc8e70199a1c76a6794282c855da3bed3955fedaac9"
+      },
+      "contract": {
+        "bytes": 429,
+        "path": "C:\\Users\\31858\\Desktop\\jialichuangdasai\\gai-bi-you-zheng\\gate0\\w8_probes\\contracts\\explicit-empty-constraints.json",
+        "sha256": "2521e64ed799442b9fc2c72d0c7db7e4a1806b03812d709503bcfb815ee6af39"
+      }
+    },
+    "reproduce": {
+      "argv": [
+        "gbyz",
+        "verify",
+        "--before",
+        "C:\\Users\\31858\\Desktop\\jialichuangdasai\\gai-bi-you-zheng\\gate0\\w4_probes\\snapshots\\before.snapshot.json",
+        "--after",
+        "C:\\Users\\31858\\Desktop\\jialichuangdasai\\gai-bi-you-zheng\\gate0\\w4_probes\\snapshots\\after.snapshot.json",
+        "--contract",
+        "C:\\Users\\31858\\Desktop\\jialichuangdasai\\gai-bi-you-zheng\\gate0\\w8_probes\\contracts\\explicit-empty-constraints.json",
+        "--format",
+        "json"
+      ],
+      "command": "gbyz verify --before C:\\Users\\31858\\Desktop\\jialichuangdasai\\gai-bi-you-zheng\\gate0\\w4_probes\\snapshots\\before.snapshot.json --after C:\\Users\\31858\\Desktop\\jialichuangdasai\\gai-bi-you-zheng\\gate0\\w4_probes\\snapshots\\after.snapshot.json --contract C:\\Users\\31858\\Desktop\\jialichuangdasai\\gai-bi-you-zheng\\gate0\\w8_probes\\contracts\\explicit-empty-constraints.json --format json"
+    },
+    "tool": "gbyz",
+    "version": "0.1.0a4"
+  },
+  "schema": "gbyz.result.v0",
+  "summary": {
+    "constraints": 0,
+    "constraints_failed": 0,
+    "missing_evidence": 0,
+    "targets": 1,
+    "targets_failed": 0,
+    "unexpected_changes": 0,
+    "violations": 0
+  },
+  "targets": [
+    {
+      "after": "20k",
+      "before": "10k",
+      "field": "value",
+      "from": "10k",
+      "path": "components.R1.props.Name",
+      "reason": "目标变化符合契约",
+      "ref": "R1",
+      "status": "PASS",
+      "to": "20k"
+    }
+  ],
+  "verdict": "PASS",
+  "violations": []
+}

@@ -1,0 +1,9 @@
+{
+  "error": {
+    "kind": "contract",
+    "message": "targets[0] 含未知字段: ref_typo；允许字段: field, from, ref, to"
+  },
+  "exit_code": 3,
+  "ok": false,
+  "schema": "gbyz.error.v0"
+}

@@ -1,0 +1,9 @@
+{
+  "error": {
+    "kind": "contract",
+    "message": "constraints[0] 含未知字段: range_typo；允许字段: description, expr, id, inputs, range"
+  },
+  "exit_code": 3,
+  "ok": false,
+  "schema": "gbyz.error.v0"
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "gbyz.contract.v0",
+  "id": "gate0-ac01-r1-10k-to-20k",
+  "description": "Gate 0 实测契约：仅把 R1 的显示值 Name 从 10k 改为 20k；其余字段、元件集合、连接与网络成员关系不得变化；复算 12 V 标称输入的未加载分压。",
+  "targets": [
+    {
+      "ref": "R1",
+      "field": "value",
+      "from": "10k",
+      "to": "20k"
+    }
+  ],
+  "constrains": [
+    {
+      "id": "vout_nominal",
+      "expr": "vin * R2 / (R1 + R2)",
+      "inputs": {
+        "vin": "12 V"
+      },
+      "range": [
+        "3.6 V",
+        "4.4 V"
+      ],
+      "description": "测试夹具范围：12 V 是契约给定标称值，未由电源实测；[3.6, 4.4] V 是围绕理想 4.0 V 的 ±10% 验收带，不代表器件或系统规格签核。"
+    }
+  ]
+}

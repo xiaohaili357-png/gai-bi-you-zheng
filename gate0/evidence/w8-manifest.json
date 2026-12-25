@@ -1,0 +1,144 @@
+{
+  "schema": "gbyz.w8.contract-guard-manifest.v0",
+  "date": "2026-12-25",
+  "version": "0.1.0a4",
+  "baseline_commit": "b1d6e8f",
+  "scope": "Contract parsing fails closed on unknown fields; explicit constraints required; derived bounds are no longer persisted in normalized contract; verdict rules unchanged",
+  "unit_tests": {
+    "exit": 0,
+    "count": 43,
+    "ok": true
+  },
+  "cases": [
+    {
+      "id": "W8-A1",
+      "name": "valid-sample-contract-still-PASS",
+      "exit": 0,
+      "verdict": "PASS",
+      "violations": 0,
+      "missing_evidence": 0
+    },
+    {
+      "id": "W8-A2",
+      "name": "valid-sample-contract-still-FAIL-12-on-real-wire-merge",
+      "exit": 1,
+      "verdict": "FAIL",
+      "violations": 12,
+      "missing_evidence": 0
+    },
+    {
+      "id": "W8-A3",
+      "name": "typo-top-constrains",
+      "exit": 3,
+      "schema": "gbyz.error.v0",
+      "error_kind": "contract",
+      "message": "契约顶层 含未知字段: constrains；允许字段: constraints, description, id, schema, targets",
+      "has_verdict": false
+    },
+    {
+      "id": "W8-A4",
+      "name": "unknown-target-key",
+      "exit": 3,
+      "schema": "gbyz.error.v0",
+      "error_kind": "contract",
+      "message": "targets[0] 含未知字段: ref_typo；允许字段: field, from, ref, to",
+      "has_verdict": false
+    },
+    {
+      "id": "W8-A5",
+      "name": "unknown-constraint-key",
+      "exit": 3,
+      "schema": "gbyz.error.v0",
+      "error_kind": "contract",
+      "message": "constraints[0] 含未知字段: range_typo；允许字段: description, expr, id, inputs, range",
+      "has_verdict": false
+    },
+    {
+      "id": "W8-A6",
+      "name": "missing-constraints",
+      "exit": 3,
+      "schema": "gbyz.error.v0",
+      "error_kind": "contract",
+      "message": "契约缺少 constraints；没有约束也必须显式写 []",
+      "has_verdict": false
+    },
+    {
+      "id": "W8-A7",
+      "name": "bad-description-type",
+      "exit": 3,
+      "schema": "gbyz.error.v0",
+      "error_kind": "contract",
+      "message": "契约 description 必须是字符串",
+      "has_verdict": false
+    },
+    {
+      "id": "W8-A8",
+      "name": "explicit-empty-constraints-PASS",
+      "exit": 0,
+      "verdict": "PASS",
+      "constraints": 0
+    },
+    {
+      "id": "W8-A9",
+      "name": "validate_contract-is-idempotent-after-derived-fields-removed",
+      "ok": true
+    },
+    {
+      "id": "W8-A10",
+      "name": "a3-baseline-silently-accepted-misspelled-constraints-as-PASS",
+      "baseline_commit": "b1d6e8f",
+      "exit": 0,
+      "verdict": "PASS",
+      "constraints": 0,
+      "note": "Historical baseline generated in an isolated detached worktree; a3 accepted the typo and silently ran zero constraints. Current a4 rejects the same fixture as ERROR/3 (W8-A3)."
+    }
+  ],
+  "fixtures": {
+    "bad-description-type.json": {
+      "bytes": 665,
+      "sha256": "f0137e1c80db55d23b8c6b137147d9f777de60a2054ceda206bcf67ec164e66c"
+    },
+    "explicit-empty-constraints.json": {
+      "bytes": 429,
+      "sha256": "2521e64ed799442b9fc2c72d0c7db7e4a1806b03812d709503bcfb815ee6af39"
+    },
+    "missing-constraints.json": {
+      "bytes": 407,
+      "sha256": "d6abf2517a597c0c9bf72cfebe6acd953a653c5aec55de73b16c3905cf7fade4"
+    },
+    "typo-top-constrains.json": {
+      "bytes": 824,
+      "sha256": "b66da796b396ca6c9f8dd279ebddb70590aaefe05e7c94bba9f3f5befe34b435"
+    },
+    "unknown-constraint-key.json": {
+      "bytes": 890,
+      "sha256": "0ada89a32e9715b907a405477ff95af0a4cc63355e633fc2468e3a73f95df6ee"
+    },
+    "unknown-target-key.json": {
+      "bytes": 850,
+      "sha256": "f676d9bd32446adc6270325f889593ede700372fa4fe31915cb155ed4502c9d2"
+    }
+  },
+  "evidence": {
+    "w8-golden-ac01-pass.json": {
+      "bytes": 4292,
+      "sha256": "19329f3aa0c9e4b516fe1fbb326ffe14fb3da966bbd3df1d91b18b7b1a125c81"
+    },
+    "w8-golden-ac02-fail.json": {
+      "bytes": 16756,
+      "sha256": "5c230a5b36ccefe18083f033c747bcfbf837aac3b938a642e1a2eb284100df93"
+    },
+    "w8-explicit-empty-constraints.json": {
+      "bytes": 3895,
+      "sha256": "5ed57ae75ba172cdd2808d79b57d34be1c3a7ad9c314a0743b55129d042c3d96"
+    },
+    "w8-unittest.txt": {
+      "bytes": 6293,
+      "sha256": "9889af8734f5c543ca604f6bc9ef2066e07ed56bce4db03acdac1420f4cf09f2"
+    },
+    "w8-baseline-a3-typo-accepted.json": {
+      "bytes": 3767,
+      "sha256": "a7dd0ab21df5bfc7bf3dc5750be42c5ee78006ff2b841ae29d084d74d0ad93fb"
+    }
+  }
+}

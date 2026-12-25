@@ -309,6 +309,41 @@ class ContractGuardTests(unittest.TestCase):
         with self.assertRaises(ContractError):
             validate_contract(bad)
 
+    def test_unknown_fields_are_rejected_at_every_level(self):
+        bad = _contract()
+        bad["constrains"] = []
+        with self.assertRaisesRegex(ContractError, r"未知字段.*constrains"):
+            validate_contract(bad)
+
+        bad = _contract()
+        bad["targets"][0]["ref_typo"] = "R1"
+        with self.assertRaisesRegex(ContractError, r"targets\[0\].*未知字段.*ref_typo"):
+            validate_contract(bad)
+
+        bad = _contract()
+        bad["constraints"][0]["range_typo"] = ["0 V", "20 V"]
+        with self.assertRaisesRegex(ContractError, r"constraints\[0\].*未知字段.*range_typo"):
+            validate_contract(bad)
+
+    def test_constraints_key_must_be_explicit_even_when_empty(self):
+        missing = _contract()
+        del missing["constraints"]
+        with self.assertRaisesRegex(ContractError, "缺少 constraints"):
+            validate_contract(missing)
+        explicit_empty = _contract()
+        explicit_empty["constraints"] = []
+        self.assertEqual(validate_contract(explicit_empty)["constraints"], [])
+
+    def test_description_must_be_text(self):
+        bad = _contract()
+        bad["description"] = ["not", "text"]
+        with self.assertRaisesRegex(ContractError, "description 必须是字符串"):
+            validate_contract(bad)
+        bad = _contract()
+        bad["constraints"][0]["description"] = 12
+        with self.assertRaisesRegex(ContractError, r"constraints\[0\]\.description"):
+            validate_contract(bad)
+
     def test_invalid_json_raises_snapshot_format_error(self):
         with tempfile.TemporaryDirectory() as td:
             path = Path(td) / "bad.json"
@@ -542,6 +577,29 @@ class CliExitCodeTests(unittest.TestCase):
                 ]
             )
             self.assertEqual(json.loads(bad_snapshot.stdout)["error"]["kind"], "snapshot")
+
+    def test_cli_misspelled_contract_key_is_error_3_not_a_verdict(self):
+        with tempfile.TemporaryDirectory() as td:
+            typo = _contract()
+            typo["constrains"] = typo.pop("constraints")
+            path = Path(td) / "typo-contract.json"
+            path.write_text(json.dumps(typo), encoding="utf-8")
+            run = self._run(
+                [
+                    "verify",
+                    "--before", str(W4_SNAPSHOTS / "before.snapshot.json"),
+                    "--after", str(W4_SNAPSHOTS / "after.snapshot.json"),
+                    "--contract", str(path),
+                    "--format", "json",
+                ]
+            )
+            self.assertEqual(run.returncode, 3, run.stderr)
+            data = json.loads(run.stdout)
+            self.assertEqual(data["schema"], "gbyz.error.v0")
+            self.assertFalse(data["ok"])
+            self.assertEqual(data["error"]["kind"], "contract")
+            self.assertIn("constrains", data["error"]["message"])
+            self.assertNotIn("verdict", data)
 
     def test_diagnosis_violation_counts_match_real_w1_fail(self):
         from gbyz.verify import verify_snapshots

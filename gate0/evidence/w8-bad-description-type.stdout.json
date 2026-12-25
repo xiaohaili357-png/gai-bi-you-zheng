@@ -1,0 +1,9 @@
+{
+  "error": {
+    "kind": "contract",
+    "message": "契约 description 必须是字符串"
+  },
+  "exit_code": 3,
+  "ok": false,
+  "schema": "gbyz.error.v0"
+}
