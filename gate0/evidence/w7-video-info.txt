@@ -1,0 +1,19 @@
+ffmpeg-win-x86_64-v9.0.2.exe : Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'demo\gbyz-v0.1.0a3-demo.mp4':
+所在位置 行:14 字符: 163
++ ... xe'; $raw = & $ff -hide_banner -i 'demo\gbyz-v0.1.0a3-demo.mp4' 2>&1  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Input #0, mov,m....0a3-demo.mp4'::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.1.102
+  Duration: 00:00:32.73, start: 0.000000, bitrate: 163 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1280x720, 162 kb/s, 15 fps, 15 t
+br, 15360 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc63.1.102 libx264
+At least one output file must be specified

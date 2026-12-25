@@ -12,8 +12,9 @@
 
 许可证：[Apache License 2.0](LICENSE)（版权归项目作者所有；见 [`LICENSE`](LICENSE)）。
 
-## 当前状态（2026-12-25 W6 公开交付验收，v0.1.0a3）
+## 当前状态（2026-12-25 W7 最终演示刷新，v0.1.0a3）
 
+- **W7 最终演示刷新（v0.1.0a3，判定未改）**：旧的 `gbyz-w3-demo.mp4` 是 a2 回放，AC-02 当时只显示 5 条违例；现新增由真实子进程重新采集的 [`w7-demo-transcript.txt`](gate0/evidence/w7-demo-transcript.txt) 与 [`gbyz-v0.1.0a3-demo.mp4`](demo/gbyz-v0.1.0a3-demo.mp4)（1280×720、15 fps、32.73 s、669,902 B，**真实输出回放，非实时录屏**）。AC-02 的 12 条违例在同一 transcript 中分 ①/② 两屏完整展示；39 个 unittest 全过。旧 a2 视频原样保留作历史。见 [`W7 最终演示记录`](docs/w7-final-demo-2026-12-25.md) 与 [`demo/README.md`](demo/README.md)。
 - **W6 公开交付验收**：补齐 Apache-2.0 [LICENSE](LICENSE) 与包许可证元数据，新增带统一话题的 [`demo/README.md`](demo/README.md) 视频说明。从公开提交 `e40371c` 干净克隆后，按 README 可编辑安装成功，39 个 unittest、`run_demo.py` 与 `run_mcp_smoke.py` 全部退出 0；见 [`w6-cleanclone-check.txt`](gate0/evidence/w6-cleanclone-check.txt) 与 [`W6 公开交付记录`](docs/w6-public-release-2026-12-25.md)。
 - **W5 真实异常响应已补证（0.1.0a3，判定不变）**：在一次性副本上用官方 `sch_SourcePrimitiveComponent.update` 把 R1 的 `Name` 写成 `20 kF`，重读确认错单位使目标 `target_not_met`（约束同时缺证 UNVERIFIED）→ 整体 **FAIL / 1**；用官方 `remove` 删掉 R1 后重读目标字段缺失 → **UNVERIFIED / 2**（violations=0、missing_evidence=2）。两例都关闭重开一致，仍由原判定代码给出；没有放宽算法。W5 新增 3 个真实异常回归测试，当前测试 **39 个通过**。见 [`W5 异常响应记录`](docs/w5-abnormal-evidence-2026-12-25.md)。
 - **W4 导线证据防假通过已完成（0.1.0a3，当时测试 36 个）**：修复 W1 暴露的盲区——旧快照只含元件/引脚，未授权多加一根导线但引脚网不变时会被误判 PASS。现在 `gbyz normalize --wires <sch_PrimitiveWire.getAll 响应>` 把每个 WIRE 组的 `id/net/points` 纳入快照；`verify` 对缺少 `wires` 的快照判 **UNVERIFIED / 2**（`$wires` 缺证），不再默认没有导线。真实多余导线样本：目标与约束仍 PASS，但整体 **FAIL / 1**（2 条 wire 违例）；真实 AC-02 误合并 FAIL 现在有 12 条违例（10 条 unexpected_change 含 7 条 wire 叶路径 + 2 条 net_membership_changed）。旧 a2 旧代码对同一对快照实测 **误判 PASS**（`gate0/evidence/w4-old-a2-extra-wire-false-pass.json`），a3 已拦住。见 [`W4 导线证据记录`](docs/w4-wire-evidence-2026-12-25.md)。**a3 兼容性变化**：W0–W3 的旧快照没有 `wires`，原样保留作历史证据；交给 a3 验收器会缺证 UNVERIFIED，当前复跑请用 `gate0/w4_probes/snapshots/`。
@@ -174,9 +175,14 @@ AC-05 约束失败（预期 FAIL，退出码 1；真实改后快照 + 测试夹�
 │  ├─ w4-wire-evidence-2026-12-25.md   # W4：导线证据、缺证 fail-closed 与假通过盲区
 │  ├─ w5-abnormal-evidence-2026-12-25.md # W5：真实错单位 / 缺目标字段与边界
 │  ├─ w6-public-release-2026-12-25.md   # W6：许可、公开材料与最终干净克隆复验
+│  ├─ w7-final-demo-2026-12-25.md       # W7：v0.1.0a3 最终演示刷新
 │  └─ report/                          # 实施思路与验证计划 v0.1（规划稿）
 ├─ demo/
 │  ├─ README.md                          # 视频说明与统一话题（含章节、复现、边界）
+│  ├─ gbyz-v0.1.0a3-demo.mp4            # W7：v0.1.0a3 最终回放（32.73 s，非实时录屏）
+│  ├─ gbyz-v0.1.0a3-demo-cover.png       # W7 最终回放封面
+│  ├─ capture_w7_transcripts.py         # W7：真实子进程重新采集 demo/MCP transcript
+│  ├─ build_demo_video_a3.py            # W7：a3 最终回放构建脚本
 │  ├─ gbyz-w3-demo.mp4                 # 30s 真实输出回放（非录屏）
 │  ├─ gbyz-w3-demo-cover.png
 │  └─ build_demo_video.py              # 可选：视频构建脚本（Pillow + ffmpeg）

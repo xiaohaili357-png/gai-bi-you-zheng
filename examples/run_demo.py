@@ -62,7 +62,7 @@ def main() -> int:
     env["PYTHONPATH"] = str(ROOT / "src") + os.pathsep + env.get("PYTHONPATH", "")
 
     failures = 0
-    print("改必有证 · 可重复演示（真实 W1 快照，只读）")
+    print("改必有证 · 可重复演示（真实取证快照，只读）")
     print(f"仓库根：{ROOT}")
     print("判定边界：exit 0=PASS, 1=FAIL, 2=UNVERIFIED, 3=ERROR")
 

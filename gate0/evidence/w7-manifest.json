@@ -1,0 +1,72 @@
+{
+  "schema": "gbyz.w7.final-demo-manifest.v0",
+  "version": "0.1.0a3",
+  "scope": "W7 final demo refresh; doc/evidence only; no verdict, schema or version change; real-output replay, not live recording",
+  "base_commit": "9d501fa02092c719636643b545902139ba27a502",
+  "video": {
+    "path": "demo/gbyz-v0.1.0a3-demo.mp4",
+    "width": 1280,
+    "height": 720,
+    "fps": 15,
+    "codec": "h264",
+    "pix_fmt": "yuv420p",
+    "seconds": 32.733333333333334,
+    "frames": 491,
+    "bytes": 669902,
+    "cover": "demo/gbyz-v0.1.0a3-demo-cover.png"
+  },
+  "evidence": {
+    "README.md": {
+      "bytes": 20549,
+      "sha256": "e1ed0b4c7c76da1de5604819cca45e01dfe7cdfb9ac736a11d7b6aa383564979"
+    },
+    "docs/acceptance.md": {
+      "bytes": 19936,
+      "sha256": "95a7d10e077989fd363b0eafb3b47fd77d5abe6d771e10470b1b732a53055b55"
+    },
+    "docs/w7-final-demo-2026-12-25.md": {
+      "bytes": 3429,
+      "sha256": "e858e91c3789e62e463de173bc8a70f686192f60eaa0c3f2165b57fb0bbf2447"
+    },
+    "demo/README.md": {
+      "bytes": 3376,
+      "sha256": "135237e42825bd4e31a4a26ff61b734386048377388855555ee5beb63d5ff8e8"
+    },
+    "examples/run_demo.py": {
+      "bytes": 3545,
+      "sha256": "63fe403a941ffc11e6e66be9aee76b41cccd0deaa509982c68509c70583d2460"
+    },
+    "demo/build_demo_video_a3.py": {
+      "bytes": 15646,
+      "sha256": "3c9438d2c5e04f0f2f78b4dd64b711d33d5edffe136642041e4c78205ce32c8b"
+    },
+    "demo/capture_w7_transcripts.py": {
+      "bytes": 1400,
+      "sha256": "c2471d15e2c7b116f029ab0de1db518689e7f54e4df51b947eaf662fc3fd5328"
+    },
+    "demo/gbyz-v0.1.0a3-demo.mp4": {
+      "bytes": 669902,
+      "sha256": "37bde5d71374be2892919565e34f5c65f9e3b0d12bb2471fa04216c2ebef2336"
+    },
+    "demo/gbyz-v0.1.0a3-demo-cover.png": {
+      "bytes": 84588,
+      "sha256": "10b821cfd6af00a332bc6c23433192db0bca8612b83b19ec12c34d5189cf2d42"
+    },
+    "gate0/evidence/w7-demo-transcript.txt": {
+      "bytes": 6490,
+      "sha256": "a5c896877acbfc6127310159e00d514720f390cd914f5258df68938143af4e9a"
+    },
+    "gate0/evidence/w7-mcp-smoke.txt": {
+      "bytes": 384,
+      "sha256": "b4de4c8230caba1fc45b3b27121d2ab193c8e2a1049ee17f60a8b620e9a5add3"
+    },
+    "gate0/evidence/w7-unittest.txt": {
+      "bytes": 143,
+      "sha256": "7b8ca074a68d7aabdc04d22f4cf7227de5bcce0f25176c924c51cacf7fd1fa41"
+    },
+    "gate0/evidence/w7-video-info.txt": {
+      "bytes": 949,
+      "sha256": "ee7b8e6d0e9a97a4cf0e0e5c3869362d5974f4310f8f59a7e41a1cbe89eeaf46"
+    }
+  }
+}
