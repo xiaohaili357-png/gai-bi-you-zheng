@@ -351,6 +351,30 @@ class ContractGuardTests(unittest.TestCase):
             with self.assertRaises(SnapshotFormatError):
                 load_snapshot(path)
 
+    def test_non_real_power_is_unverified_gap_not_internal_error(self):
+        contract = _contract()
+        contract["constraints"][0]["expr"] = "vin ** 0.5"
+        contract["constraints"][0]["inputs"] = {"vin": "-1 V"}
+        result = verify_snapshots(_before(), _after(), contract)
+        self.assertEqual(result["verdict"], "UNVERIFIED")
+        self.assertEqual(result["exit_code"], 2)
+        self.assertEqual(result["violations"], [])
+        self.assertEqual(result["constraints"][0]["status"], "UNVERIFIED")
+        self.assertIn("约束无法计算", result["constraints"][0]["message"])
+        self.assertTrue(
+            any(item["path"].endswith(".evaluation") for item in result["missing_evidence"])
+        )
+
+    def test_non_negative_fractional_power_still_evaluates(self):
+        contract = _contract()
+        contract["constraints"][0]["expr"] = "vin ** 0.5"
+        contract["constraints"][0]["inputs"] = {"vin": "4 V"}
+        contract["constraints"][0]["range"] = ["2 V", "2 V"]
+        result = verify_snapshots(_before(), _after(), contract)
+        self.assertEqual(result["verdict"], "PASS")
+        self.assertEqual(result["constraints"][0]["status"], "PASS")
+        self.assertAlmostEqual(result["constraints"][0]["value"], 2.0)
+
 
 class CliExitCodeTests(unittest.TestCase):
     def _run(self, args):
@@ -434,6 +458,33 @@ class CliExitCodeTests(unittest.TestCase):
             )
             self.assertEqual(bad_run.returncode, 3, bad_run.stderr)
             self.assertIn("ERROR", bad_run.stderr)
+
+    def test_cli_non_real_power_is_unverified_not_internal_error(self):
+        with tempfile.TemporaryDirectory() as td:
+            bad = _contract()
+            bad["constraints"][0]["expr"] = "vin ** 0.5"
+            bad["constraints"][0]["inputs"] = {"vin": "-1 V"}
+            path = Path(td) / "non-real-power.json"
+            path.write_text(json.dumps(bad), encoding="utf-8")
+            run = self._run(
+                [
+                    "verify",
+                    "--before",
+                    str(W4_SNAPSHOTS / "before.snapshot.json"),
+                    "--after",
+                    str(W4_SNAPSHOTS / "after.snapshot.json"),
+                    "--contract",
+                    str(path),
+                    "--format",
+                    "json",
+                ]
+            )
+            self.assertEqual(run.returncode, 2, run.stderr)
+            data = json.loads(run.stdout)
+            self.assertEqual(data["verdict"], "UNVERIFIED")
+            self.assertEqual(data["constraints"][0]["status"], "UNVERIFIED")
+            self.assertNotIn("error", data)
+            self.assertEqual(run.stderr, "")
 
     def test_cli_normalize_is_reusable_snapshot(self):
         with tempfile.TemporaryDirectory() as td:

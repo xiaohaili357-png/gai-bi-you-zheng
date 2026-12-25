@@ -12,9 +12,10 @@
 
 许可证：[Apache License 2.0](LICENSE)（版权归项目作者所有；见 [`LICENSE`](LICENSE)）。
 
-## 当前状态（2026-12-25 W9 可执行验收矩阵，v0.1.0a4）
+## 当前状态（2026-12-25 W10 契约算术边界，v0.1.0a5）
 
-- **W9 可执行验收矩阵（v0.1.0a4，核心判定未改）**：新增 [`examples/acceptance-matrix.v1.json`](examples/acceptance-matrix.v1.json) 与 [`examples/run_acceptance_matrix.py`](examples/run_acceptance_matrix.py)，一条命令 `python examples/run_acceptance_matrix.py` 就调用真实 `gbyz verify` CLI 复跑 **14 个用例**：PASS 3、FAIL 3、UNVERIFIED 2、ERROR 6，实际 `MATRIX OK: 14/14 passed; 0 mismatch`。覆盖 W4 真实改值/误接线/多余导线、W5 真实错单位与缺目标字段、W1 超时旧快照、W8 契约护栏和缺失契约输入错误。新增 3 个测试，当前 **46 个 unittest 通过**。见 [`W9 验收矩阵记录`](docs/w9-acceptance-matrix-2026-12-25.md)、[`w9-acceptance-matrix.txt`](gate0/evidence/w9-acceptance-matrix.txt) 与 [`w9-manifest.json`](gate0/evidence/w9-manifest.json)。
+- **W10 契约算术边界（v0.1.0a5，修复异常归类）**：合法算术表达式在运行期得到**非实数**时（例如 `vin ** 0.5` 配 `vin="-1 V"`，Python 返回复数），旧 a4 的 CLI 把 `TypeError: must be real number, not complex` 包装成 `error.kind=internal`；现在明确判为**约束求值缺证 → UNVERIFIED / 2、missing_evidence=1、violations=0**，不再标成内部错误。同一分式乘方在非负底数（`vin="4 V"`）仍正确算出 `2 V` 并 **PASS / 0**。新增 3 个测试，当前 **49 个 unittest 通过**。见 [`W10 契约算术边界记录`](docs/w10-arithmetic-boundary-2026-12-25.md)、[`w10-nonreal-power.json`](gate0/evidence/w10-nonreal-power.json)、[`w10-valid-fractional-power.json`](gate0/evidence/w10-valid-fractional-power.json) 与 [`w10-manifest.json`](gate0/evidence/w10-manifest.json)。
+- **W9 可执行验收矩阵（v0.1.0a4，核心判定未改）**：新增 [`examples/acceptance-matrix.v1.json`](examples/acceptance-matrix.v1.json) 与 [`examples/run_acceptance_matrix.py`](examples/run_acceptance_matrix.py)，一条命令 `python examples/run_acceptance_matrix.py` 就调用真实 `gbyz verify` CLI 复跑 **14 个用例**：PASS 3、FAIL 3、UNVERIFIED 2、ERROR 6，实际 `MATRIX OK: 14/14 passed; 0 mismatch`。覆盖 W4 真实改值/误接线/多余导线、W5 真实错单位与缺目标字段、W1 超时旧快照、W8 契约护栏和缺失契约输入错误。新增 3 个测试，当时 **46 个 unittest 通过**；W10 后仍 14/14 全过。见 [`W9 验收矩阵记录`](docs/w9-acceptance-matrix-2026-12-25.md)、[`w9-acceptance-matrix.txt`](gate0/evidence/w9-acceptance-matrix.txt) 与 [`w9-manifest.json`](gate0/evidence/w9-manifest.json)。
 - **W8 契约护栏收紧（v0.1.0a4）**：契约顶层、target、constraint 的**未知字段不再静默忽略**（例如 `constrains`、`ref_typo`、`range_typo`）；`constraints` 必须显式存在（没有约束也须写 `[]`）；`description` 必须是字符串。这类输入现在是结构化 **ERROR / 3**（`error.kind=contract`，没有 verdict），不再可能因拼写错误悄悄少跑约束而被判 PASS。真实 W4 快照的 PASS/0 与 FAIL/1（12 条违例）回归不变；新增 4 个测试（当时 **43 个 unittest 通过**）。见 [`W8 契约护栏记录`](docs/w8-contract-guard-2026-12-25.md) 与 [`w8-manifest.json`](gate0/evidence/w8-manifest.json)。
 - **W7 最终演示刷新（v0.1.0a3，判定未改；W8 未重录视频）**：旧的 `gbyz-w3-demo.mp4` 是 a2 回放，AC-02 当时只显示 5 条违例；现新增由真实子进程重新采集的 [`w7-demo-transcript.txt`](gate0/evidence/w7-demo-transcript.txt) 与 [`gbyz-v0.1.0a3-demo.mp4`](demo/gbyz-v0.1.0a3-demo.mp4)（1280×720、15 fps、32.73 s、669,902 B，**真实输出回放，非实时录屏**）。AC-02 的 12 条违例在同一 transcript 中分 ①/② 两屏完整展示；W7 当时 39 个 unittest 全过。旧 a2 视频原样保留作历史。W7 是最后一次录制回放，视频标签仍为录制时版本 a3。见 [`W7 最终演示记录`](docs/w7-final-demo-2026-12-25.md) 与 [`demo/README.md`](demo/README.md)。
 - **W6 公开交付验收**：补齐 Apache-2.0 [LICENSE](LICENSE) 与包许可证元数据，新增带统一话题的 [`demo/README.md`](demo/README.md) 视频说明。从公开提交 `e40371c` 干净克隆后，按 README 可编辑安装成功，39 个 unittest、`run_demo.py` 与 `run_mcp_smoke.py` 全部退出 0；见 [`w6-cleanclone-check.txt`](gate0/evidence/w6-cleanclone-check.txt) 与 [`W6 公开交付记录`](docs/w6-public-release-2026-12-25.md)。
@@ -26,7 +27,7 @@
 - 报名立项已提交，活动页显示「审核中」。
 - **v0.1 alpha 垂直切片已实现**：Python 3.11+、仅标准库，包含官方 JLCEDA 网表响应规范化、契约护栏、确定性差异、约束复算、三态判定与 CLI/SDK。不是完整产品，也不替代 EDA 官方 DRC/ERC、仿真或实测。
 - 真实 Gate 0 工程上，`gbyz verify` 对改前/改后官方网表给出 **PASS（退出码 0）**：唯一变化是 R1 的 `Name` 由 `10k` → `20k`，未改值与拓扑，`vout_nominal=4 V` 落在夹具范围 `[3.6, 4.4] V` 内。重开工程后的快照同样 PASS；格式修补候选 v2 重开后也 PASS。报告见 [`gate0/evidence/gbyz-ac01-result.json`](gate0/evidence/gbyz-ac01-result.json) 与 [`gate0/evidence/gbyz-ac01-v2-final.json`](gate0/evidence/gbyz-ac01-v2-final.json)。
-- **当前自动测试 46 个通过**（W9 新增 3 个验收矩阵/运行器回归；W8 当时 43 个、W5 当时 39 个、W4 当时 36 个）；合成单测是护栏，不当真实 EDA 证据。详见 [`tests/test_verifier.py`](tests/test_verifier.py)、[`tests/test_mcp.py`](tests/test_mcp.py)、[`tests/test_w5_real.py`](tests/test_w5_real.py)、[`tests/test_acceptance_matrix.py`](tests/test_acceptance_matrix.py) 与 [`docs/acceptance.md`](docs/acceptance.md)。
+- **当前自动测试 49 个通过**（W10 新增 3 个：非实数乘方归类、非负底数正例、CLI 结构化 UNVERIFIED；W9 当时 46、W8 当时 43、W5 当时 39、W4 当时 36）；合成单测是护栏，不当真实 EDA 证据。详见 [`tests/test_verifier.py`](tests/test_verifier.py)、[`tests/test_mcp.py`](tests/test_mcp.py)、[`tests/test_w5_real.py`](tests/test_w5_real.py)、[`tests/test_acceptance_matrix.py`](tests/test_acceptance_matrix.py) 与 [`docs/acceptance.md`](docs/acceptance.md)。
 - **W1 已补齐真实负例与防假通过证据**：AC-02 在 `gate0/w1-negative-merge2` 用官方 `sch_PrimitiveWire.create` 把 `DIV_MID` 误并入 `VIN`，`gbyz verify` 判 **FAIL / 退出 1**（targets/constraint PASS；3 项 unexpected_change + 2 项 net_membership_changed，missing=0）。AC-03 在真实副本调用 `updateAttribute` 得 `ok:true` 但重读 R1 仍 10k → **FAIL / 退出 1**。AC-04 真实 CLI 读取超时（`REQUEST_TIMEOUT`）→ **UNVERIFIED / 退出 2**（missing=4、violations=0）。AC-05 用真实改后快照 + 故意收紧的测试范围 → constraint **FAIL**；AC-06 真实快照重复运行两次报告字节一致。见 [`W1 误接线记录`](docs/w1-real-negative-2026-12-25.md)、[`W1 全量补全记录`](docs/w1-full-acceptance-2026-12-25.md) 与 [`w1-real-negative-summary.json`](gate0/evidence/w1-real-negative-summary.json)。
 - **W2 易用性已落地（0.1.0a1）**：不改变 v0.1 的判定语义与退出码，新增 JSON `diagnosis`（指出首个违例、违例计数、缺证与下一步核对建议）、`provenance`（三份输入路径/字节数/SHA-256 与不含 `--out` 的复现命令）、`gbyz verify --format md` 证据报告、JSON 模式的结构化错误 `gbyz.error.v0` 与 `--debug`。对 W1 真实数据重新生成 PASS/FAIL/UNVERIFIED 三份报告，重复运行字节一致；说明与边界见 [`W2 易用性记录`](docs/w2-usability-2026-12-25.md)。
 - **内部 Gate 0 已签核（2026-12-24）**：v1 的官方 `lceda-pro format validate` 原报 1 error / 1 warning / 1 info。已定位为参考生成器 A4 模板的悬空 OBJ 引用与缺 `CANVAS`；仅修这两处格式的 v2 候选重开并通过严格官方校验（`--fail-on-problem` 退出 0，0 error / 0 warning，余 1 条跨文档 `REF_UNVERIFIABLE` info），电气内容未改。见 [格式修补记录](docs/gate0-format-remediation-2026-12-24.md) 与 [Gate 0 技术取证结果](docs/gate0-result-2026-12-24.md)。上游生成器缺陷未修，v1 仍保留为失败基线。
@@ -47,9 +48,9 @@ AI Agent 或脚本改完原理图后，`invoke` 返回 `ok:true` 只说明代码
 
 证据不足绝不判通过。核心判定不依赖大模型。
 
-## 快速开始（Windows / PowerShell，当前 0.1.0a4）
+## 快速开始（Windows / PowerShell，当前 0.1.0a5）
 
-> **a4 版本提示**：下列快速开始的 W4 命令使用带真实导线证据的快照。更下方标为 W1 的历史命令属 0.1.0a2；旧快照没有 `wires`，用当前 a4 直接运行会因缺证判 UNVERIFIED，历史证据原样保留、不要覆盖。当前版本的 W4 命令见 [`W4 导线证据记录`](docs/w4-wire-evidence-2026-12-25.md)。a4 相对 a3 只收紧契约字段校验，合法样例的 PASS/FAIL 命令与输出含义不变。
+> **a5 版本提示**：下列快速开始的 W4 命令使用带真实导线证据的快照。更下方标为 W1 的历史命令属 0.1.0a2；旧快照没有 `wires`，用当前 0.1.0a5 直接运行会因缺证判 UNVERIFIED，历史证据原样保留、不要覆盖。W10 相对 a4 只修正约束求值把非实数异常漏成 `error.kind=internal` 的归类，合法样例的 PASS/FAIL 命令与输出含义不变；W8 的 a4 契约字段护栏保留。当前版本的 W4 命令见 [`W4 导线证据记录`](docs/w4-wire-evidence-2026-12-25.md)。
 
 仓库根目录执行：
 
@@ -57,7 +58,7 @@ AI Agent 或脚本改完原理图后，`invoke` 返回 `ok:true` 只说明代码
 python -m pip install wheel
 python -m pip install -e . --no-build-isolation
 
-# 46 个测试：W9 验收矩阵 + W8 契约护栏 + W5 真实异常证据 + W4 导线证据 + 合成护栏 + W3 MCP
+# 49 个测试：W10 算术边界 + W9 验收矩阵 + W8 契约护栏 + W5 真实异常证据 + W4 导线证据 + 合成护栏 + W3 MCP
 python -m unittest discover -s tests -v
 
 # W9：一条命令复跑 14 条真实 CLI 验收用例，预期末行 MATRIX OK: 14/14 passed
@@ -184,6 +185,7 @@ AC-05 约束失败（预期 FAIL，退出码 1；真实改后快照 + 测试夹�
 │  ├─ w7-final-demo-2026-12-25.md       # W7：v0.1.0a3 最终演示刷新
 │  ├─ w8-contract-guard-2026-12-25.md   # W8：v0.1.0a4 契约字段护栏收紧
 │  ├─ w9-acceptance-matrix-2026-12-25.md # W9：14 条可执行验收矩阵
+│  ├─ w10-arithmetic-boundary-2026-12-25.md # W10：v0.1.0a5 非实数求值归为 UNVERIFIED 缺证
 │  └─ report/                          # 实施思路与验证计划 v0.1（规划稿）
 ├─ demo/
 │  ├─ README.md                          # 视频说明与统一话题（含章节、复现、边界）
@@ -202,7 +204,7 @@ AC-05 约束失败（预期 FAIL，退出码 1；真实改后快照 + 测试夹�
 │  └─ contracts/                       # 可运行契约样例
 ├─ gate0/                              # 赛事期间新建的试验工程、原始快照、证据
 ├─ src/gbyz/                          # v0.1 alpha 实现
-└─ tests/                             # 46 个 unittest（W9 后，含 8 个 MCP 协议测试）
+└─ tests/                             # 49 个 unittest（W10 后，含 8 个 MCP 协议测试）
 ```
 
 ## 权威依据与边界

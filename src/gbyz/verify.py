@@ -77,7 +77,14 @@ def _apply_bin(op: ast.operator, left: float, right: float) -> float:
     if isinstance(op, ast.Pow):
         if abs(right) > 1000:
             raise OverflowError("指数过大")
-        return left**right
+        value = left**right
+        if isinstance(value, complex):
+            # Python returns a complex number for e.g. (-1) ** 0.5. This is
+            # not a real-valued constraint result; leave it as an evaluation
+            # gap (UNVERIFIED) instead of letting a TypeError escape as an
+            # internal-error response.
+            raise ValueError("乘方结果为非实数（负数不能取非整数次幂）")
+        return value
     raise ValueError(f"不支持的运算符 {type(op).__name__}")
 
 

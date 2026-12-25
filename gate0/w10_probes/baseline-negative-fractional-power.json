@@ -1,0 +1,30 @@
+{
+  "schema": "gbyz.w10.baseline-probe.v0",
+  "head": "c8e8ef2",
+  "version": "0.1.0a4",
+  "command": [
+    "python",
+    "-m",
+    "gbyz",
+    "verify",
+    "--before",
+    "gate0/w4_probes/snapshots/before.snapshot.json",
+    "--after",
+    "gate0/w4_probes/snapshots/after.snapshot.json",
+    "--contract",
+    "gate0/w10_probes/negative-fractional-power.contract.json",
+    "--format",
+    "json"
+  ],
+  "exit_code": 3,
+  "stdout": {
+    "error": {
+      "kind": "internal",
+      "message": "must be real number, not complex"
+    },
+    "exit_code": 3,
+    "ok": false,
+    "schema": "gbyz.error.v0"
+  },
+  "stderr": ""
+}

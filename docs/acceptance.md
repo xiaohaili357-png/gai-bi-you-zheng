@@ -1,6 +1,6 @@
-# v0.1 验收表（2026-12-25，W9 可执行验收矩阵）
+# v0.1 验收表（2026-12-25，W10 契约算术边界）
 
-> **当前版本 0.1.0a4（W8 契约护栏收紧、W9 可执行验收矩阵；判定规则不变）**：W4 补上 W1 暴露的导线盲区；W5 用真实官方 API 响应补齐错单位与目标字段缺失两类异常输入，判定代码与退出码不变；W6 只补许可、演示说明与最终干净克隆复验；W7 只刷新最终演示回放（录制版本为 a3）；W8 收紧契约作者输入校验：未知字段、缺少 `constraints`、非文本 `description` 一律结构化 ERROR/3，不再静默忽略，正例/负例的 PASS/FAIL 结论不变，版本升到 a4；W9 把既有真实快照、W8 契约负例与输入错误收拢为 14 条一键复跑的验收矩阵，不改核心判定。W0–W3 的记录与原始快照按当时版本保留；旧快照没有 `wires`，当前 a4 下会缺证判 UNVERIFIED，不作为当前 PASS 证据。W5、W6、W7、W8、W9 验收见文末。
+> **当前版本 0.1.0a5（W10 契约算术边界、W9 可执行验收矩阵、W8 契约护栏；判定规则不变）**：W4 补上 W1 暴露的导线盲区；W5 用真实官方 API 响应补齐错单位与目标字段缺失两类异常输入；W6 只补许可、演示说明与最终干净克隆复验；W7 只刷新最终演示回放（录制版本为 a3）；W8 收紧契约作者输入校验：未知字段、缺少 `constraints`、非文本 `description` 一律结构化 ERROR/3，不再静默忽略，版本升到 a4；W9 把既有真实快照、W8 契约负例与输入错误收拢为 14 条一键复跑的验收矩阵；W10 修正约束算术求值边界：语法合法但代入后得非实数（`(-1) ** 0.5`）时旧 a4 冒泡为 `error.kind=internal`，现在判 **UNVERIFIED / 2**，`missing_evidence=1, violations=0`，非负底数 `4 ** 0.5 = 2 V` 的合法控制例仍 PASS / 0，版本升到 a5。W0–W3 的记录与原始快照按当时版本保留；旧快照没有 `wires`，当前 a5 下会缺证判 UNVERIFIED，不作为当前 PASS 证据。W5–W10 验收见文末。
 
 > 更新：2026-12-25（W5）。**真实证据闭环：AC-01 改值 PASS、AC-02 误接线 FAIL、AC-03 假回执 FAIL、AC-04 CLI 超时 UNVERIFIED；W5 再补真实错单位 FAIL 与真实目标字段缺失 UNVERIFIED。** AC-05 用真实改后快照 + 故意收紧的测试验收带（非工程规格）；AC-06 用真实快照重复运行一致；合成单测仍保留并明确标注，不冒充真实 EDA 响应。
 >
@@ -23,7 +23,7 @@
 | AC-05 | R1 目标值确实改对了，但按契约公式复算，分压输出超出给定范围 | `FAIL` / 退出 1 | 目标改变项存在，但约束不满足；整体仍为 FAIL，并展示代入值与计算过程 | **真实改后快照 + 测试夹具**：`examples/contracts/w1-ac05-tight-bound.json` 故意把范围收紧为 [3.0,3.6] V（非工程规格）；target PASS、constraint FAIL（4 V 超界）、unexpected=0、violations=1、退出1；报告含 substitution。 |
 | AC-06 | 将同样的输入重新排序或重复运行两次 | 判定一致 | 规范化差异与判定相同；只有时间、耗时等运行信息可变 | **真实快照重复运行通过**：同一 before/after/contract 连续 `--format json` 两次，均退出0、报告字节一致（SHA-256 `B3DB4B75…54C7`）。合成重排单测仍通过。 |
 
-活动规则至少要求 3 个可运行测试案例。W9 后当前可重复运行的自动测试共 **46 个**通过（W9 新增 3 项验收矩阵/运行器回归；W8 当时 43 个；W5 当时 39 个；见 `python -m unittest discover -s tests -v`）；AC-01～AC-04 另有真实 EDA/CLI 证据，W5 另补真实错单位/缺目标字段两类异常响应，AC-05/AC-06 分别使用真实快照+测试验收带与真实快照重复运行。合成单测仍是护栏，不作为真实 EDA 证据。
+活动规则至少要求 3 个可运行测试案例。W10 后当前可重复运行的自动测试共 **49 个**通过（W10 新增 3 项算术边界/CLI 回归；W9 当时 46、W8 当时 43、W5 当时 39；见 `python -m unittest discover -s tests -v`）；AC-01～AC-04 另有真实 EDA/CLI 证据，W5 另补真实错单位/缺目标字段两类异常响应，AC-05/AC-06 分别使用真实快照+测试验收带与真实快照重复运行。合成单测仍是护栏，不作为真实 EDA 证据。
 
 ## v0.1 完成定义（DoD）
 
@@ -163,3 +163,16 @@ W9 把分散在 W1–W8 的真实快照、真实异常快照与 W8 契约负例�
 | W9-M14 | 输入错误：契约文件不存在 | ERROR / 3，无 verdict，消息含「无法读取契约」，error.kind=contract |
 
 实测：运行 14/14 全过（[`w9-acceptance-matrix.txt`](../gate0/evidence/w9-acceptance-matrix.txt) / [`.json`](../gate0/evidence/w9-acceptance-matrix.json)）；新增 3 个测试后完整 unittest **46 个通过**（[`w9-unittest.txt`](../gate0/evidence/w9-unittest.txt)）；`run_demo.py` 与 `run_mcp_smoke.py` 仍 exit 0。矩阵只复验已有证据与 W8 负例，不新增 EDA 写入或电气结论；M08–M14 是契约/输入错误 fixture，不冒充 EDA 实测；仍未接入模型、多厂商、PCB/DRC、SPICE、BOM 制造或真实器件签核，官方提交仍由负责人完成。文件清单与哈希见 [`w9-manifest.json`](../gate0/evidence/w9-manifest.json)。
+
+## W10 契约算术边界（2026-12-25，v0.1.0a5，只修异常归类）
+
+W10 针对约束表达式的一个求值缺口：`expr: "vin ** 0.5"` 配 `inputs: {"vin": "-1 V"}` 语法合法、字段校验通过，但结果不是实数。旧 `0.1.0a4`（提交 `c8e8ef2`）在 `math.isfinite(complex)` 处抛 `TypeError: must be real number, not complex`，CLI 将其包装为 `error.kind=internal` / exit 3；现在 `verify._apply_bin` 明确把 complex 转成 `ValueError("乘方结果为非实数（负数不能取非整数次幂）")`，进入既有的约束求值缺证分支。详见 [`W10 契约算术边界记录`](w10-arithmetic-boundary-2026-12-25.md)。
+
+| 编号 | 输入 / 场景 | 实测结果（v0.1.0a5，真实 W4 before/after 快照） |
+|---|---|---|
+| W10-A1 | `w10_probes/negative-fractional-power.contract.json`：`expr="vin ** 0.5"`, `inputs.vin="-1 V"` | **UNVERIFIED / 2**，`violations=0`、`missing_evidence=1`；constraint 消息「约束无法计算: 乘方结果为非实数（负数不能取非整数次幂）」；缺证路径 `constraint.vout_nominal.evaluation`；无 error envelope，stderr 空。见 [`w10-nonreal-power.json`](../gate0/evidence/w10-nonreal-power.json)。 |
+| W10-A2 | `w10_probes/nonnegative-fractional-power.contract.json`：同式 `vin="4 V"`，range `["2 V","2 V"]` | **PASS / 0**，constraint PASS：`vout_nominal = 2 V 在 [2, 2] V 内（4 ** 0.5 = 2 V）`，missing 0。见 [`w10-valid-fractional-power.json`](../gate0/evidence/w10-valid-fractional-power.json)。 |
+| W10-A3 | 修复前基线 `c8e8ef2` / `0.1.0a4` 对 W10-A1 fixture 的同一 CLI 调用 | exit **3**、`gbyz.error.v0`、`error.kind="internal"`、无 verdict；只作反证保留，不计作当前通过。见 [`baseline-negative-fractional-power.json`](../gate0/w10_probes/baseline-negative-fractional-power.json)。 |
+| W10-A4 | 全量回归 | **49 个 unittest OK**（3.376 s，[`w10-unittest.txt`](../gate0/evidence/w10-unittest.txt)）；`run_demo.py` exit 0（`DEMO OK`）；`run_mcp_smoke.py` exit 0（`isError=false`）；W9 14 条验收矩阵重跑 **14/14 passed, 0 mismatch**（[`w10-acceptance-matrix.txt`](../gate0/evidence/w10-acceptance-matrix.txt)）；`gbyz --version` 输出 `0.1.0a5`。 |
+
+W10 的边界：只处理此类“结果非实数”的约束求值缺口；不扩大算术语法，不改 `bad/unknown unit → UNVERIFIED`、W8 未知字段/缺 constraints → ERROR / 3 的护栏，不改合法 W4 PASS/FAIL 结果、快照 schema 或 MCP 协议。W9 的 `acceptance-matrix.v1.json` / `w9-manifest.json` 与 `version_tested=a4` 原样保留，W10 用新证据回归；没有新 EDA 写入或电气结论，W7 视频仍是 a3 录制而非 a5 新录。汇总与哈希见 [`w10-manifest.json`](../gate0/evidence/w10-manifest.json)。

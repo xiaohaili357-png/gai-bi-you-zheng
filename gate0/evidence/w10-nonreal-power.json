@@ -1,0 +1,140 @@
+{
+  "schema": "gbyz.w10.capture.v0",
+  "version": "0.1.0a5",
+  "contract": "gate0/w10_probes/negative-fractional-power.contract.json",
+  "exit_code": 2,
+  "stderr": "",
+  "stdout": {
+    "constraints": [
+      {
+        "expr": "vin ** 0.5",
+        "id": "vout_nominal",
+        "message": "约束无法计算: 乘方结果为非实数（负数不能取非整数次幂）",
+        "range": [
+          3.6,
+          4.4
+        ],
+        "status": "UNVERIFIED",
+        "unit": "V",
+        "value": null
+      }
+    ],
+    "contract_id": "w10-negative-fractional-power",
+    "diagnosis": {
+      "basis": "missing_evidence",
+      "headline": "没有确认的违例，但缺少 1 项证据：只能判 UNVERIFIED，不能判 PASS。",
+      "missing_by_side": {
+        "after": 1
+      },
+      "next_checks": [
+        "按 missing_evidence 的 path 补齐字段或输入后重跑；缺证不得判 PASS。"
+      ],
+      "primary": {
+        "code": "missing_evidence",
+        "message": "约束 vout_nominal 无法计算: 乘方结果为非实数（负数不能取非整数次幂）",
+        "path": "constraint.vout_nominal.evaluation",
+        "side": "after"
+      },
+      "schema": "gbyz.diagnosis.v0",
+      "violations_by_code": {}
+    },
+    "diff": {
+      "allowed_target_paths": [
+        "components.R1.props.Name"
+      ],
+      "changed": [
+        {
+          "after": "20k",
+          "before": "10k",
+          "path": "components.R1.props.Name"
+        }
+      ],
+      "net_membership_changes": [],
+      "unexpected": [],
+      "wire_changes": []
+    },
+    "evidence": {
+      "after": {
+        "documentType": 1,
+        "parentProjectUuid": "055e4042127e2a8a7c430441386c94de8805c2b2e72b5bc92683c1d83ebbe572",
+        "tabId": "fc92117542867b7a@055e4042127e2a8a7c430441386c94de8805c2b2e72b5bc92683c1d83ebbe572",
+        "uuid": "fc92117542867b7a"
+      },
+      "before": {
+        "documentType": 1,
+        "parentProjectUuid": "055e4042127e2a8a7c430441386c94de8805c2b2e72b5bc92683c1d83ebbe572",
+        "tabId": "fc92117542867b7a@055e4042127e2a8a7c430441386c94de8805c2b2e72b5bc92683c1d83ebbe572",
+        "uuid": "fc92117542867b7a"
+      }
+    },
+    "exit_code": 2,
+    "missing_evidence": [
+      {
+        "message": "约束 vout_nominal 无法计算: 乘方结果为非实数（负数不能取非整数次幂）",
+        "path": "constraint.vout_nominal.evaluation",
+        "side": "after"
+      }
+    ],
+    "provenance": {
+      "inputs": {
+        "after": {
+          "bytes": 4016,
+          "path": "C:\\Users\\31858\\Desktop\\jialichuangdasai\\gai-bi-you-zheng\\gate0\\w4_probes\\snapshots\\after.snapshot.json",
+          "sha256": "4d47b2955e471fd25331288f74f861c5f2ca830042565cd0e840ca9379e59527"
+        },
+        "before": {
+          "bytes": 4016,
+          "path": "C:\\Users\\31858\\Desktop\\jialichuangdasai\\gai-bi-you-zheng\\gate0\\w4_probes\\snapshots\\before.snapshot.json",
+          "sha256": "b620b36199e3b991f60d5fc8e70199a1c76a6794282c855da3bed3955fedaac9"
+        },
+        "contract": {
+          "bytes": 738,
+          "path": "C:\\Users\\31858\\Desktop\\jialichuangdasai\\gai-bi-you-zheng\\gate0\\w10_probes\\negative-fractional-power.contract.json",
+          "sha256": "016d2f8b79ee7dde0cc78bc3fd54c95a99775c4a38cdc0319a4f3b13ab656431"
+        }
+      },
+      "reproduce": {
+        "argv": [
+          "gbyz",
+          "verify",
+          "--before",
+          "C:\\Users\\31858\\Desktop\\jialichuangdasai\\gai-bi-you-zheng\\gate0\\w4_probes\\snapshots\\before.snapshot.json",
+          "--after",
+          "C:\\Users\\31858\\Desktop\\jialichuangdasai\\gai-bi-you-zheng\\gate0\\w4_probes\\snapshots\\after.snapshot.json",
+          "--contract",
+          "C:\\Users\\31858\\Desktop\\jialichuangdasai\\gai-bi-you-zheng\\gate0\\w10_probes\\negative-fractional-power.contract.json",
+          "--format",
+          "json"
+        ],
+        "command": "gbyz verify --before C:\\Users\\31858\\Desktop\\jialichuangdasai\\gai-bi-you-zheng\\gate0\\w4_probes\\snapshots\\before.snapshot.json --after C:\\Users\\31858\\Desktop\\jialichuangdasai\\gai-bi-you-zheng\\gate0\\w4_probes\\snapshots\\after.snapshot.json --contract C:\\Users\\31858\\Desktop\\jialichuangdasai\\gai-bi-you-zheng\\gate0\\w10_probes\\negative-fractional-power.contract.json --format json"
+      },
+      "tool": "gbyz",
+      "version": "0.1.0a5"
+    },
+    "schema": "gbyz.result.v0",
+    "summary": {
+      "constraints": 1,
+      "constraints_failed": 0,
+      "missing_evidence": 1,
+      "targets": 1,
+      "targets_failed": 0,
+      "unexpected_changes": 0,
+      "violations": 0
+    },
+    "targets": [
+      {
+        "after": "20k",
+        "before": "10k",
+        "field": "value",
+        "from": "10k",
+        "path": "components.R1.props.Name",
+        "reason": "目标变化符合契约",
+        "ref": "R1",
+        "status": "PASS",
+        "to": "20k"
+      }
+    ],
+    "verdict": "UNVERIFIED",
+    "violations": []
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "schema": "gbyz.w10.arithmetic-boundary-manifest.v0",
+  "date": "2026-12-25",
+  "version": "0.1.0a5",
+  "baseline_commit": "c8e8ef2",
+  "scope": "Constraint arithmetic domain: valid syntax evaluating to a non-real complex number is UNVERIFIED missing-evidence (exit 2), not internal error; legal real fractional power still PASS. No EDA writes, no contract schema or verdict semantics change.",
+  "root_cause": "src/gbyz/verify.py _apply_bin returned left**right; (-1)**0.5 is complex and math.isfinite raised TypeError -> gbyz.error.v0 internal exit 3 in a4.",
+  "fix": "_apply_bin checks isinstance(value, complex) and raises ValueError with the non-real-result message; existing constraint-evaluation gap branch records missing_evidence and returns UNVERIFIED.",
+  "cases": [
+    {
+      "id": "W10-A1",
+      "name": "negative fractional power -> constraint evaluation gap",
+      "exit": 2,
+      "verdict": "UNVERIFIED",
+      "violations": 0,
+      "missing_evidence": 1,
+      "constraint_status": "UNVERIFIED",
+      "constraint_message": "约束无法计算: 乘方结果为非实数（负数不能取非整数次幂）",
+      "missing_path": "constraint.vout_nominal.evaluation",
+      "has_error_envelope": false,
+      "stderr_empty": true
+    },
+    {
+      "id": "W10-A2",
+      "name": "non-negative fractional power real control",
+      "exit": 0,
+      "verdict": "PASS",
+      "violations": 0,
+      "missing_evidence": 0,
+      "constraint_status": "PASS",
+      "constraint_message": "vout_nominal = 2 V 在 [2, 2] V 内（4 ** 0.5 = 2 V）"
+    },
+    {
+      "id": "W10-A3",
+      "name": "baseline a4 negative fractional power -> internal error (counter-evidence only)",
+      "exit": 3,
+      "schema": "gbyz.error.v0",
+      "error_kind": "internal",
+      "has_verdict": false,
+      "baseline_only": true
+    }
+  ],
+  "unit_tests": {
+    "exit": 0,
+    "count": 49,
+    "ok": true,
+    "time_seconds": 3.376
+  },
+  "regression": {
+    "acceptance_matrix": {
+      "exit": 0,
+      "passed": 14,
+      "total": 14,
+      "failed": 0,
+      "note": "W9 matrix manifest keeps version_tested=a4; rerun unmodified under a5 yields 14/14"
+    },
+    "run_demo_exit": 0,
+    "mcp_smoke_exit": 0,
+    "version_output": "0.1.0a5"
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 24446,
+      "sha256": "a30e96c3638fb83f9895f37fe09f2cd4fdf6e7e161d876902008b93f90537971"
+    },
+    {
+      "path": "docs/acceptance.md",
+      "bytes": 28784,
+      "sha256": "6bc252d1615cd0df403f8d7709a74507e9142e7b3f4c929e6d8f19aa87ba10ba"
+    },
+    {
+      "path": "docs/w10-arithmetic-boundary-2026-12-25.md",
+      "bytes": 5736,
+      "sha256": "284dfb95faf4c2959f588dd60ed8d4da6d9f01a24528dc037be2e1201e3840ac"
+    },
+    {
+      "path": "src/gbyz/verify.py",
+      "bytes": 17601,
+      "sha256": "f3ebfe04c9a1d833dd4338ad0f3f19eef906e48111af959ce509269d22fcf07e"
+    },
+    {
+      "path": "src/gbyz/__init__.py",
+      "bytes": 774,
+      "sha256": "bb6bd618338ad31b23d9d5ed7d15a1a163f4414f30093ecc5158a294fbbc2f08"
+    },
+    {
+      "path": "tests/test_verifier.py",
+      "bytes": 29215,
+      "sha256": "61b1d8756018ab562d01411ce1449b49abbfd2e6ad293d7956f3ef6b4c60c2e5"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 464,
+      "sha256": "097450602e6268b4f9e112ce06b93fb5e36f648748fa301a858f3a027deae276"
+    },
+    {
+      "path": "gate0/w10_probes/capture_w10.py",
+      "bytes": 3579,
+      "sha256": "d9f8e714f58b98fcbfb204cf05b3cea80cddce731513900187c65629802b4b6c"
+    },
+    {
+      "path": "gate0/w10_probes/baseline-negative-fractional-power.json",
+      "bytes": 657,
+      "sha256": "c00069480abbcf8cee6451d63440eb44cb4346e09f4ff8f184a5e64f757de926"
+    },
+    {
+      "path": "gate0/w10_probes/negative-fractional-power.contract.json",
+      "bytes": 738,
+      "sha256": "016d2f8b79ee7dde0cc78bc3fd54c95a99775c4a38cdc0319a4f3b13ab656431"
+    },
+    {
+      "path": "gate0/w10_probes/nonnegative-fractional-power.contract.json",
+      "bytes": 747,
+      "sha256": "b584d84bbda43e7a654f76e39222832784979bf5afbff86084d6e2f92c9a4578"
+    },
+    {
+      "path": "gate0/evidence/w10-nonreal-power.json",
+      "bytes": 5132,
+      "sha256": "cf7b884c1a57ab0c253c9cf8e5ad7234680daf291a6fcdd1a3791a4d01dae6ca"
+    },
+    {
+      "path": "gate0/evidence/w10-valid-fractional-power.json",
+      "bytes": 4711,
+      "sha256": "e9a565baaedf2b3dd207f16b292cfe05228a39e89ab2a98c27aad540eb1c34da"
+    },
+    {
+      "path": "gate0/evidence/w10-unittest.txt",
+      "bytes": 7215,
+      "sha256": "97bbaf1ae8bbad7b3886e44447ff67315df43654ce482b5848ec5955dda3f03b"
+    },
+    {
+      "path": "gate0/evidence/w10-version.txt",
+      "bytes": 9,
+      "sha256": "2939ea67502a6c367b46207a887b0ca5eeaa8a8801bf674dcb968e7ef9805f03"
+    },
+    {
+      "path": "gate0/evidence/w10-run-demo.txt",
+      "bytes": 6490,
+      "sha256": "a5c896877acbfc6127310159e00d514720f390cd914f5258df68938143af4e9a"
+    },
+    {
+      "path": "gate0/evidence/w10-mcp-smoke.txt",
+      "bytes": 384,
+      "sha256": "feb2936d668ebaeaaf59dbd0d325c901d15879b5315f0873c663aaf4208f5d7a"
+    },
+    {
+      "path": "gate0/evidence/w10-acceptance-matrix.txt",
+      "bytes": 1550,
+      "sha256": "a95ee9a8e8505828b53d1abd352cababd3dd4c5fddd4b2187e20cb8e421a2cb2"
+    },
+    {
+      "path": "gate0/evidence/w10-acceptance-matrix.json",
+      "bytes": 6306,
+      "sha256": "ac0742d414e72ca5e7a308935fb68934401f360e50e568ee0c00cfee16c29f96"
+    }
+  ]
+}

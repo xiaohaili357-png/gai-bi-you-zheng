@@ -1,0 +1,27 @@
+{
+  "schema": "gbyz.contract.v0",
+  "id": "w10-nonnegative-fractional-power",
+  "description": "W10 control: the same fractional power with a non-negative base is a valid arithmetic constraint and must still PASS.",
+  "targets": [
+    {
+      "ref": "R1",
+      "field": "value",
+      "from": "10k",
+      "to": "20k"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "vout_nominal",
+      "expr": "vin ** 0.5",
+      "inputs": {
+        "vin": "4 V"
+      },
+      "range": [
+        "2 V",
+        "2 V"
+      ],
+      "description": "测试夹具范围：12 V 是契约给定标称值，未由电源实测；[3.6, 4.4] V 是围绕理想 4.0 V 的 ±10% 验收带，不代表器件或系统规格签核。"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+改必有证 · 验收矩阵 | 版本 0.1.0a4 | 14 例
+[OK] M01 exit=0  verdict=PASS       | AC-01 真实改值 → PASS / 0
+[OK] M02 exit=1  verdict=FAIL       | AC-02 真实误接线 → FAIL / 1（12 条违例）
+[OK] M03 exit=1  verdict=FAIL       | W4 真实多余导线（四个引脚网不变）→ FAIL / 1（2 条违例）
+[OK] M04 exit=0  verdict=PASS       | AC-01 关闭重开后快照 → PASS / 0
+[OK] M05 exit=1  verdict=FAIL       | W5 真实错单位 20 kF → FAIL / 1（1 违例、1 缺证）
+[OK] M06 exit=2  verdict=UNVERIFIED | W5 真实缺目标字段（官方移除 R1）→ UNVERIFIED / 2
+[OK] M07 exit=2  verdict=UNVERIFIED | AC-04 真实 CLI 超时旧快照 → UNVERIFIED / 2（缺证 5，含缺 wires）
+[OK] M08 exit=3  ERROR(contract)    | W8 顶层 constrains 拼写错误 → ERROR / 3，无 verdict
+[OK] M09 exit=3  ERROR(contract)    | W8 target 未知字段 ref_typo → ERROR / 3，无 verdict
+[OK] M10 exit=3  ERROR(contract)    | W8 constraint 未知字段 range_typo → ERROR / 3，无 verdict
+[OK] M11 exit=3  ERROR(contract)    | W8 缺少 constraints 键 → ERROR / 3，无 verdict
+[OK] M12 exit=3  ERROR(contract)    | W8 description 不是字符串 → ERROR / 3，无 verdict
+[OK] M13 exit=0  verdict=PASS       | W8 显式空约束 constraints: [] → PASS / 0（约束数 0）
+[OK] M14 exit=3  ERROR(contract)    | 契约文件不存在 → ERROR / 3（输入/契约错误独立路径）
+MATRIX OK: 14/14 passed; 0 mismatch
+结果已写入: gate0/evidence/w10-acceptance-matrix.json
