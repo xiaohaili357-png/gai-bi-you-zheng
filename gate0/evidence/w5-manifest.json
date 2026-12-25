@@ -1,0 +1,194 @@
+{
+  "schema": "gbyz.w5.evidence-manifest.v0",
+  "version": "0.1.0a3",
+  "scope": "W5 real API abnormal-response evidence: invalid unit and missing target component field, over existing 0.1.0a3 verdict code; no code semantic change",
+  "evidence": {
+    "w5-bad-unit-verify.json": {
+      "bytes": 4173,
+      "sha256": "2d18224b5029043184638d51d7e7cfe5ed8d1e6c4a6ab426f936ec0a80db7921"
+    },
+    "w5-bad-unit-verify.md": {
+      "bytes": 1774,
+      "sha256": "81d0cfd1f6edf001df206fec4aedd8e211a67d5749d12a5a401cd4a4a26341f9"
+    },
+    "w5-bad-unit-verify.stdout": {
+      "bytes": 7884,
+      "sha256": "ba0a65c1b606f1d10fd5e002b44e0532f48f837a95be04977f5210ed26b33c10"
+    },
+    "w5-bad-unit-reopen-verify.json": {
+      "bytes": 4176,
+      "sha256": "b651db9371d20cdf919543bce53e362f312af9348c3b948f45f3b0915d906179"
+    },
+    "w5-bad-unit-reopen-verify.stdout": {
+      "bytes": 7890,
+      "sha256": "2a3537f258ed1d879d7abd96bba57083aa322f5e989fda6a265d8b3df128a7e0"
+    },
+    "w5-removed-r1-verify.json": {
+      "bytes": 6719,
+      "sha256": "e8b953c1b03d5ad8353d7a95286575bc0067176236e1ba83003413b57380c334"
+    },
+    "w5-removed-r1-verify.md": {
+      "bytes": 1678,
+      "sha256": "2228aca1267f7d5c3d23156603378a95948c8c993d3373a0c08f41d6937da5a0"
+    },
+    "w5-removed-r1-verify.stdout": {
+      "bytes": 13104,
+      "sha256": "b30cc861753fcecfbd4f250dad71d70a7f53f687079f768ea8bae80c85493cd9"
+    },
+    "w5-removed-r1-reopen-verify.json": {
+      "bytes": 6722,
+      "sha256": "3d4ca8b6604c703e47017c68a0c4dff9f044aacf9266fc7ba1c579a6c8eadff7"
+    },
+    "w5-removed-r1-reopen-verify.stdout": {
+      "bytes": 13110,
+      "sha256": "1500bd2727bfbff03ca58fd027960937c61e833198d898645b7f55422ea49ea4"
+    },
+    "w5-unittest.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "probes": {
+    "gate0/w5_probes/bad-unit-after.snapshot.json": {
+      "bytes": 4018,
+      "sha256": "1b6176a94649fb1f13703d4ed2360a2936cf184e11bd0a4224d630d15c15206a"
+    },
+    "gate0/w5_probes/bad-unit-open-p1.json": {
+      "bytes": 4865,
+      "sha256": "162b7fc80a1bb3045794f7aee812a545e06ba100a755c1af3eeba64e7898ff3a"
+    },
+    "gate0/w5_probes/bad-unit-open.json": {
+      "bytes": 253,
+      "sha256": "8bc5bde5f496378e9c2247b0a074e89938e45f5b262d76020ad6d4d35fea5197"
+    },
+    "gate0/w5_probes/bad-unit-reopen-evidence.json": {
+      "bytes": 7443,
+      "sha256": "391af6593035c900ee0a43812618b30acf5dc907e09378b3cc3a906fc75cf11f"
+    },
+    "gate0/w5_probes/bad-unit-reopen-open-p1.json": {
+      "bytes": 4865,
+      "sha256": "7108962bd55f1f467f3455795c4972c7ee78df49fe8a800af33acd46cdf725e9"
+    },
+    "gate0/w5_probes/bad-unit-reopen-open.json": {
+      "bytes": 253,
+      "sha256": "465f25f2cdd80099862c3f82a26865839f5f303acaf97c1108b72ecfcaadcbc1"
+    },
+    "gate0/w5_probes/bad-unit-reopen.snapshot.json": {
+      "bytes": 4016,
+      "sha256": "29a5afb0b2d8544e95258e6bd40b851fae79ae3e0f3941ddadd42d163562460c"
+    },
+    "gate0/w5_probes/bad-unit-update-response.json": {
+      "bytes": 9421,
+      "sha256": "0f36b8bca9aca9acad4ec966d17a8e7c6de3443633bf03a4a47587daa1d71151"
+    },
+    "gate0/w5_probes/build_bad_unit_snapshot.py": {
+      "bytes": 1159,
+      "sha256": "aef5bb1c42ebdd242d42d9f0aa261bba2e8ab0e53c257de1207b14bc1912545e"
+    },
+    "gate0/w5_probes/build_removed_r1_snapshot.py": {
+      "bytes": 1092,
+      "sha256": "1c19417b408c2e7c731296bf313dd14f60100755abac0bec6eddabce0e17f367"
+    },
+    "gate0/w5_probes/clear-r1-properties.js": {
+      "bytes": 1382,
+      "sha256": "872ee6521e9042bb5d67100b26a3bcc37ca795cd6e1a562bac076485e98cb637"
+    },
+    "gate0/w5_probes/empty-open-p1.json": {
+      "bytes": 4865,
+      "sha256": "a6724ab4ec56c9299d39d06083f6a5684d9ec6bc5cb5c9eb30c3f34f3c27fcc0"
+    },
+    "gate0/w5_probes/empty-open.json": {
+      "bytes": 256,
+      "sha256": "485ea52b7795dbec325fb7bc4a962b4064dc4ca5baee67398307f53a7f21d32c"
+    },
+    "gate0/w5_probes/empty-update-response.json": {
+      "bytes": 9152,
+      "sha256": "c5da210d5e896fb2f3cb499cce324b9909a72a948bb43f6f090b6541d00ab198"
+    },
+    "gate0/w5_probes/make_w5_manifest.py": {
+      "bytes": 2261,
+      "sha256": "1115b8b13d634409444c21c98e9ba6d14f14dfc85ee0f13d03f7c8a1a38a2b37"
+    },
+    "gate0/w5_probes/missing-open-p1.json": {
+      "bytes": 4865,
+      "sha256": "9acdb5636ef2300533dc6cbe970ff9a29b368c000000d72db489cacf110428ed"
+    },
+    "gate0/w5_probes/missing-open.json": {
+      "bytes": 257,
+      "sha256": "fe80022791d63653a7071db47fdea688a6be96a35fda01d6b7e3b0b2925cc2e7"
+    },
+    "gate0/w5_probes/missing-update-response.json": {
+      "bytes": 9402,
+      "sha256": "dc5ffd3664fb9846499149caa9ea60d1dddfb83c4d6e9f0931fc149a45d823af"
+    },
+    "gate0/w5_probes/read-evidence.js": {
+      "bytes": 411,
+      "sha256": "354406290e63bd21d55eeba5172d3b6e84b4869ee4a204c4ebf28f03fc5f2e80"
+    },
+    "gate0/w5_probes/remove-r1-name.js": {
+      "bytes": 1772,
+      "sha256": "d22c613a759c19aededfee88d345af97e4ddb3faa0d11d3e12dd11e96f4c1a63"
+    },
+    "gate0/w5_probes/remove-r1.js": {
+      "bytes": 1404,
+      "sha256": "f0d4b71458bcb96627d1562c491e2f7746a148944376cbb4ac22af0582db90b2"
+    },
+    "gate0/w5_probes/removed-open-p1.json": {
+      "bytes": 4865,
+      "sha256": "d4d185a6379050b590c78dc3d5bad40b8348a2c9080fc622129c2388e6dea7e0"
+    },
+    "gate0/w5_probes/removed-open.json": {
+      "bytes": 256,
+      "sha256": "ccc2d0f425c89bbb132c8ae887ce34406c12c8ef758856f3789a618549a62e23"
+    },
+    "gate0/w5_probes/removed-r1-after.snapshot.json": {
+      "bytes": 3122,
+      "sha256": "ae16b502eb9ec7ffa0817b3c7971bb1482d9e3d1f1f3f4fbe5a43fb72bfdc996"
+    },
+    "gate0/w5_probes/removed-r1-reopen.snapshot.json": {
+      "bytes": 3120,
+      "sha256": "3df09306d4a448ddc6b90c6e151332709ba68e845f7de8866d25d150a45f200c"
+    },
+    "gate0/w5_probes/removed-r1-response.json": {
+      "bytes": 6726,
+      "sha256": "bfc00c8655d811c4323e9db2e885ba5e0d6be7f860bef6ab912caeefa05f7c12"
+    },
+    "gate0/w5_probes/removed-reopen-evidence.json": {
+      "bytes": 5581,
+      "sha256": "69572c37e62c4a882b2793e06893bd434144c6f56e36823efd87ea5d3ef9cc8d"
+    },
+    "gate0/w5_probes/removed-reopen-open-p1.json": {
+      "bytes": 4865,
+      "sha256": "5ee95337a6d3fb2b7aacb7a25fc07e19045939b4dfb9bde896e7f1ed491ebe5b"
+    },
+    "gate0/w5_probes/removed-reopen-open.json": {
+      "bytes": 255,
+      "sha256": "aaf4eeefb90438086f7ac3b88e8cb0b89f3bb875b592d9e4a960b35e2a18a250"
+    },
+    "gate0/w5_probes/set-r1-invalid-unit.js": {
+      "bytes": 1828,
+      "sha256": "3e134daa98c2bede378ee5f04c15728cb51a5597766447cb9d180a5a5c38d814"
+    },
+    "tests/test_w5_real.py": {
+      "bytes": 3228,
+      "sha256": "9a979d6a448457c3cc668e4e2c8fc6c6723b2d5349daed09ab290d04441d25ef"
+    },
+    "docs/w5-abnormal-evidence-2026-12-25.md": {
+      "bytes": 5512,
+      "sha256": "c7015b77403254d9e515693ba9d9ebbda661616d10c52363fc65246cbba58035"
+    }
+  },
+  "unittest_total": 39,
+  "unittest_passed": 39,
+  "exit_codes": {
+    "W5 bad unit FAIL": 1,
+    "W5 bad unit reopen FAIL": 1,
+    "W5 removed R1 UNVERIFIED": 2,
+    "W5 removed R1 reopen UNVERIFIED": 2
+  },
+  "not_counted_attempts": [
+    "gate0/w5-missing-name (Name omitted from update properties; editor restored 20k)",
+    "gate0/w5-empty-props (properties:{}; editor restored Name 20k)"
+  ],
+  "note": "W5 writes only in disposable copies; no change to main projects, verdict algorithm or exit codes."
+}

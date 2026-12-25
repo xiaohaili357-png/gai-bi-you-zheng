@@ -1,8 +1,8 @@
-# v0.1 验收表（2026-12-25 W4 导线证据补充）
+# v0.1 验收表（2026-12-25 W5 真实异常证据补充）
 
-> **当前版本 0.1.0a3（W4）**：W4 补上 W1 暴露的导线盲区。W0–W3 的记录与原始快照按当时版本保留；旧快照没有 `wires`，a3 下会缺证判 UNVERIFIED，不作为当前 PASS 证据。当前 W4 验收见文末，以及 [`W4 导线证据记录`](w4-wire-evidence-2026-12-25.md)。
+> **当前版本 0.1.0a3（W5）**：W4 补上 W1 暴露的导线盲区；W5 又用真实官方 API 响应补齐错单位与目标字段缺失两类异常输入，判定代码与退出码不变。W0–W3 的记录与原始快照按当时版本保留；旧快照没有 `wires`，a3 下会缺证判 UNVERIFIED，不作为当前 PASS 证据。W5 验收见文末，以及 [`W5 异常响应记录`](w5-abnormal-evidence-2026-12-25.md)。
 
-> 更新：2026-12-25（W1）。**真实证据闭环：AC-01 改值 PASS、AC-02 误接线 FAIL、AC-03 假回执 FAIL、AC-04 CLI 超时 UNVERIFIED。** AC-05 用真实改后快照 + 故意收紧的测试验收带（非工程规格）；AC-06 用真实快照重复运行一致；缺字段/错单位的合成单测仍保留并明确标注，不冒充真实 EDA 响应。
+> 更新：2026-12-25（W5）。**真实证据闭环：AC-01 改值 PASS、AC-02 误接线 FAIL、AC-03 假回执 FAIL、AC-04 CLI 超时 UNVERIFIED；W5 再补真实错单位 FAIL 与真实目标字段缺失 UNVERIFIED。** AC-05 用真实改后快照 + 故意收紧的测试验收带（非工程规格）；AC-06 用真实快照重复运行一致；合成单测仍保留并明确标注，不冒充真实 EDA 响应。
 >
 > 证据：[`gbyz-ac01-result.json`](../gate0/evidence/gbyz-ac01-result.json)、[`gbyz-ac01-report.txt`](../gate0/evidence/gbyz-ac01-report.txt)、[`test_verifier.py`](../tests/test_verifier.py)、[Gate 0 手工取证结果](gate0-result-2026-12-24.md)、[Gate 0 格式修补记录](gate0-format-remediation-2026-12-24.md)、[W1 误接线记录](w1-real-negative-2026-12-25.md)、[W1 全量补全记录](w1-full-acceptance-2026-12-25.md)。v1 的官方 `format validate` 原报 1 error / 1 warning / 1 info，已通过只修两处格式的候选 v2 解除（严格模式退出 0，0 error / 0 warning，余 1 条 info）。
 
@@ -19,25 +19,25 @@
 | AC-01 | 用官方 CLI 把分压上臂 R1 由 10 kΩ 改为 20 kΩ；其余元件、连接不动；等待并重读 | `PASS` / 退出 0 | 唯一预期差异是 R1.value；目标变化存在；分压复算在契约范围内；其余网络/BOM相关属性不变 | **自动验收通过：真实 v1 改前/改后官方快照；重开快照也 PASS；修补候选 v2 重开后 PASS** |
 | AC-02 | 模拟误改：拉长导线或修改连接，使两个原本独立的网络合并 | `FAIL` / 退出 1 | 准确列出被合并网络与受影响引脚；出现受保护项变化时不能判 PASS | **真实 EDA 负例通过**：`gate0/w1-negative-merge2` 用官方 `sch_PrimitiveWire.create` 把 `DIV_MID` 并入 `VIN`，`gbyz verify` 判 **FAIL / 退出 1**（targets PASS、constraint PASS；3 项 unexpected_change + 2 项 net_membership_changed，missing=0）；关闭重开后快照一致。见 [W1 真实负例记录](w1-real-negative-2026-12-25.md)。另有合成测试保留。 |
 | AC-03 | invoke 返回 ok:true，但按官方要求等待后重读，R1 还是旧值 | `FAIL` / 退出 1 | 不能用回执当成功证据；报告写明重读仍缺目标变化；若根本读不到结果则归 AC-04 | **真实 EDA 负例通过**：`gate0/w1-ac03-false-receipt` 调 `updateAttribute(key="Name", valueVisible=false)` 得 `ok:true`；等持久化+一致屏障并等 2s，R1 仍 10k、after==before；`gbyz verify` 判 FAIL/退出1（`target_not_met` + `constraint_failed`，missing=0）；关闭重开后快照一致。见 [W1 全量补全记录](w1-full-acceptance-2026-12-25.md)。 |
-| AC-04 | 读取超时、快照缺失或所需字段/单位无法确定 | `UNVERIFIED` / 退出 2 | 报告指出缺的证据；不得因「没发现错误」就判 PASS | **真实 CLI 超时通过**：在真实会话上延迟读取、`--timeout 300` → `REQUEST_TIMEOUT`；规范化保留错误码，`gbyz verify` 退出 **2 / UNVERIFIED**，`missing_evidence=4, violations=0`。超时后重读仍正常且与 before 一致。缺字段/错单位仍由**合成**单测覆盖。 |
+| AC-04 | 读取超时、快照缺失或所需字段/单位无法确定 | `UNVERIFIED` / 退出 2 | 报告指出缺的证据；不得因「没发现错误」就判 PASS | **真实 CLI 超时通过**：在真实会话上延迟读取、`--timeout 300` → `REQUEST_TIMEOUT`；规范化保留错误码，`gbyz verify` 退出 **2 / UNVERIFIED**，`missing_evidence=4, violations=0`。超时后重读仍正常且与 before 一致。W5 补真实错单位（`20 kF` → 目标 FAIL、约束缺证 → 整体 FAIL/1）与真实缺目标字段（官方 remove R1 → UNVERIFIED/2）；其它异常组合仍由合成单测覆盖。 |
 | AC-05 | R1 目标值确实改对了，但按契约公式复算，分压输出超出给定范围 | `FAIL` / 退出 1 | 目标改变项存在，但约束不满足；整体仍为 FAIL，并展示代入值与计算过程 | **真实改后快照 + 测试夹具**：`examples/contracts/w1-ac05-tight-bound.json` 故意把范围收紧为 [3.0,3.6] V（非工程规格）；target PASS、constraint FAIL（4 V 超界）、unexpected=0、violations=1、退出1；报告含 substitution。 |
 | AC-06 | 将同样的输入重新排序或重复运行两次 | 判定一致 | 规范化差异与判定相同；只有时间、耗时等运行信息可变 | **真实快照重复运行通过**：同一 before/after/contract 连续 `--format json` 两次，均退出0、报告字节一致（SHA-256 `B3DB4B75…54C7`）。合成重排单测仍通过。 |
 
-活动规则至少要求 3 个可运行测试案例。W4 后当前可重复运行的自动测试共 **36 个**通过（见 `python -m unittest discover -s tests -v`）；AC-01～AC-04 另有真实 EDA/CLI 证据，AC-05/AC-06 分别使用真实快照+测试验收带与真实快照重复运行。合成单测仍是护栏，不作为真实 EDA 证据。
+活动规则至少要求 3 个可运行测试案例。W5 后当前可重复运行的自动测试共 **39 个**通过（W5 新增 3 项真实异常回归；见 `python -m unittest discover -s tests -v`）；AC-01～AC-04 另有真实 EDA/CLI 证据，W5 另补真实错单位/缺目标字段两类异常响应，AC-05/AC-06 分别使用真实快照+测试验收带与真实快照重复运行。合成单测仍是护栏，不作为真实 EDA 证据。
 
 ## v0.1 完成定义（DoD）
 
 - [x] 公开仓库可从干净目录克隆，按 README 安装并运行成功；每个案例有明确命令与预期结果。— 2026-12-25 从提交 `393f659` 的公开仓库克隆到临时目录，`pip install -e . --no-build-isolation`、30 个单测、`run_demo.py`、`run_mcp_smoke.py` 均退出 0；见 `gate0/evidence/w3-cleanclone-check.txt`。
-- [x] 在真实新建的 `.eprj3` 工程上，用官方 CLI 完成 AC-01～AC-04，实际判定与退出码符合预期。— AC-01 真实 PASS、AC-02/AC-03 真实 FAIL、AC-04 真实 CLI 超时 UNVERIFIED 已闭环。
-- [x] 证据不足、读取超时、字段未知时绝不输出 PASS；输入错误不被混同为设计 PASS/FAIL。— 真实超时 + 合成缺字段/未知单位测试覆盖。
+- [x] 在真实新建的 `.eprj3` 工程上，用官方 CLI 完成 AC-01～AC-04，实际判定与退出码符合预期。— AC-01 真实 PASS、AC-02/AC-03 真实 FAIL、AC-04 真实 CLI 超时 UNVERIFIED 已闭环；W5 真实错单位也给出 FAIL/1，真实缺目标字段给出 UNVERIFIED/2。
+- [x] 证据不足、读取超时、字段未知时绝不输出 PASS；输入错误不被混同为设计 PASS/FAIL。— 真实超时、W5 错单位、W5 缺目标字段，以及合成字段/未知单位测试覆盖。
 - [x] 报告中的差异、复算数值和命令可被第三人重做；原始快照与日志保留且能对应到代码版本。— 原始证据已随仓库公开；干净克隆按 README 重跑得到同样 PASS/FAIL/UNVERIFIED/ERROR 退出码与 `DEMO OK`。
-- [x] 同一规范输入重复运行得到相同差异与判定；所有示例来自真实运行，没有写死输出冒充结果。— AC-06 真实快照重复运行字节一致；AC-03 重开一致；演示与集成测试回放真实 W1 快照，缺字段/错单位等护栏明确标为合成单测，不称其为真实 EDA 响应。
+- [x] 同一规范输入重复运行得到相同差异与判定；所有示例来自真实运行，没有写死输出冒充结果。— AC-06 真实快照重复运行字节一致；AC-03 重开一致；W5 两个真实异常快照关闭重开后一致；演示与集成测试回放真实 W1 快照，其余合成护栏明确标注。
 - [x] README 明确写出已实现功能、限制、未完成项；演示视频只展示实际跑通的范围。— 0.1.0a2 README 与 [W3 交付记录](w3-delivery-2026-12-25.md) 已列出边界；视频逐行回放真实 AC-01/02/04 与错误路径的实际输出。
 
 ## 当前未解决
 
 1. 客户端 `format validate` 对 v1 的原始输出曾报 `REF_DANGLING`、`COMPANION_MISSING`、`REF_UNVERIFIABLE`；已由候选 v2 解除（1 info `REF_UNVERIFIABLE` 仍为跨文件提示），上游生成器缺陷未修，v1 保留作失败基线；见 [格式修补记录](gate0-format-remediation-2026-12-24.md)。
-2. W1 约定范围已补齐：AC-01～AC-04 真实闭环；AC-05 是真实快照上的测试约束失败；AC-06 真实快照重复运行一致（见 [W1 全量补全记录](w1-full-acceptance-2026-12-25.md)）。未单独实测“真实 EDA 返回的缺字段/错单位响应”，该部分仍只由合成单测覆盖。
+2. W1 约定范围已补齐，W5 又补上真实 EDA 的错单位 (`20 kF`) 与真实缺目标字段（官方 remove R1）两类异常响应（见 [W5 异常响应记录](w5-abnormal-evidence-2026-12-25.md)）。其它未逐一实测的字段/组合仍只由合成单测覆盖，不能写成全部实测。
 3. W1 时尚未打包的干净目录复现、演示视频与 MCP 只读封装已在 W3 收尾（见文末 W3 验收）；可选模型接入/多厂商实测仍未完成，核心验收仍是单页 JLCEDA 网表。
 
 ## W2 易用性验收（2026-12-25，0.1.0a1）
@@ -81,3 +81,16 @@ W4 只扩展了快照证据输入与「缺 `wires`」缺证处理；没有新做
 
 证据入口：`gate0/evidence/w4-*.{json,md,txt}`、`gate0/w4_probes/wires-*.json`、`gate0/w4_probes/snapshots/*.snapshot.json`。测试命令：
 `python -m unittest discover -s tests -v`（当前 36 tests OK）。边界仍是单页 JLCEDA 网表 + 导线组对账，不验 PCB 几何/DRC、线宽/间距/载流、器件规格或电路功能。
+
+## W5 真实异常响应验收（2026-12-25，0.1.0a3，判定代码未改）
+
+W5 用一次性副本 `gate0/w5-bad-unit` 与 `gate0/w5-removed-r1` 做真实官方 API 写入/删除，只新增异常输入的原始证据与 3 项回归测试；不改判定算法、退出码或主工程。
+
+| 编号 | 场景 / 操作 | 实测结果 |
+|---|---|---|
+| W5-A1 | 真实错单位：官方 `sch_SourcePrimitiveComponent.update` 把 R1.Name 设为 `20 kF`，等待并重读 | **FAIL / 1**：targets_failed=1（`target_not_met`，after=`20 kF`）、constraints_failed=0、missing_evidence=1（`constraint.vout_nominal.variable.R1`）、unexpected_changes=0、violations=1。关闭重开后一致，仍 FAIL/1。见 `gate0/evidence/w5-bad-unit-verify.{json,md}`。 |
+| W5-A2 | 真实缺目标字段：官方 `sch_SourcePrimitiveComponent.remove` 删除 R1（withWires=false），重读 R1 为 `PRIMITIVE_NOT_FOUND`、JLCEDA 网表只剩 R2/TP1 | **UNVERIFIED / 2**：violations=0、missing_evidence=2（after `components.R1.props.Name`、after `constraint.vout_nominal.variable.R1`）、target after=None。关闭重开后一致，仍 UNVERIFIED/2。见 `gate0/evidence/w5-removed-r1-verify.{json,md}`。 |
+| W5-A3 | 未生效尝试（不计证据） | `w5-missing-name` 省略 Name、`w5-empty-props` 用 `properties:{}` 都被官方编辑器补回 Name=20k；保留原始响应用于排查，不写入验收计数。 |
+| W5-A4 | 回归 | `tests/test_w5_real.py` 3 项 + 原 36 项，共 **39 tests OK**；证据 `gate0/evidence/w5-unittest.txt`。 |
+
+W5 的边界：错单位的整体 FAIL 不是「所有检查都 PASS」——约束因 R1 值不可换算为电阻而缺证，仍被 report 的 UNVERIFIED 明细列出；目标违例 precedence 优先，所以整体 FAIL。缺目标字段的样例没有 PASS 也没有 FAIL（violations=0），是 UNVERIFIED。全部错误路径仍是 fail-closed。

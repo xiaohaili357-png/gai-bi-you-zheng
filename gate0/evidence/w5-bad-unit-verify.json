@@ -1,0 +1,141 @@
+{
+  "constraints": [
+    {
+      "expr": "vin * R2 / (R1 + R2)",
+      "id": "vout_nominal",
+      "message": "缺少可换算变量: R1",
+      "range": [
+        3.6,
+        4.4
+      ],
+      "status": "UNVERIFIED",
+      "unit": "V",
+      "value": null
+    }
+  ],
+  "contract_id": "gate0-ac01-r1-10k-to-20k",
+  "diagnosis": {
+    "basis": "violation",
+    "headline": "已确认 1 条违例：存在违例即判 FAIL，其他检查 PASS 不能覆盖。",
+    "missing_by_side": {
+      "after": 1
+    },
+    "next_checks": [
+      "核对目标字段的改后实际值；写入回执 ok:true 不等于值已生效，应以重读快照为准。",
+      "同时补齐 missing_evidence；已有违例时整体仍为 FAIL。"
+    ],
+    "primary": {
+      "code": "target_not_met",
+      "message": "R1.value 改后值 \"20 kF\" 未达到契约 to \"20k\"",
+      "path": "components.R1.props.Name"
+    },
+    "schema": "gbyz.diagnosis.v0",
+    "violations_by_code": {
+      "target_not_met": 1
+    }
+  },
+  "diff": {
+    "allowed_target_paths": [
+      "components.R1.props.Name"
+    ],
+    "changed": [
+      {
+        "after": "20 kF",
+        "before": "10k",
+        "path": "components.R1.props.Name"
+      }
+    ],
+    "net_membership_changes": [],
+    "unexpected": [],
+    "wire_changes": []
+  },
+  "evidence": {
+    "after": {
+      "documentType": 1,
+      "parentProjectUuid": "8b48404252ed2a1b519df7765ed65684c332d0a37f924ce8a11642c8d8c6d1cf",
+      "tabId": "fc92117542867b7a@8b48404252ed2a1b519df7765ed65684c332d0a37f924ce8a11642c8d8c6d1cf",
+      "uuid": "fc92117542867b7a"
+    },
+    "before": {
+      "documentType": 1,
+      "parentProjectUuid": "055e4042127e2a8a7c430441386c94de8805c2b2e72b5bc92683c1d83ebbe572",
+      "tabId": "fc92117542867b7a@055e4042127e2a8a7c430441386c94de8805c2b2e72b5bc92683c1d83ebbe572",
+      "uuid": "fc92117542867b7a"
+    }
+  },
+  "exit_code": 1,
+  "missing_evidence": [
+    {
+      "message": "约束 vout_nominal 的变量 R1 没有可换算的数值",
+      "path": "constraint.vout_nominal.variable.R1",
+      "side": "after"
+    }
+  ],
+  "provenance": {
+    "inputs": {
+      "after": {
+        "bytes": 4018,
+        "path": "gate0\\w5_probes\\bad-unit-after.snapshot.json",
+        "sha256": "1b6176a94649fb1f13703d4ed2360a2936cf184e11bd0a4224d630d15c15206a"
+      },
+      "before": {
+        "bytes": 4016,
+        "path": "gate0\\w4_probes\\snapshots\\before.snapshot.json",
+        "sha256": "b620b36199e3b991f60d5fc8e70199a1c76a6794282c855da3bed3955fedaac9"
+      },
+      "contract": {
+        "bytes": 799,
+        "path": "examples\\contracts\\gate0-ac01.json",
+        "sha256": "000813da8df01bd9dcbffe5a806e5b0ac2c3b09e9d42f5105d1cbec02e4c575c"
+      }
+    },
+    "reproduce": {
+      "argv": [
+        "gbyz",
+        "verify",
+        "--before",
+        "gate0\\w4_probes\\snapshots\\before.snapshot.json",
+        "--after",
+        "gate0\\w5_probes\\bad-unit-after.snapshot.json",
+        "--contract",
+        "examples\\contracts\\gate0-ac01.json",
+        "--format",
+        "json"
+      ],
+      "command": "gbyz verify --before gate0\\w4_probes\\snapshots\\before.snapshot.json --after gate0\\w5_probes\\bad-unit-after.snapshot.json --contract examples\\contracts\\gate0-ac01.json --format json"
+    },
+    "tool": "gbyz",
+    "version": "0.1.0a3"
+  },
+  "schema": "gbyz.result.v0",
+  "summary": {
+    "constraints": 1,
+    "constraints_failed": 0,
+    "missing_evidence": 1,
+    "targets": 1,
+    "targets_failed": 1,
+    "unexpected_changes": 0,
+    "violations": 1
+  },
+  "targets": [
+    {
+      "after": "20 kF",
+      "before": "10k",
+      "field": "value",
+      "from": "10k",
+      "path": "components.R1.props.Name",
+      "reason": "改后值未达到契约 to",
+      "ref": "R1",
+      "status": "FAIL",
+      "to": "20k"
+    }
+  ],
+  "verdict": "FAIL",
+  "violations": [
+    {
+      "code": "target_not_met",
+      "message": "R1.value 改后值 \"20 kF\" 未达到契约 to \"20k\"",
+      "path": "components.R1.props.Name"
+    }
+  ]
+}
