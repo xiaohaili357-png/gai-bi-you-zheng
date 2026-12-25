@@ -1,6 +1,6 @@
-# v0.1 验收表（2026-12-25 W5 真实异常证据补充）
+# v0.1 验收表（2026-12-25，W6 公开交付与干净克隆复验）
 
-> **当前版本 0.1.0a3（W5）**：W4 补上 W1 暴露的导线盲区；W5 又用真实官方 API 响应补齐错单位与目标字段缺失两类异常输入，判定代码与退出码不变。W0–W3 的记录与原始快照按当时版本保留；旧快照没有 `wires`，a3 下会缺证判 UNVERIFIED，不作为当前 PASS 证据。W5 验收见文末，以及 [`W5 异常响应记录`](w5-abnormal-evidence-2026-12-25.md)。
+> **当前版本 0.1.0a3（W5 判定能力 + W6 公开交付验收）**：W4 补上 W1 暴露的导线盲区；W5 又用真实官方 API 响应补齐错单位与目标字段缺失两类异常输入，判定代码与退出码不变；W6 只补许可、演示说明与最终干净克隆复验，不再改判定。W0–W3 的记录与原始快照按当时版本保留；旧快照没有 `wires`，a3 下会缺证判 UNVERIFIED，不作为当前 PASS 证据。W5、W6 验收见文末。
 
 > 更新：2026-12-25（W5）。**真实证据闭环：AC-01 改值 PASS、AC-02 误接线 FAIL、AC-03 假回执 FAIL、AC-04 CLI 超时 UNVERIFIED；W5 再补真实错单位 FAIL 与真实目标字段缺失 UNVERIFIED。** AC-05 用真实改后快照 + 故意收紧的测试验收带（非工程规格）；AC-06 用真实快照重复运行一致；合成单测仍保留并明确标注，不冒充真实 EDA 响应。
 >
@@ -94,3 +94,16 @@ W5 用一次性副本 `gate0/w5-bad-unit` 与 `gate0/w5-removed-r1` 做真实官
 | W5-A4 | 回归 | `tests/test_w5_real.py` 3 项 + 原 36 项，共 **39 tests OK**；证据 `gate0/evidence/w5-unittest.txt`。 |
 
 W5 的边界：错单位的整体 FAIL 不是「所有检查都 PASS」——约束因 R1 值不可换算为电阻而缺证，仍被 report 的 UNVERIFIED 明细列出；目标违例 precedence 优先，所以整体 FAIL。缺目标字段的样例没有 PASS 也没有 FAIL（violations=0），是 UNVERIFIED。全部错误路径仍是 fail-closed。
+
+## W6 公开交付与干净克隆验收（2026-12-25，v0.1.0a3，判定代码未改）
+
+W6 只补齐许可、公开材料索引与最终复验，不改判定、快照 schema、退出码或版本号；详见 [`W6 公开交付记录`](w6-public-release-2026-12-25.md)。
+
+| 编号 | 交付项 | 实测结果 |
+|---|---|---|
+| W6-A1 | 开源许可 | 新增标准 Apache License 2.0 [`LICENSE`](../LICENSE)（SHA-256 `9B5E7703…0B09`）；README 与 `pyproject.toml` 标明 Apache-2.0，`pip show` 的 License 字段为 `Apache-2.0`。 |
+| W6-A2 | 演示视频说明与统一话题 | 新增 [`demo/README.md`](../demo/README.md)，写明非实时回放、四类结果与异常处理、真实输入、复现命令和边界，并保留 `#嘉立创EDA AI生态热身赛`；README 首部同样保留统一话题。视频本体仍为 `v0.1.0a2` 的 30.2 s 原始回放。 |
+| W6-A3 | 最终干净克隆复验 | 从公开提交 `e40371c` 克隆到全新临时目录；`pip install -e . --no-build-isolation` exit 0，安装后 `gbyz.__file__` 指向克隆目录且版本 `0.1.0a3`；39/39 unittest OK；`run_demo.py` exit 0 且 `DEMO OK`；`run_mcp_smoke.py` exit 0；`git status` 干净。证据 [`w6-cleanclone-check.txt`](../gate0/evidence/w6-cleanclone-check.txt)。 |
+| W6-A4 | 赛事要求对照 | W6 记录逐项列出已有证据与剩余外部动作：仓库、README/验收表、至少 3 个可运行案例、视频说明、许可证已在仓库；未宣称模型实测、PCB/DRC、仿真或最终官网提交已完成。 |
+
+W6 的边界：不回改 W0–W5 的判定语义与取证结论；干净克隆复验不能替代主办方评审或真实改板验证；视频若另在站外发布，发布简介仍须由发布者保留统一话题。

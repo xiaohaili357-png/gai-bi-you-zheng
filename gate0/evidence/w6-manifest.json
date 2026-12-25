@@ -1,0 +1,36 @@
+{
+  "schema": "gbyz.w6.release-manifest.v0",
+  "version": "0.1.0a3",
+  "scope": "W6 public-delivery and clean-clone verification; license/demo docs only; no verdict-code or EDA evidence change",
+  "verified_commit": "e40371cf5b9cd29b009b8d08d6589eb36e228cf9",
+  "evidence": {
+    "LICENSE": {
+      "bytes": 11337,
+      "sha256": "9b5e770397975bff4c4dc5ee492be372be50b956fba234e93fc1fe57520b0b09"
+    },
+    "README.md": {
+      "bytes": 19465,
+      "sha256": "f30181c3689883989f9e4a47e39529a360e9e943ba1f9a705ed5c14fc39f15cd"
+    },
+    "pyproject.toml": {
+      "bytes": 464,
+      "sha256": "0f5e00d0b5793e19963ba5470012039587317073007085880bca176530c7a5e0"
+    },
+    "demo/README.md": {
+      "bytes": 2634,
+      "sha256": "1d4ef1fcce0c900c26147e22a045ddc4aaaa0537a94114abb7ed330e45781767"
+    },
+    "docs/acceptance.md": {
+      "bytes": 17467,
+      "sha256": "1c5c13e65a0fbe52e23643ee4678314321c30b1f722b277926b81a14e368b2a2"
+    },
+    "docs/w6-public-release-2026-12-25.md": {
+      "bytes": 5704,
+      "sha256": "f0f0f66cc14286730bd9f70266379044af600e760371376a4751841f88b0d146"
+    },
+    "gate0/evidence/w6-cleanclone-check.txt": {
+      "bytes": 9467,
+      "sha256": "f7071a3892d0e0fc60a058a7741284458799d4ac4d320191d34a0ddbca875850"
+    }
+  }
+}
